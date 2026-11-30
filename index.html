@@ -144,6 +144,17 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
         </select>
       </section>
 
+      <section>
+        <h2>Cozinha</h2>
+        <div class="field"><label for="kit-stone">Pedra</label>
+          <select id="kit-stone"><option value="clara">Clara</option><option value="preta" selected>Preta</option></select><span></span></div>
+        <div class="field"><label for="kit-form">Bancada</label>
+          <select id="kit-form"><option value="reta">Reta</option><option value="Lv" selected>Em L</option></select><span></span></div>
+        <div class="field"><label for="kit-cook">Cooktop</label>
+          <select id="kit-cook"><option value="vao" selected>Sobre a lava-louças</option><option value="gav">Sobre o gaveteiro</option></select><span></span></div>
+        <label class="chk"><input type="checkbox" id="chk-cesto"> Abrir o cesto de roupa suja</label>
+      </section>
+
 
       <section id="sec-rooms">
         <h2>Ambientes</h2>
@@ -176,6 +187,8 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
             <option value="tudo">Apartamento inteiro</option>
             <option value="sala">Sala e varanda</option>
             <option value="cozinha">Cozinha</option>
+            <option value="bancada">Bancada, cooktop e pia</option>
+            <option value="servico">Lava e seca e tanque</option>
             <option value="suite">Suíte</option>
             <option value="quarto">Quarto</option>
             <option value="caminha">Caminha da cachorra</option>
@@ -244,6 +257,15 @@ var DESC = {
 };
 var showMeet = false;                              // simulação de reunião: cadeiras em roda e lugares numerados
 var showExtras = false;                            // duas cadeiras a mais no lado vazio da mesa, só quando tem visita
+// teste da bancada (30/11/2026): pedra clara/preta; reta, em L (lava e seca no lugar de hoje) ou em L com a lava e seca virada para o corredor
+var kitStone = 'preta', kitForm = 'Lv', kitCook = 'vao', cestoOpen = false, LEG = {x0:1.75,x1:2.45,y1:1.60};
+// cooktop, cuba e gaveteiro: 'vao' = cooktop sobre a lava-louças; 'gav' = gaveteiro, cooktop e depurador num módulo só de 60 cm (x 3,14–3,74) e cuba 10 cm para a direita
+function kitPos(){
+  var f = FIX.filter(function(q){ return q.k === 'kitchen'; })[0], g = kitCook === 'gav', dx = f.core+.50;
+  var kx = g ? dx-.30 : (f.x0+f.core)/2, sx = g ? 4.30 : (dx+f.x1)/2, m = kitForm === 'reta' ? f.x0 : LEG.x1;
+  return {g:g, d0: g ? dx-.60 : f.core, kx:kx, sx:sx, cook:{x0:kx-.29,x1:kx+.29,y0:.07,y1:.53}, sink:{x0:sx-.24,x1:sx+.24,y0:.13,y1:.47},
+    free:[[m,kx-.29],[kx+.29,sx-.24],[sx+.24,f.x1]].map(function(r){ return {k:'seg',x0:r[0],x1:r[1],y0:0,y1:f.y1}; })};
+}
 function geometry(id){
   var recuo = id === 'recuoA', seats = null, route = null;
   var walls = [
@@ -272,18 +294,19 @@ function geometry(id){
     {h:[3.77,3.95],c:[3.17,3.95],o:[3.77,3.35],wc:4.025},
     {h:[2.88,4.90],c:[2.88,4.18],o:[2.16,4.90],wc:2.93}
   ];
-  var estar, quarto, ghost = [], notes = [];
+  var estar, quarto, ghost = [], notes = [], inL = kitForm !== 'reta', virada = kitForm === 'Lv';
+  FIX.forEach(function(f){ if (f.k === 'tank'){ var t = virada ? [1.87,.54,2.37,.94] : inL ? [1.93,1.02,2.33,1.52] : [1.76,1.04,2.18,1.55]; f.x0 = t[0]; f.y0 = t[1]; f.x1 = t[2]; f.y1 = t[3]; } });
   var mov = [
     {k:'fridge',x0:4.81,y0:.03,x1:5.42,y1:.72},
-    {k:'washer',x0:1.77,y0:.02,x1:2.37,y1:.68},   // lava e seca Electrolux LSB12 12/7 kg branca (comprada em 27/11/2026): 60 × 66 × 85
-    {k:'ripado',x0:2.375,y0:0,x1:2.415,y1:.66,nm:'Ripado da cozinha'},
+    virada ? {k:'washer',x0:1.80,y0:.98,x1:2.46,y1:1.58,face:'x1'} : {k:'washer',x0:1.77,y0:.02,x1:2.37,y1:.68},   // lava e seca Electrolux LSB12 12/7 kg branca (comprada em 27/11/2026): 60 × 66 × 85
     {k:'wardrobe',x0:.68,y0:1.75,x1:2.40,y1:2.29,front:'y1'},
     {k:'bed',x0:1.52,y0:6.70,x1:3.40,y1:7.50},
     {k:'bar',x0:3.95,y0:1.45,x1:4.66,y1:2.16,h:1.05,yc:1.92,oven:true},
     {k:'afryer',x0:4.134,y0:1.47,x1:4.416,y1:1.842,z:.125},   // airfryer Philco PAF65 6,5 L (comprada em 27/11/2026) no nicho de baixo da península
-    {k:'kcab',x0:2.42,y0:1.45,x1:3.95,y1:1.60,h:1.05},
+    {k:'kcab',x0:virada ? 2.96 : inL ? 2.46 : 2.42,y0:1.45,x1:3.95,y1:1.60,h:1.05},
     {k:'stool',cx:4.30,cy:2.21,r:.18,back:'y1'}
   ];
+  if (!inL) mov.push({k:'ripado',x0:2.375,y0:0,x1:2.415,y1:.66,nm:'Ripado da cozinha'});   // no L a pedra passa por aqui
   // suíte: cama de casal padrão com os dois lados livres, penteadeira sob a janela, TV em frente
   mov.push(
     {k:'bed',x0:0,y0:2.76,x1:1.93,y1:4.14,nm:'Cama de casal padrão (colchão 1,38 × 1,88)'},
@@ -371,9 +394,10 @@ function geometry(id){
     var sb = mov.filter(function(f){ return f.k === 'bed' && f.nm; })[0], wds = mov.filter(function(f){ return f.k === 'wardrobe'; });
     var beds = mov.filter(function(f){ return f.k === 'bed' && !f.nm; }).sort(function(a,b){ return a.y0-b.y0; });
     var kit = FIX.filter(function(q){ return q.k === 'kitchen'; })[0], ky = kit ? kit.y1 : .50;
-    if (kc) gap(2.9,ky, 2.9,kc.y0);                                     // pia ↔ armário da cozinha
+    var gx = kc && kc.x0 > 2.9 ? 3.4 : 2.9;
+    if (kc) gap(gx,ky, gx,kc.y0);                                     // pia ↔ armário da cozinha
     var dsh = FIX.filter(function(q){ return q.k === 'dish'; })[0];
-    if (kc && dsh) gap((dsh.x0+dsh.x1)/2,dsh.y1, (dsh.x0+dsh.x1)/2,kc.y0);                          // lava-louças ↔ armário da cozinha
+    if (kc && dsh) gap((dsh.x0+dsh.x1)/2,dsh.y1, (dsh.x0+dsh.x1)/2,(dsh.x0+dsh.x1)/2 < kc.x0 ? 1.60 : kc.y0);                          // lava-louças ↔ armário da cozinha
     if (bar){ gap(4.30,ky, 4.30,bar.y0); gap(bar.x1+.01,1.70, 5.45,1.70); }   // pia ↔ forno; ponta da bancada ↔ shaft
     if (rp) gap(6.5,1.75, 6.5,rp.y0);                                   // hall: porta de entrada ↔ ripado
     if (rp && dk) gap(dk.x1,2.82, rp.x0,2.82);                          // entrada da sala: estante ↔ banco do ripado
@@ -455,9 +479,9 @@ var G = geometry('origC');
 var KIND = {sofa:['Sofá-cama (assento a 0,46)',.66], bench:['Banco (assento a 0,47)',null], oval:['Mesa oval',null], table:['Mesa',.76], chair:['Cadeira (assento a 0,50)',.85],
   stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
   rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
-  bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
+  bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], tank:['Tanque',null,1.15], seg:['Pedra livre',null,1.05], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
 var dimAll = false, dimOn = {};
-function dimItems(){ return G.mov.concat(FIX).filter(function(f){ return KIND[f.k]; }); }
+function dimItems(){ return G.mov.concat(FIX, kitPos().free).filter(function(f){ return KIND[f.k]; }); }
 function dimsOf(f){
   var K = KIND[f.k], a, b, x, y, h = K[1];
   if (f.rx){ a = 2*Math.max(f.rx,f.ry); b = 2*Math.min(f.rx,f.ry); x = f.cx; y = f.cy; }
@@ -466,6 +490,8 @@ function dimsOf(f){
   if (f.k === 'bench') h = f.bh || .92; else if (f.k === 'oval' || f.k === 'round') h = f.h || .5;
   else if (f.k === 'stool') h = (f.h || .66) + .345; else if (f.k === 'bar') h = f.h || 1.01; else if (f.k === 'kcab') h = f.h;
   var plan = (f.cx !== undefined && !f.rx) ? 'Ø ' + f2(a) : f2(a) + ' × ' + f2(b);
+  if (f.k === 'seg'){ plan = 'livre ' + f2(f.x1-f.x0); y = f.y1+.11; }
+  if (f.k === 'kitchen' && kitForm !== 'reta'){ plan = 'L de ' + f2(f.x1-LEG.x0) + ' × ' + f2(LEG.y1); x = 2.12; y = .16; }
   return {name: f.nm || K[0], x:x, y:y, plan:plan, txt: plan + (h ? ' × ' + f2(h) : ''), top: K[2] || ((h || .2) + .25)};
 }
 function drawDims(){ dimItems().forEach(function(f,i){ dimOn[i] = dimAll; }); }
@@ -507,7 +533,15 @@ function drawPlan(){
     if (r.wet) o += '<polygon points="'+pts+'" fill="url(#tile)"/>';
   });
   G.ops.forEach(function(op){ if (op.type !== 'win') o += R(op,'p-room'); });
-  FIX.forEach(function(f){ o += R(f, f.k==='glass' ? 'p-thin' : 'p-fix'); });
+  FIX.forEach(function(f){
+    if (f.k === 'kitchen' && kitForm !== 'reta'){
+      o += '<polygon class="p-fix" points="'+[[LEG.x0,0],[f.x1,0],[f.x1,f.y1],[LEG.x1,f.y1],[LEG.x1,LEG.y1],[LEG.x0,LEG.y1]].map(function(q){ return q[0]*S+','+q[1]*S; }).join(' ')+'"/>';
+      return;
+    }
+    o += R(f, f.k==='glass' ? 'p-thin' : 'p-fix');
+  });
+  var kp = kitPos(); o += R(kp.cook,'p-fix') + R(kp.sink,'p-fix');
+  [[-.145,.13],[.145,.13],[-.145,.30],[.145,.30]].forEach(function(b){ o += '<circle class="p-fix" cx="'+(kp.kx+b[0])*S+'" cy="'+(.07+b[1])*S+'" r="'+.06*S+'"/>'; });
   if (showFurn2d) G.mov.forEach(function(f){
     if (f.k === 'pendant' || f.k === 'rug' || f.k === 'hang' || f.k === 'panels' || f.k === 'green') return;
     if (f.k === 'ac'){ o += R(f,'p-thin'); return; }
@@ -698,6 +732,11 @@ function setMeet(on){
 $('chk-meet').addEventListener('change', function(){ setMeet(this.checked); });
 $('btn-meet2d').addEventListener('click', function(){ setMeet(!showMeet); });
 function setExtras(on){ showExtras = on; $('chk-extras').checked = on; $('btn-extras2d').setAttribute('aria-pressed', on); G = geometry(G.id); dimOn = {}; drawPlan(); if (three) three.rebuild(); }
+function setKitchen(){ kitStone = $('kit-stone').value; kitForm = $('kit-form').value; kitCook = $('kit-cook').value; cestoOpen = $('chk-cesto').checked; G = geometry(G.id); dimOn = {}; drawDims(); drawTable(); drawPlan(); if (three) three.rebuild(); }
+$('kit-stone').addEventListener('change', setKitchen);
+$('kit-form').addEventListener('change', setKitchen);
+$('kit-cook').addEventListener('change', setKitchen);
+$('chk-cesto').addEventListener('change', setKitchen);
 $('chk-extras').addEventListener('change', function(){ setExtras(this.checked); });
 $('btn-extras2d').addEventListener('click', function(){ setExtras(!showExtras); });
 $('btn-gaps2d').addEventListener('click', function(){ setGaps(!showGaps); });
@@ -844,6 +883,11 @@ function init3d(){
       speck(g,w,h,5200,['rgba(170,166,160,.42)','rgba(206,196,182,.5)','rgba(255,255,255,.6)'],1,4);
       speck(g,w,h,1500,['rgba(34,34,36,.8)','rgba(70,66,62,.7)','rgba(110,92,78,.6)'],1,3.2);
     }, [2,1]),
+    black: tex(1024, 512, function(g,w,h){           // granito preto tipo São Gabriel: fundo quase preto, grão fino cinza
+      g.fillStyle = '#17181a'; g.fillRect(0,0,w,h);
+      speck(g,w,h,15000,['rgba(4,4,5,.75)','rgba(38,40,43,.6)','rgba(26,27,30,.7)'],1,4);
+      speck(g,w,h,5200,['rgba(120,124,130,.55)','rgba(92,96,102,.6)','rgba(158,161,166,.4)'],1.2,3.4);
+    }, [1,1]),
     pastilha: tex(64, 64, function(g,w,h){          // pastilha cinza-escura da varanda, rejunte claro
       g.fillStyle = '#d5d6d3'; g.fillRect(0,0,w,h);
       var gr = g.createLinearGradient(0,0,w,h); gr.addColorStop(0,'#5f666b'); gr.addColorStop(1,'#4e5459');
@@ -905,7 +949,7 @@ function init3d(){
     fabric: std({color:0xffffff, map:TX.fabric, roughness:1, env:.2}), cushion: std({color:0xb5bcc2, map:TX.fabric, roughness:1, env:.2}),
     linen: std({color:0xffffff, map:TX.linen, roughness:1}), pillow: std({color:0xffffff, roughness:1}),
     blanket: std({color:0x5f6f7b, map:TX.linen, roughness:1}), bedbase: std({color:0x9d968c, roughness:.9}),
-    granite: std({color:0xffffff, map:TX.granite, roughness:.3, env:.75}), white: std({color:0xfafafa, roughness:.22, env:.8}),
+    granite: std({color:0xffffff, map:TX.granite, roughness:.3, env:.75}), black: std({color:0xffffff, map:TX.black, roughness:.24, env:.6}), white: std({color:0xfafafa, roughness:.22, env:.8}),
     steel: std({color:0xa4a9ad, roughness:.28, metalness:.6, env:1.2}), cab: std({color:0xc9c1b1, roughness:.6}), cabUp: std({color:0x9f9685, roughness:.6}), cabGap: std({color:0x6f6a60, roughness:.8}), dark: std({color:0x25282b, roughness:.5}),
     screen: std({color:0x08090a, roughness:.1, env:1.1}), chrome: std({color:0xd9dcde, roughness:.18, metalness:.85, env:1.3}),
     honey: std({color:0xbd9a72, roughness:.55}),
@@ -1105,7 +1149,7 @@ function init3d(){
     var st = autoState(), k = st ? st.sx + ',' + st.sy + $('focus').value : 'off';
     if (k !== autoKey){ autoKey = k; applyCut(); }
   }
-  var FOCUS = {tudo:[3.5,3.75,13.5], sala:[5.45,4.55,9.5], cozinha:[3.6,.9,8], suite:[1.2,3.3,8], quarto:[2.9,6.3,8],
+  var FOCUS = {tudo:[3.5,3.75,13.5], sala:[5.45,4.55,9.5], cozinha:[3.6,.9,8], bancada:[3.50,.35,3.25,.04,1.04,1.05], servico:[2.45,.80,3.0,.40,.72,.75], suite:[1.2,3.3,8], quarto:[2.9,6.3,8],
     caminha:[6.5,7.06,1.9,-.9,1.2,.25]};   // vista pronta: [x, y, distância, giro, inclinação, altura fixa da mira]
 
   /* --- tudo que depende do layout --- */
@@ -1139,7 +1183,9 @@ function init3d(){
       ar.receiveShadow = true; ar.userData.z0 = 1.70; ar.userData.z1 = 2.14; gPaint.add(ar); boxes.push(ar);
     }
     // cozinha: terracota na parede da bancada, do ripado até o shaft, contornando a janela
-    box(gPaint, 2.415,0,3.30,.006, .07,1.5, M.paintT, {cast:false}); box(gPaint, 2.415,0,3.30,.006, 2.1,H, M.paintT, {cast:false});
+    var px0 = kitForm === 'reta' ? 2.415 : 2.18;     // sem o ripado (bancada em L), a cor vai até o canto
+    box(gPaint, px0,0,3.30,.006, .07,1.5, M.paintT, {cast:false}); box(gPaint, px0,0,3.30,.006, 2.1,H, M.paintT, {cast:false});
+    if (kitForm !== 'reta') box(gPaint, 1.75,0,2.18,.006, .07,H, M.paintT, {cast:false});
     box(gPaint, 3.30,0,5.45,.006, .07,H, M.paintT, {cast:false});
     // corredor inteiro em verde: três paredes, com recorte nas portas (o teto verde fica junto do forro)
     function pg(x0,y0,x1,y1,z0,z1){ box(gPaint, x0,y0,x1,y1, z0,z1, M.paintG, {cast:false}); }
@@ -1202,14 +1248,53 @@ function init3d(){
     cyl(g, cx, cy, .014, z, z+.22, M.chrome, {seg:10, cast:false});
     box(g, Math.min(cx,cx+dx*.14)-.012, Math.min(cy,cy+dy*.14)-.012, Math.max(cx,cx+dx*.14)+.012, Math.max(cy,cy+dy*.14)+.012, z+.20,z+.224, M.chrome, {cast:false});
   }
+  function kstone(x0,y0,x1,y1,z0,z1,opt){          // pedra da cozinha; no teste, o desenho da pedra segue em escala real de uma peça para a outra
+    var dark = kitStone === 'preta', me = box(gFix, x0,y0,x1,y1, z0,z1, dark ? M.black : M.granite, opt);
+    if (!dark && kitForm === 'reta') return me;
+    var pos = me.geometry.attributes.position, nor = me.geometry.attributes.normal, uv = me.geometry.attributes.uv, ku = 1.2, i;
+    for (i=0;i<pos.count;i++){
+      var X = pos.getX(i)+me.position.x, Y = pos.getY(i)+me.position.y, Z = pos.getZ(i)+me.position.z;
+      if (Math.abs(nor.getY(i)) > .5) uv.setXY(i, X/ku, Z/.6);
+      else if (Math.abs(nor.getX(i)) > .5) uv.setXY(i, Z/ku, Y/.6);
+      else uv.setXY(i, X/ku, Y/.6);
+    }
+    uv.needsUpdate = true; return me;
+  }
+  function buildLeg(f){                            // perna do L: pedra de 2 cm com saia de 4 cm, recortada para o tanque; 3 cm livres sobre a lava e seca
+    var t = FIX.filter(function(q){ return q.k === 'tank'; })[0], a = LEG.x0, b = LEG.x1, e = LEG.y1, z = f.z, zs = z-.02;
+    kstone(a,0,b,t.y0, zs,z); kstone(a,t.y1,b,e, zs,z); kstone(a,t.y0,t.x0,t.y1, zs,z); kstone(t.x1,t.y0,b,t.y1, zs,z);
+    kstone(b-.02,f.y1-.02,b,e, z-.04,zs);
+    kstone(a,0,b,.02, z,z+.10, {cast:false}); kstone(a,.02,a+.02,e-.02, z,z+.10, {cast:false}); kstone(a,e-.02,b,e, z,z+.10, {cast:false});
+    if (kitForm === 'Lv'){                         // armário sob o tanque (alcança também o canto)
+      var ya = f.y1+.01, yb = .965, xf = b-.03, zh = .62, hh = zh-.10-.005, n, i;
+      box(gFix, xf-.018,ya,xf,yb, zh+.005,z-.04, M.cab);               // frente fixa na altura da cuba
+      box(gFix, a+.02,yb-.018,xf-.018,yb, .10,z-.04, M.cab);
+      box(gFix, xf-.018,f.y1-.03,f.x0+.01,ya, .10,z-.04, M.cab);     // fecha a quina entre os dois armários
+      box(gFix, a+.02,ya,xf-.02,yb-.018, .10,.115, M.cabGap, {cast:false});
+      box(gFix, xf-.06,ya,xf-.045,yb, 0,.10, M.cabGap, {cast:false});
+      var hg = new T.Group(), hw = (yb-ya)/2-.004, nc = {cut:false, cast:false};   // cesto de roupa suja: frente ripada (ventila) que tomba para a frente, cesto de tecido de 23 × 31 × 46
+      hg.position.set(xf, .10, (ya+yb)/2); if (cestoOpen) hg.rotation.z = -.42;
+      gFix.add(hg);
+      box(hg, -.016,-hw,-.010,hw, .004,hh, M.woodDark, nc);
+      n = 8; var sp = (2*hw+.012)/n;
+      for (i=0;i<n;i++) box(hg, -.010,-hw+i*sp,.004,-hw+i*sp+sp-.012, .004,hh, M.wood, {cut:false});
+      box(hg, .004,-.06,.016,.06, hh-.035,hh-.023, M.chrome, nc);
+      box(hg, -.25,-.155,-.02,.155, .025,.033, M.linen, nc);
+      box(hg, -.25,-.155,-.242,.155, .033,.485, M.linen, nc); box(hg, -.028,-.155,-.02,.155, .033,.485, M.linen, nc);
+      box(hg, -.242,-.155,-.028,-.147, .033,.485, M.linen, nc); box(hg, -.242,.147,-.028,.155, .033,.485, M.linen, nc);
+      box(hg, -.235,-.14,-.035,.14, .033,.34, M.blanket, nc);
+    } else box(gFix, 2.39,f.y0+.02,f.x0+.01,f.y1-.03, 0,z-.04, M.cab);   // lateral entre a lava e seca e o vão da lava-louças
+  }
   function buildFixtures(){
     FIX.forEach(function(f){
       var cx = (f.x0+f.x1)/2, cy = (f.y0+f.y1)/2;
       if (f.k==='kitchen'){
-        var c0 = f.core, dx = c0+.50, fr = f.y1-.03, zb = .26, zt = f.z-.04, dw = (f.x1-.01-dx)/2, ew = (c0-f.x0-.01)/2, kx = (f.x0+c0)/2, k;
-        cx = (dx+f.x1)/2;
-        box(gFix, f.x0,f.y0,f.x1,f.y1, f.z-.04,f.z, M.granite);
-        box(gFix, f.x0,f.y0,f.x1,f.y0+.02, f.z,f.z+.10, M.granite, {cast:false});
+        var c0 = f.core, dx = c0+.50, fr = f.y1-.03, zb = .26, zt = f.z-.04, kp = kitPos(), kx = kp.kx, d0 = kp.d0, u2 = kp.g ? dx+.50 : dx, dw = (f.x1-.01-dx)/2, k;
+        cx = kp.sx;
+        var sx = kitForm === 'reta' ? f.x0 : LEG.x1;
+        kstone(sx,f.y0,f.x1,f.y1, f.z-.04,f.z);
+        kstone(sx,f.y0,f.x1,f.y0+.02, f.z,f.z+.10, {cast:false});
+        if (kitForm !== 'reta') buildLeg(f);
         box(gFix, cx-.24,cy-.17,cx+.24,cy+.17, f.z-.18,f.z+.003, M.steel, {cast:false});
         box(gFix, cx-.21,cy-.14,cx+.21,cy+.14, f.z-.17,f.z+.005, M.dark, {cast:false});
         faucet(gFix, cx, f.y0+.07, f.z, 0, 1);
@@ -1230,8 +1315,8 @@ function init3d(){
             box(gFix, kx+dx2-.10,ky0+yy-t,kx+dx2-.05,ky0+yy+t, tz0,tz1, M.dark, {cast:false}); box(gFix, kx+dx2+.05,ky0+yy-t,kx+dx2+.10,ky0+yy+t, tz0,tz1, M.dark, {cast:false}); });
         });
         [-.21,-.07,.07,.21].forEach(function(dx2){ cyl(gFix, kx+dx2,ky1-.03, .016, kz,kz+.022, M.dark, {seg:14, cast:false}); cyl(gFix, kx+dx2,ky1-.03, .004, kz+.022,kz+.024, M.chrome, {seg:8, cast:false}); });
-        // depurador Suggar Slim 60 cm branco (comprado em 27/11/2026): 60 × 48 × 8,5, preso na parede a 65 cm do cooktop (fica na frente da janela)
-        var dz = f.z+.65;
+        // depurador Suggar Slim 60 cm branco (comprado em 27/11/2026): 60 × 48 × 8,5, preso na parede na parede ou sob o armário. Manual do DPS162BR: de 70 a 85 cm acima do cooktop
+        var dz = f.z+.71;
         box(gFix, kx-.30,f.y0,kx+.30,f.y0+.48, dz,dz+.085, M.white);
         box(gFix, kx-.28,f.y0+.02,kx+.28,f.y0+.44, dz-.003,dz, M.steel, {cast:false});
         box(gFix, kx-.30,f.y0+.48,kx+.30,f.y0+.483, dz+.012,dz+.073, M.screen, {cast:false});
@@ -1239,13 +1324,11 @@ function init3d(){
         // móvel da construtora (descritivo Casa Design, 30/11/2026): gaveteiro de 4 gavetas sob o micro-ondas e armário de 2 portas sob a pia;
         // o vão do fogão fica livre: lá entra a lava-louças embaixo do cooktop, com uma faixa fixa escondendo o corpo do cooktop
         var ds = FIX.filter(function(q){ return q.k === 'dish'; })[0], sm = (dx+f.x1-.01)/2, k4 = (zt-zb)/4;
-        box(gFix, c0,f.y0+.02,dx,fr, zb,zt, M.cab);
-        for (k=0;k<4;k++){                           // gaveteiro de quatro gavetas, puxador calha de alumínio
-          var zz = zt - k*k4;
-          box(gFix, c0+.006,fr,dx-.006,fr+.012, zz-.024,zz-.004, M.chrome, {cast:false});
-          if (k) box(gFix, c0,fr,dx,fr+.003, zz-.002,zz+.002, M.cabGap, {cast:false});
-        }
-        box(gFix, c0-.003,fr,c0+.003,fr+.003, zb,zt, M.cabGap, {cast:false});
+        box(gFix, d0,f.y0+.02,dx,fr, zb,zt, M.cab);
+        // gaveteiro com puxador calha: 4 gavetas; com o cooktop em cima, frente fixa de 20 cm (corpo e gás) e 2 gavetas (14 e 26 cm)
+        (kp.g ? [.20,.14] : [k4,k4,k4]).reduce(function(h,q){ box(gFix, d0,fr,dx,fr+.003, zt-h-q-.002,zt-h-q+.002, M.cabGap, {cast:false}); return h+q; }, 0);
+        (kp.g ? [.20,.34] : [0,k4,2*k4,3*k4]).forEach(function(h){ box(gFix, d0+.006,fr,dx-.006,fr+.012, zt-h-.024,zt-h-.004, M.chrome, {cast:false}); });
+        box(gFix, d0-.003,fr,d0+.003,fr+.003, zb,zt, M.cabGap, {cast:false});
         box(gFix, dx,f.y0+.02,f.x1-.01,fr, zb,zt, M.cab);   // armário da pia, duas portas de giro
         box(gFix, dx-.003,fr,dx+.003,fr+.003, zb,zt, M.cabGap, {cast:false});
         box(gFix, sm-.003,fr,sm+.003,fr+.003, zb,zt, M.cabGap, {cast:false});
@@ -1255,7 +1338,7 @@ function init3d(){
           box(gFix, lw0,f.y0+.02,lw1,f.y0+.04, 0,fz, M.cabGap, {cast:false});             // fundo do nicho
           box(gFix, lw0,f.y0+.02,lw1,fr, fz,zt, M.cab);                                     // faixa fixa sobre a máquina
           box(gFix, lw0,fr,lw1,fr+.003, fz-.002,fz+.002, M.cabGap, {cast:false});
-          [[f.x0+.01,lw0],[lw1,c0]].forEach(function(r){   // sobras do vão do fogão dos dois lados da máquina: painéis fixos (~12 cm)
+          [[f.x0+.01,lw0],[lw1,d0]].forEach(function(r){   // sobras do vão do fogão dos dois lados da máquina: painéis fixos (~12 cm)
             if (r[1]-r[0] < .02) return;
             box(gFix, r[0],f.y0+.02,r[1],fr, zb,zt, M.cab);
             box(gFix, r[0],fr,r[0]+.004,fr+.003, zb,zt, M.cabGap, {cast:false}); box(gFix, r[1]-.004,fr,r[1],fr+.003, zb,zt, M.cabGap, {cast:false});
@@ -1263,13 +1346,18 @@ function init3d(){
         }
         // armários altos: nicho do micro-ondas, duas portas, e um sobre a geladeira
         var u0 = 1.45, u1 = 2.30, ud = f.y0+.34;
-        box(gFix, dx,f.y0,f.x1,ud, u0,u1, M.cabUp);
-        box(gFix, dx+dw-.003,ud,dx+dw+.003,ud+.003, u0,u1, M.cabGap, {cast:false});
-        box(gFix, c0,f.y0,dx,ud, 1.80,u1, M.cabUp);
-        box(gFix, c0,f.y0,dx,ud, u0,u0+.02, M.cabUp);
-        box(gFix, c0,f.y0,c0+.018,ud, u0,1.80, M.cabUp); box(gFix, dx-.003,ud,dx+.003,ud+.003, u0,u1, M.cabGap, {cast:false});
-        box(gFix, c0+.03,f.y0+.02,dx-.02,ud+.02, u0+.03,1.76, M.steel);
-        box(gFix, c0+.05,ud+.02,dx-.13,ud+.024, u0+.07,1.72, M.screen, {cast:false});
+        // 'vao': micro-ondas (3,24–3,74) e duas portas; 'gav': armário curto sobre o depurador (3,14–3,74), micro-ondas (3,74–4,24) e uma porta
+        var m0 = kp.g ? dx : c0;
+        box(gFix, u2,f.y0,f.x1,ud, u0,u1, M.cabUp);
+        if (kp.g){
+          box(gFix, d0,f.y0,dx,ud, dz+.085,u1, M.cabUp);
+          box(gFix, dx-.003,ud,dx+.003,ud+.003, 1.80,u1, M.cabGap, {cast:false});
+        } else box(gFix, dx+dw-.003,ud,dx+dw+.003,ud+.003, u0,u1, M.cabGap, {cast:false});
+        box(gFix, m0,f.y0,m0+.50,ud, 1.80,u1, M.cabUp);
+        box(gFix, m0,f.y0,m0+.50,ud, u0,u0+.02, M.cabUp);
+        box(gFix, m0,f.y0,m0+.018,ud, u0,1.80, M.cabUp); box(gFix, m0+.497,ud,m0+.503,ud+.003, u0,u1, M.cabGap, {cast:false});
+        box(gFix, m0+.03,f.y0+.02,m0+.48,ud+.02, u0+.03,1.76, M.steel);
+        box(gFix, m0+.05,ud+.02,m0+.37,ud+.024, u0+.07,1.72, M.screen, {cast:false});
         box(gFix, f.x1,f.y0,5.44,f.y0+.46, 1.92,u1, M.cabUp);
       }
       else if (f.k==='dish'){                      // lava-louças Electrolux LS08E inox, 8 serviços, no vão do fogão embaixo do cooktop
@@ -1293,6 +1381,15 @@ function init3d(){
         box(gFix, Math.min(bx,f.side==='x1'?tx0:tx1), cy-.15, Math.max(bx,f.side==='x1'?tx0:tx1), cy+.15, 0,.40, M.white);
         cyl(gFix, bx, cy, .185, .40, .425, M.white, {sx:1.25, cast:false});
         blob(gFix, f.x0,f.y0,f.x1,f.y1, .08);
+      }
+      else if (f.k==='tank' && kitForm !== 'reta'){   // cuba de inox embutida por baixo da pedra: 50 × 40 × 22,5
+        var th = .88, tb = th-.225, tw = .008;
+        box(gFix, f.x0,f.y0,f.x1,f.y1, tb,tb+tw, M.steel);
+        box(gFix, f.x0-tw,f.y0-tw,f.x0,f.y1+tw, tb,th, M.steel); box(gFix, f.x1,f.y0-tw,f.x1+tw,f.y1+tw, tb,th, M.steel);
+        box(gFix, f.x0,f.y0-tw,f.x1,f.y0, tb,th, M.steel); box(gFix, f.x0,f.y1,f.x1,f.y1+tw, tb,th, M.steel);
+        cyl(gFix, cx,cy, .04, tb+tw,tb+tw+.004, M.chrome, {seg:20, cast:false}); cyl(gFix, cx,cy, .022, tb+tw+.004,tb+tw+.006, M.dark, {seg:16, cast:false});
+        cyl(gFix, cx,cy, .025, tb-.16,tb, M.white, {seg:12, cast:false});
+        faucet(gFix, f.x0-.055, cy, .90, 1, 0);
       }
       else if (f.k==='tank'){
         box(gFix, f.x0,f.y0,f.x1,f.y1, .55,.85, M.white);
@@ -1356,15 +1453,23 @@ function init3d(){
         [[.15,.15],[.45,.15],[.15,.42],[.45,.42]].forEach(function(p){ cyl(gMov, f.x0+p[0], f.y0+p[1], .075, .885, .90, M.frame, {seg:16, cast:false}); });
       }
       else if (f.k==='washer'){                    // lava e seca Electrolux LSB12 12/7 kg, branca, abertura frontal: 60 × 66 × 85
-        var wz = .85, wf = f.y1, wcx = (f.x0+f.x1)/2, wm;
-        box(gMov, f.x0,f.y0,f.x1,f.y1, .02,wz, M.white);
-        box(gMov, f.x0+.01,wf,f.x1-.01,wf+.002, wz-.125,wz-.121, M.cabGap, {cast:false});
-        box(gMov, f.x0+.03,wf,f.x0+.20,wf+.01, wz-.10,wz-.035, M.white, {cast:false});             // gaveta do sabão
-        box(gMov, wcx+.07,wf,wcx+.24,wf+.004, wz-.085,wz-.045, M.screen, {cast:false});          // visor
-        wm = new T.Mesh(new T.CylinderGeometry(.03,.03,.025,20), M.steel); wm.rotation.x = Math.PI/2; wm.position.set(wcx+.01, wz-.065, wf+.012); gMov.add(wm);
-        wm = new T.Mesh(new T.CylinderGeometry(.19,.19,.03,40), M.steel); wm.rotation.x = Math.PI/2; wm.position.set(wcx, .40, wf+.015); gMov.add(wm);
-        wm = new T.Mesh(new T.CylinderGeometry(.15,.15,.034,36), M.screen); wm.rotation.x = Math.PI/2; wm.position.set(wcx, .40, wf+.017); gMov.add(wm);
-        box(gMov, f.x0+.01,wf,f.x1-.01,wf+.002, .07,.071, M.cabGap, {cast:false});
+        var wz = .85, wt = f.face === 'x1', wW = wt ? f.y1-f.y0 : f.x1-f.x0, wD = wt ? f.x1-f.x0 : f.y1-f.y0, wc = wW/2;
+        var WB = function(a0,b0,a1,b1,z0,z1,m,o){     // a = da esquerda de quem olha a frente; b = do fundo para a frente
+          if (wt) box(gMov, f.x0+b0,f.y1-a1,f.x0+b1,f.y1-a0, z0,z1, m, o); else box(gMov, f.x0+a0,f.y0+b0,f.x0+a1,f.y0+b1, z0,z1, m, o);
+        };
+        var WC = function(r,h,a,z,b,seg,m){
+          var wm = new T.Mesh(new T.CylinderGeometry(r,r,h,seg), m);
+          if (wt){ wm.rotation.z = Math.PI/2; wm.position.set(f.x0+b, z, f.y1-a); } else { wm.rotation.x = Math.PI/2; wm.position.set(f.x0+a, z, f.y0+b); }
+          gMov.add(wm);
+        };
+        WB(0,0,wW,wD, .02,wz, M.white);
+        WB(.01,wD,wW-.01,wD+.002, wz-.125,wz-.121, M.cabGap, {cast:false});
+        WB(.03,wD,.20,wD+.01, wz-.10,wz-.035, M.white, {cast:false});             // gaveta do sabão
+        WB(wc+.07,wD,wc+.24,wD+.004, wz-.085,wz-.045, M.screen, {cast:false});    // visor
+        WC(.03,.025, wc+.01,wz-.065,wD+.012, 20, M.steel);
+        WC(.19,.03, wc,.40,wD+.015, 40, M.steel);
+        WC(.15,.034, wc,.40,wD+.017, 36, M.screen);
+        WB(.01,wD,wW-.01,wD+.002, .07,.071, M.cabGap, {cast:false});
       }
       else if (f.k==='afryer'){                    // airfryer Philco PAF65 6,5 L Visor Glass, preta: 28,2 L × 31,3 A × 37,2 P; cesto de frente para y0
         var az = f.z || 0, ah = az+.313, am = (f.x0+f.x1)/2, ay = f.y0;
@@ -1982,7 +2087,7 @@ function init3d(){
     return false;
   }
   function focusPolys(){                           // o que está sendo olhado: o apartamento inteiro ou um ambiente
-    var want = {sala:['Estar','Varanda'], caminha:['Estar','Varanda'], cozinha:['Cozinha'], suite:['Suíte'], quarto:['Quarto']}[$('focus').value], ps = [];
+    var want = {sala:['Estar','Varanda'], caminha:['Estar','Varanda'], cozinha:['Cozinha'], servico:['Cozinha'], bancada:['Cozinha'], suite:['Suíte'], quarto:['Quarto']}[$('focus').value], ps = [];
     if (want) G.rooms.forEach(function(r){ var nm = r.name.join(' '); if (want.some(function(w){ return nm.indexOf(w) === 0; })) ps.push(r.pts); });
     return ps.length ? ps : [FOOT];
   }
@@ -2005,6 +2110,7 @@ function init3d(){
     function frontCut(m){                          // null = fica; 0 = parede da frente (some); 1 = móvel alto da frente (corta a 1 m)
       if (!au) return null;
       var px = m.position.x, py = m.position.z;
+      if ($('focus').value === 'bancada' && m.parent === gShell && py > 1.78 && m.userData.z1 > .3) return 0;   // vista da bancada: nada dos banheiros na frente
       if ((px-pcx)*au.cx + (py-pcy)*au.cy < -.2) return null;
       if (m.parent === gShell || m.parent === gPaint){
         var ax = wallAxis(px, py, m), nx = ax === 'y' ? au.sx : 0, ny = ax === 'x' ? au.sy : 0;
