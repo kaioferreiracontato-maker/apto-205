@@ -280,6 +280,7 @@ function geometry(id){
     {k:'wardrobe',x0:.68,y0:1.75,x1:2.40,y1:2.29,front:'y1'},
     {k:'bed',x0:1.52,y0:6.70,x1:3.40,y1:7.50},
     {k:'bar',x0:3.95,y0:1.45,x1:4.66,y1:2.16,h:1.05,yc:1.92,oven:true},
+    {k:'afryer',x0:4.134,y0:1.47,x1:4.416,y1:1.842,z:.125},   // airfryer Philco PAF65 6,5 L (comprada em 27/11/2026) no nicho de baixo da península
     {k:'kcab',x0:2.42,y0:1.45,x1:3.95,y1:1.60,h:1.05},
     {k:'stool',cx:4.30,cy:2.21,r:.18,back:'y1'}
   ];
@@ -453,7 +454,7 @@ var G = geometry('origC');
 /* ---------- medidas dos móveis: [nome, altura, altura do rótulo no 3D] ---------- */
 var KIND = {sofa:['Sofá-cama (assento a 0,46)',.66], bench:['Banco (assento a 0,47)',null], oval:['Mesa oval',null], table:['Mesa',.76], chair:['Cadeira (assento a 0,50)',.85],
   stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
-  rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55],
+  rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
   bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
 var dimAll = false, dimOn = {};
 function dimItems(){ return G.mov.concat(FIX).filter(function(f){ return KIND[f.k]; }); }
@@ -962,6 +963,8 @@ function init3d(){
   M.panel = std({color:0xa7b592, roughness:1, env:.2});   // tecido verde dos painéis da parede do sofá
   M.cafeSign = std({color:0xffffff, map:TX.cafe, roughness:.85, env:.2});
   M.bean = std({color:0x2e1c12, roughness:.8, env:.2}); M.bean2 = std({color:0x6a442a, roughness:.8, env:.2});
+  M.afry = std({color:0x141415, roughness:.5, env:.5});   // plástico preto da airfryer
+  M.lcd = new T.MeshBasicMaterial({color:0x5b86ff, toneMapped:false});
   M.glassC = std({color:0xf2f6f5, transparent:true, opacity:.3, roughness:.05, depthWrite:false, env:1.3});
   M.floor.polygonOffset = true; M.floor.polygonOffsetFactor = -1; M.floor.polygonOffsetUnits = -1;
   M.woodFloor.polygonOffset = true; M.woodFloor.polygonOffsetFactor = -2; M.woodFloor.polygonOffsetUnits = -2;
@@ -1355,6 +1358,21 @@ function init3d(){
         wm = new T.Mesh(new T.CylinderGeometry(.15,.15,.034,36), M.screen); wm.rotation.x = Math.PI/2; wm.position.set(wcx, .40, wf+.017); gMov.add(wm);
         box(gMov, f.x0+.01,wf,f.x1-.01,wf+.002, .07,.071, M.cabGap, {cast:false});
       }
+      else if (f.k==='afryer'){                    // airfryer Philco PAF65 6,5 L Visor Glass, preta: 28,2 L × 31,3 A × 37,2 P; cesto de frente para y0
+        var az = f.z || 0, ah = az+.313, am = (f.x0+f.x1)/2, ay = f.y0;
+        [[f.x0+.03,ay+.04],[f.x1-.03,ay+.04],[f.x0+.03,f.y1-.04],[f.x1-.03,f.y1-.04]].forEach(function(q){ cyl(gMov, q[0],q[1], .012, az,az+.01, M.dark, {seg:10, cast:false}); });
+        box(gMov, f.x0+.004,ay+.014,f.x1-.004,f.y1, az+.01,ah-.014, M.afry);                       // corpo
+        box(gMov, f.x0+.012,ay+.022,f.x1-.012,f.y1-.008, ah-.014,ah, M.afry);                       // tampa com borda arredondada
+        box(gMov, f.x0+.018,ay+.006,f.x1-.018,ay+.014, az+.20,ah-.022, M.screen, {cast:false});    // painel de vidro preto
+        box(gMov, am-.035,ay+.003,am+.035,ay+.006, az+.262,az+.284, M.lcd, {cast:false});           // visor digital
+        [-.09,-.06,.06,.09].forEach(function(dx3){ box(gMov, am+dx3-.006,ay+.003,am+dx3+.006,ay+.006, az+.27,az+.282, M.lcd, {cast:false}); });
+        box(gMov, f.x0+.05,ay+.002,f.x1-.05,ay+.008, az+.205,az+.222, M.chrome, {cast:false});     // faixa prata com a marca
+        box(gMov, f.x0+.006,ay-.006,f.x1-.006,ay+.014, az+.014,az+.19, M.afry);                     // gaveta do cesto
+        box(gMov, f.x0+.03,ay-.009,f.x1-.03,ay-.006, az+.032,az+.172, M.screen, {cast:false});      // visor de vidro do cesto
+        box(gMov, f.x0+.03,ay-.0105,f.x1-.03,ay-.009, az+.032,az+.172, M.glassC, {cast:false});
+        box(gMov, am-.021,ay-.055,am+.021,ay-.009, az+.03,az+.165, M.afry);                         // pegador vertical
+        box(gMov, am-.022,ay-.056,am+.022,ay-.032, az+.128,az+.142, M.chrome, {cast:false});        // anel prata do pegador
+      }
       else if (f.k==='robot'){                     // robô KaBuM! Smart K800 Pro preto na base autolimpante: base 21,5 × 18 × 26,9; robô Ø 32 × 9,7
         var rcy = (f.y0+f.y1)/2, rbx = f.x0+.18, rcx = f.x1-.16;
         box(gMov, f.x0,rcy-.1075,rbx,rcy+.1075, 0,.269, M.dark);
@@ -1423,22 +1441,20 @@ function init3d(){
       else if (f.k==='bar'){                       // península: nichos de forno e airfryer para a cozinha, ripado para a sala, tampo e lateral de madeira
         var bt = f.h || 1.05, yc = f.yc === undefined ? f.y1-.22 : f.yc, xe = f.x1-.06, xm = (f.x0+xe)/2, fy = f.y0+.02;
         box(gMov, f.x0,f.y0+.05,xe,yc-.03, 0,.08, M.cabGap, {cast:false});
-        box(gMov, f.x0,fy,xe,yc-.03, .08,bt-.04, M.sage);
         if (f.oven){
           var n0 = f.x0+.04, n1 = xe-.03;
+          box(gMov, f.x0,fy,xe,yc-.03, .08,.12, M.sage); box(gMov, f.x0,fy,xe,yc-.03, .56,bt-.04, M.sage);   // nicho de baixo vazado: a airfryer fica dentro
+          box(gMov, f.x0,fy,n0,yc-.03, .12,.56, M.sage); box(gMov, n1,fy,xe,yc-.03, .12,.56, M.sage);
+          box(gMov, n0,yc-.035,n1,yc-.03, .12,.56, M.wood, {cast:false}); box(gMov, n0,fy,n0+.004,yc-.03, .12,.56, M.wood, {cast:false}); box(gMov, n1-.004,fy,n1,yc-.03, .12,.56, M.wood, {cast:false});
+          box(gMov, n0,fy,n1,yc-.03, .555,.56, M.wood, {cast:false});
           box(gMov, n0,fy-.003,n1,fy+.004, .60,1.00, M.dark, {cast:false});         // nicho do forno: 58 × 40 cm
           box(gMov, xm-.2675,fy-.02,xm+.2675,fy+.004, .61,.94, M.steel);            // Britânia BFE41P 36 L: 53,5 × 33 × 37 cm
           box(gMov, xm-.14,fy-.024,xm+.24,fy-.02, .645,.905, M.screen, {cast:false});
           box(gMov, xm-.12,fy-.05,xm+.22,fy-.024, .912,.926, M.chrome, {cast:false});
           [.68,.77,.86].forEach(function(z){ var kb = new T.Mesh(new T.CylinderGeometry(.017,.017,.02,12), M.dark); kb.rotation.x = Math.PI/2; kb.position.set(xm-.205, z, fy-.03); gMov.add(kb); });
-          box(gMov, n0,fy-.003,n1,fy+.004, .12,.56, M.dark, {cast:false});          // nicho de baixo: 58 × 44 cm, com bandeja de correr
-          box(gMov, n0+.02,fy-.07,n1-.02,fy+.004, .12,.14, M.steel, {cast:false});
-          box(gMov, xm-.141,fy-.03,xm+.141,fy+.342, .14,.453, M.dark);              // airfryer Philco PAF65 6,5 L (comprada em 27/11/2026): 28,2 × 31,3 × 37,2 cm
-          box(gMov, xm-.10,fy-.034,xm+.10,fy-.03, .19,.31, M.glassC, {cast:false});   // visor de vidro do cesto
-          box(gMov, xm-.09,fy-.033,xm+.09,fy-.031, .20,.30, M.screen, {cast:false});
-          box(gMov, xm-.05,fy-.07,xm+.05,fy-.03, .32,.345, M.dark, {cast:false});     // pegador do cesto
-          box(gMov, xm-.09,fy-.034,xm+.09,fy-.03, .37,.43, M.screen, {cast:false});   // painel digital
-        } else box(gMov, xm-.003,f.y0+.017,xm+.003,f.y0+.02, .08,bt-.04, M.cabGap, {cast:false});
+          box(gMov, n0+.01,fy,n1-.01,yc-.04, .12,.125, M.steel, {cast:false});        // nicho de baixo: 58 × 44 cm, com bandeja de correr
+        } else { box(gMov, f.x0,fy,xe,yc-.03, .08,bt-.04, M.sage); }
+        if (!f.oven) box(gMov, xm-.003,f.y0+.017,xm+.003,f.y0+.02, .08,bt-.04, M.cabGap, {cast:false});
         box(gMov, f.x0,yc-.03,xe,yc, 0,bt-.04, M.wood);
         n = Math.floor((xe-f.x0-.01)/.045);
         for (i=0;i<n;i++) box(gMov, f.x0+.012+i*.045,yc,f.x0+.037+i*.045,yc+.02, .02,bt-.04, M.wood, {cast:false});
