@@ -373,7 +373,7 @@ function geometry(id){
     var kit = FIX.filter(function(q){ return q.k === 'kitchen'; })[0], ky = kit ? kit.y1 : .50;
     if (kc) gap(2.9,ky, 2.9,kc.y0);                                     // pia ↔ armário da cozinha
     var dsh = FIX.filter(function(q){ return q.k === 'dish'; })[0];
-    if (kc && dsh) gap(3.5,dsh.y1, 3.5,kc.y0);                          // lava-louças ↔ armário da cozinha
+    if (kc && dsh) gap((dsh.x0+dsh.x1)/2,dsh.y1, (dsh.x0+dsh.x1)/2,kc.y0);                          // lava-louças ↔ armário da cozinha
     if (bar){ gap(4.30,ky, 4.30,bar.y0); gap(bar.x1+.01,1.70, 5.45,1.70); }   // pia ↔ forno; ponta da bancada ↔ shaft
     if (rp) gap(6.5,1.75, 6.5,rp.y0);                                   // hall: porta de entrada ↔ ripado
     if (rp && dk) gap(dk.x1,2.82, rp.x0,2.82);                          // entrada da sala: estante ↔ banco do ripado
@@ -420,7 +420,7 @@ function geometry(id){
 /* itens fixos mostrados na planta e nas fotos */
 var FIX = [
   {k:'kitchen',x0:2.42,y0:0,x1:4.65,y1:.60,z:.90,core:3.24},
-  {k:'dish',x0:3.21,y0:.07,x1:3.76,y1:.57,z0:.03,z1:.609},   // Electrolux LS08E inox (comprada em 27/11/2026): 55 × 50 × 60,9, no chão, com a gaveta de talheres em cima
+  {k:'dish',x0:2.555,y0:.07,x1:3.105,y1:.57,z0:.03,z1:.609},   // Electrolux LS08E inox (comprada em 27/11/2026): 55 × 50 × 60,9, no chão, no vão do fogão, centrada embaixo do cooktop
   {k:'vanity',x0:0,y0:0,x1:.80,y1:.49,z:.85},
   {k:'vanity',x0:2.55,y0:3.28,x1:3.05,y1:3.95,z:.85},
   {k:'toilet',x0:.98,y0:1.06,x1:1.60,y1:1.44,side:'x1'},
@@ -1236,23 +1236,31 @@ function init3d(){
         box(gFix, kx-.28,f.y0+.02,kx+.28,f.y0+.44, dz-.003,dz, M.steel, {cast:false});
         box(gFix, kx-.30,f.y0+.48,kx+.30,f.y0+.483, dz+.012,dz+.073, M.screen, {cast:false});
         [-.06,-.02,.02,.06].forEach(function(dx2){ box(gFix, kx+.16+dx2-.012,f.y0+.483,kx+.16+dx2+.012,f.y0+.488, dz+.035,dz+.05, M.chrome, {cast:false}); });
-        // gabinete suspenso: gavetão sob o cooktop, nicho da lava-louças ao lado da pia, duas portas sob a pia
-        var ds = FIX.filter(function(q){ return q.k === 'dish'; })[0], lw0 = ds ? ds.x0-.01 : c0, lw1 = ds ? ds.x1+.01 : dx, sm = (lw1+f.x1-.01)/2;
-        box(gFix, f.x0+.01,f.y0+.02,lw0,fr, zb,zt, M.cab); box(gFix, lw1,f.y0+.02,f.x1-.01,fr, zb,zt, M.cab);
-        if (ds){                                     // gaveta de talheres em cima da lava-louças, alinhada com o primeiro gavetão do cooktop
-          var gz = zt - (zt-zb)/3;
-          box(gFix, lw0,f.y0+.02,lw1,f.y0+.04, 0,gz, M.cabGap, {cast:false});
-          box(gFix, lw0,f.y0+.02,lw1,fr, gz,zt, M.cab);
-          box(gFix, lw0+.006,fr,lw1-.006,fr+.012, zt-.024,zt-.004, M.chrome, {cast:false});
-          box(gFix, lw0,fr,lw1,fr+.003, gz-.002,gz+.002, M.cabGap, {cast:false});
+        // móvel da construtora (descritivo Casa Design, 30/11/2026): gaveteiro de 4 gavetas sob o micro-ondas e armário de 2 portas sob a pia;
+        // o vão do fogão fica livre: lá entra a lava-louças embaixo do cooktop, com uma faixa fixa escondendo o corpo do cooktop
+        var ds = FIX.filter(function(q){ return q.k === 'dish'; })[0], sm = (dx+f.x1-.01)/2, k4 = (zt-zb)/4;
+        box(gFix, c0,f.y0+.02,dx,fr, zb,zt, M.cab);
+        for (k=0;k<4;k++){                           // gaveteiro de quatro gavetas, puxador calha de alumínio
+          var zz = zt - k*k4;
+          box(gFix, c0+.006,fr,dx-.006,fr+.012, zz-.024,zz-.004, M.chrome, {cast:false});
+          if (k) box(gFix, c0,fr,dx,fr+.003, zz-.002,zz+.002, M.cabGap, {cast:false});
         }
-        for (k=0;k<3;k++){                           // três gavetões sob o cooktop
-          var zz = zt - k*(zt-zb)/3;
-          box(gFix, f.x0+.016,fr,lw0-.006,fr+.012, zz-.024,zz-.004, M.chrome, {cast:false});
-          if (k) box(gFix, f.x0+.01,fr,lw0,fr+.003, zz-.002,zz+.002, M.cabGap, {cast:false});
-        }
+        box(gFix, c0-.003,fr,c0+.003,fr+.003, zb,zt, M.cabGap, {cast:false});
+        box(gFix, dx,f.y0+.02,f.x1-.01,fr, zb,zt, M.cab);   // armário da pia, duas portas de giro
+        box(gFix, dx-.003,fr,dx+.003,fr+.003, zb,zt, M.cabGap, {cast:false});
         box(gFix, sm-.003,fr,sm+.003,fr+.003, zb,zt, M.cabGap, {cast:false});
-        box(gFix, lw1+.006,fr,f.x1-.014,fr+.012, zt-.024,zt-.004, M.chrome, {cast:false});
+        box(gFix, dx+.006,fr,f.x1-.014,fr+.012, zt-.024,zt-.004, M.chrome, {cast:false});
+        if (ds){
+          var lw0 = ds.x0-.01, lw1 = ds.x1+.01, fz = ds.z1+.025;
+          box(gFix, lw0,f.y0+.02,lw1,f.y0+.04, 0,fz, M.cabGap, {cast:false});             // fundo do nicho
+          box(gFix, lw0,f.y0+.02,lw1,fr, fz,zt, M.cab);                                     // faixa fixa sobre a máquina
+          box(gFix, lw0,fr,lw1,fr+.003, fz-.002,fz+.002, M.cabGap, {cast:false});
+          [[f.x0+.01,lw0],[lw1,c0]].forEach(function(r){   // sobras do vão do fogão dos dois lados da máquina: painéis fixos (~12 cm)
+            if (r[1]-r[0] < .02) return;
+            box(gFix, r[0],f.y0+.02,r[1],fr, zb,zt, M.cab);
+            box(gFix, r[0],fr,r[0]+.004,fr+.003, zb,zt, M.cabGap, {cast:false}); box(gFix, r[1]-.004,fr,r[1],fr+.003, zb,zt, M.cabGap, {cast:false});
+          });
+        }
         // armários altos: nicho do micro-ondas, duas portas, e um sobre a geladeira
         var u0 = 1.45, u1 = 2.30, ud = f.y0+.34;
         box(gFix, dx,f.y0,f.x1,ud, u0,u1, M.cabUp);
@@ -1264,7 +1272,7 @@ function init3d(){
         box(gFix, c0+.05,ud+.02,dx-.13,ud+.024, u0+.07,1.72, M.screen, {cast:false});
         box(gFix, f.x1,f.y0,5.44,f.y0+.46, 1.92,u1, M.cabUp);
       }
-      else if (f.k==='dish'){                      // lava-louças Electrolux LS08E inox, 8 serviços, no nicho ao lado da pia
+      else if (f.k==='dish'){                      // lava-louças Electrolux LS08E inox, 8 serviços, no vão do fogão embaixo do cooktop
         box(gFix, f.x0,f.y0,f.x1,f.y1, f.z0,f.z1, M.steel);
         box(gFix, f.x0+.02,f.y1,f.x1-.02,f.y1+.004, f.z1-.075,f.z1-.02, M.dark, {cast:false});
         box(gFix, f.x0+.06,f.y1,f.x1-.06,f.y1+.03, f.z1-.115,f.z1-.095, M.chrome, {cast:false});
