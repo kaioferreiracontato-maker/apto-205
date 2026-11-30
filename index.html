@@ -152,6 +152,7 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
           <select id="kit-form"><option value="reta">Reta</option><option value="Lv" selected>Em L</option></select><span></span></div>
         <div class="field"><label for="kit-cook">Cooktop</label>
           <select id="kit-cook"><option value="vao" selected>Sobre a lava-louças</option><option value="gav">Sobre o gaveteiro</option></select><span></span></div>
+        <label class="chk"><input type="checkbox" id="chk-pedra"> Mostrar medidas da pedra</label>
         <label class="chk"><input type="checkbox" id="chk-cesto"> Abrir o cesto de roupa suja</label>
       </section>
 
@@ -260,11 +261,24 @@ var showExtras = false;                            // duas cadeiras a mais no la
 // teste da bancada (30/11/2026): pedra clara/preta; reta, em L (lava e seca no lugar de hoje) ou em L com a lava e seca virada para o corredor
 var kitStone = 'preta', kitForm = 'Lv', kitCook = 'vao', cestoOpen = false, LEG = {x0:1.75,x1:2.45,y1:1.60};
 // cooktop, cuba e gaveteiro: 'vao' = cooktop sobre a lava-louças; 'gav' = gaveteiro, cooktop e depurador num módulo só de 60 cm (x 3,14–3,74) e cuba 10 cm para a direita
+var showStone = false;
 function kitPos(){
-  var f = FIX.filter(function(q){ return q.k === 'kitchen'; })[0], g = kitCook === 'gav', dx = f.core+.50;
-  var kx = g ? dx-.30 : (f.x0+f.core)/2, sx = g ? 4.30 : (dx+f.x1)/2, m = kitForm === 'reta' ? f.x0 : LEG.x1;
-  return {g:g, d0: g ? dx-.60 : f.core, kx:kx, sx:sx, cook:{x0:kx-.29,x1:kx+.29,y0:.07,y1:.53}, sink:{x0:sx-.24,x1:sx+.24,y0:.13,y1:.47},
-    free:[[m,kx-.29],[kx+.29,sx-.24],[sx+.24,f.x1]].map(function(r){ return {k:'seg',x0:r[0],x1:r[1],y0:0,y1:f.y1}; })};
+  var f = FIX.filter(function(q){ return q.k === 'kitchen'; })[0], g = kitCook === 'gav', dx = f.core+.50, small = kitForm !== 'reta';
+  var kx = g ? dx-.30 : (f.x0+f.core)/2, sw = small ? .20 : .24, sx = small ? 4.39 : g ? 4.30 : (dx+f.x1)/2;   // no L: cuba 40 × 34 atrás da porta da direita
+  return {f:f, g:g, small:small, d0: g ? dx-.60 : f.core, kx:kx, sx:sx, cook:{x0:kx-.29,x1:kx+.29,y0:.07,y1:.53}, sink:{x0:sx-sw,x1:sx+sw,y0:.13,y1:.47}};
+}
+function stoneMeas(){                              // medidas da pedra livre entre as coisas (descontados os 2 cm do rodabanca)
+  var p = kitPos(), t = FIX.filter(function(q){ return q.k === 'tank'; })[0], r = [];
+  function m(x0,y0,x1,y1){ r.push({x0:x0,y0:y0,x1:x1,y1:y1}); }
+  if (kitForm !== 'reta'){
+    m(LEG.x0+.02,.20, p.cook.x0,.20);              // parede do canto ↔ cooktop
+    m(LEG.x1,.50, p.cook.x0,.50);                  // quina de dentro do L ↔ cooktop
+    m(1.96,.02, 1.96,t.y0);                        // parede da janela ↔ tanque
+    m(2.12,t.y1, 2.12,LEG.y1-.02);                 // tanque ↔ fim da pedra (em cima da lava e seca)
+  } else m(p.f.x0,.30, p.cook.x0,.30);
+  m(p.cook.x1,.30, p.sink.x0,.30);                 // cooktop ↔ cuba
+  m(p.sink.x1,.30, p.f.x1,.30);                    // cuba ↔ ponta do lado da geladeira
+  return r;
 }
 function geometry(id){
   var recuo = id === 'recuoA', seats = null, route = null;
@@ -479,9 +493,9 @@ var G = geometry('origC');
 var KIND = {sofa:['Sofá-cama (assento a 0,46)',.66], bench:['Banco (assento a 0,47)',null], oval:['Mesa oval',null], table:['Mesa',.76], chair:['Cadeira (assento a 0,50)',.85],
   stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
   rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
-  bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], tank:['Tanque',null,1.15], seg:['Pedra livre',null,1.05], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
+  bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], tank:['Tanque',null,1.15], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
 var dimAll = false, dimOn = {};
-function dimItems(){ return G.mov.concat(FIX, kitPos().free).filter(function(f){ return KIND[f.k]; }); }
+function dimItems(){ return G.mov.concat(FIX).filter(function(f){ return KIND[f.k]; }); }
 function dimsOf(f){
   var K = KIND[f.k], a, b, x, y, h = K[1];
   if (f.rx){ a = 2*Math.max(f.rx,f.ry); b = 2*Math.min(f.rx,f.ry); x = f.cx; y = f.cy; }
@@ -490,7 +504,6 @@ function dimsOf(f){
   if (f.k === 'bench') h = f.bh || .92; else if (f.k === 'oval' || f.k === 'round') h = f.h || .5;
   else if (f.k === 'stool') h = (f.h || .66) + .345; else if (f.k === 'bar') h = f.h || 1.01; else if (f.k === 'kcab') h = f.h;
   var plan = (f.cx !== undefined && !f.rx) ? 'Ø ' + f2(a) : f2(a) + ' × ' + f2(b);
-  if (f.k === 'seg'){ plan = 'livre ' + f2(f.x1-f.x0); y = f.y1+.11; }
   if (f.k === 'kitchen' && kitForm !== 'reta'){ plan = 'L de ' + f2(f.x1-LEG.x0) + ' × ' + f2(LEG.y1); x = 2.12; y = .16; }
   return {name: f.nm || K[0], x:x, y:y, plan:plan, txt: plan + (h ? ' × ' + f2(h) : ''), top: K[2] || ((h || .2) + .25)};
 }
@@ -567,11 +580,11 @@ function drawPlan(){
     G.seats.forEach(function(q, i){ o += '<circle class="p-seat" cx="'+q[0]*S+'" cy="'+q[1]*S+'" r="12"/><text class="p-seattxt" x="'+q[0]*S+'" y="'+(q[1]*S+4.5)+'">'+(i+1)+'</text>'; });
     o += '<text class="p-seatsum" x="'+(5.70*S)+'" y="'+(-0.18*S)+'">'+G.seats.length+' pessoas sentadas</text>';
   }
-  if (showGaps) G.gaps.forEach(function(q){
+  (showGaps ? G.gaps : []).concat(showStone ? stoneMeas().map(function(q){ q.cm = true; return q; }) : []).forEach(function(q){
     var len = Math.hypot(q.x1-q.x0, q.y1-q.y0), hz = Math.abs(q.y1-q.y0) < .01, mx = (q.x0+q.x1)/2*S, my = (q.y0+q.y1)/2*S, c = 'p-gap' + (q.w ? ' p-gapw' : '');
     o += '<line class="'+c+'" x1="'+q.x0*S+'" y1="'+q.y0*S+'" x2="'+q.x1*S+'" y2="'+q.y1*S+'"/>';
     [[q.x0,q.y0],[q.x1,q.y1]].forEach(function(e){ o += hz ? '<line class="p-gap" x1="'+e[0]*S+'" y1="'+(e[1]*S-5)+'" x2="'+e[0]*S+'" y2="'+(e[1]*S+5)+'"/>' : '<line class="p-gap" x1="'+(e[0]*S-5)+'" y1="'+e[1]*S+'" x2="'+(e[0]*S+5)+'" y2="'+e[1]*S+'"/>'; });
-    o += '<text class="p-gaptext" x="'+(hz ? mx : mx+7)+'" y="'+(hz ? my-6 : my+4)+'"'+(hz ? '' : ' style="text-anchor:start"')+'>'+f2(len)+'</text>';
+    o += '<text class="p-gaptext" x="'+(hz ? mx : mx+7)+'" y="'+(hz ? my-6 : my+4)+'"'+(hz ? '' : ' style="text-anchor:start"')+'>'+(q.cm ? Math.round(len*100) : f2(len))+'</text>';
   });
   // linha onde ficava a porta de vidro da varanda
   o += L(4.55,6.00,6.95,6.00,'p-open');
@@ -736,6 +749,7 @@ function setKitchen(){ kitStone = $('kit-stone').value; kitForm = $('kit-form').
 $('kit-stone').addEventListener('change', setKitchen);
 $('kit-form').addEventListener('change', setKitchen);
 $('kit-cook').addEventListener('change', setKitchen);
+$('chk-pedra').addEventListener('change', function(){ showStone = this.checked; drawPlan(); if (three) three.stone(); });
 $('chk-cesto').addEventListener('change', setKitchen);
 $('chk-extras').addEventListener('change', function(){ setExtras(this.checked); });
 $('btn-extras2d').addEventListener('click', function(){ setExtras(!showExtras); });
@@ -1016,8 +1030,8 @@ function init3d(){
 
   var boxes = [], blockers = [], ceilMeshes = [], lamps = [], WOODM = [2.6, .65];
   var gShell = new T.Group(), gFix = new T.Group(), gMov = new T.Group(), gCeil = new T.Group(), gLab = new T.Group(),
-      gCtx = new T.Group(), gSky = new T.Group(), gLamp = new T.Group(), gPaint = new T.Group(), gDim = new T.Group(), gGap = new T.Group(), ceilBand = null, ceilGreen = null;
-  scene.add(gShell, gFix, gMov, gCeil, gLab, gCtx, gSky, gLamp, gPaint, gDim, gGap);
+      gCtx = new T.Group(), gSky = new T.Group(), gLamp = new T.Group(), gPaint = new T.Group(), gDim = new T.Group(), gGap = new T.Group(), gStone = new T.Group(), ceilBand = null, ceilGreen = null;
+  scene.add(gShell, gFix, gMov, gCeil, gLab, gCtx, gSky, gLamp, gPaint, gDim, gGap, gStone);
 
   function box(g, x0,y0,x1,y1, z0,z1, m, opt){
     opt = opt || {};
@@ -1292,11 +1306,21 @@ function init3d(){
         var c0 = f.core, dx = c0+.50, fr = f.y1-.03, zb = .26, zt = f.z-.04, kp = kitPos(), kx = kp.kx, d0 = kp.d0, u2 = kp.g ? dx+.50 : dx, dw = (f.x1-.01-dx)/2, k;
         cx = kp.sx;
         var sx = kitForm === 'reta' ? f.x0 : LEG.x1;
-        kstone(sx,f.y0,f.x1,f.y1, f.z-.04,f.z);
+        var sk = kp.sink, bz = f.z-.04, bb = bz-.17, bt = .008;
+        if (kp.small){                               // pedra recortada e cuba de inox 40 × 34 × 17 por baixo (Tramontina Lavínia 40 como referência)
+          kstone(sx,f.y0,sk.x0,f.y1, bz,f.z); kstone(sk.x1,f.y0,f.x1,f.y1, bz,f.z);
+          kstone(sk.x0,f.y0,sk.x1,sk.y0, bz,f.z); kstone(sk.x0,sk.y1,sk.x1,f.y1, bz,f.z);
+          box(gFix, sk.x0,sk.y0,sk.x1,sk.y1, bb,bb+bt, M.steel);
+          box(gFix, sk.x0-bt,sk.y0-bt,sk.x0,sk.y1+bt, bb,bz, M.steel); box(gFix, sk.x1,sk.y0-bt,sk.x1+bt,sk.y1+bt, bb,bz, M.steel);
+          box(gFix, sk.x0,sk.y0-bt,sk.x1,sk.y0, bb,bz, M.steel); box(gFix, sk.x0,sk.y1,sk.x1,sk.y1+bt, bb,bz, M.steel);
+          cyl(gFix, cx,cy, .045, bb+bt,bb+bt+.004, M.chrome, {seg:20, cast:false}); cyl(gFix, cx,cy, .025, bb+bt+.004,bb+bt+.006, M.dark, {seg:16, cast:false});
+        } else kstone(sx,f.y0,f.x1,f.y1, bz,f.z);
         kstone(sx,f.y0,f.x1,f.y0+.02, f.z,f.z+.10, {cast:false});
         if (kitForm !== 'reta') buildLeg(f);
-        box(gFix, cx-.24,cy-.17,cx+.24,cy+.17, f.z-.18,f.z+.003, M.steel, {cast:false});
-        box(gFix, cx-.21,cy-.14,cx+.21,cy+.14, f.z-.17,f.z+.005, M.dark, {cast:false});
+        if (!kp.small){
+          box(gFix, cx-.24,cy-.17,cx+.24,cy+.17, f.z-.18,f.z+.003, M.steel, {cast:false});
+          box(gFix, cx-.21,cy-.14,cx+.21,cy+.14, f.z-.17,f.z+.005, M.dark, {cast:false});
+        }
         faucet(gFix, cx, f.y0+.07, f.z, 0, 1);
         // cooktop Dako Supreme 4 bocas a gás (comprado em 27/11/2026): 58 × 46, mesa de vidro preto, tripla chama, duas trempes de ferro fundido
         var ky0 = f.y0+.07, ky1 = ky0+.46, kz = f.z+.008;
@@ -1329,7 +1353,10 @@ function init3d(){
         (kp.g ? [.20,.14] : [k4,k4,k4]).reduce(function(h,q){ box(gFix, d0,fr,dx,fr+.003, zt-h-q-.002,zt-h-q+.002, M.cabGap, {cast:false}); return h+q; }, 0);
         (kp.g ? [.20,.34] : [0,k4,2*k4,3*k4]).forEach(function(h){ box(gFix, d0+.006,fr,dx-.006,fr+.012, zt-h-.024,zt-h-.004, M.chrome, {cast:false}); });
         box(gFix, d0-.003,fr,d0+.003,fr+.003, zb,zt, M.cabGap, {cast:false});
-        box(gFix, dx,f.y0+.02,f.x1-.01,fr, zb,zt, M.cab);   // armário da pia, duas portas de giro
+        if (kp.small){                               // oco por dentro, para a cuba aparecer no recorte
+          box(gFix, dx,fr-.018,f.x1-.01,fr, zb,zt, M.cab); box(gFix, dx,f.y0+.02,f.x1-.01,fr-.018, zb,zb+.018, M.cab);
+          box(gFix, dx,f.y0+.02,dx+.018,fr-.018, zb+.018,zt, M.cab); box(gFix, f.x1-.028,f.y0+.02,f.x1-.01,fr-.018, zb+.018,zt, M.cab);
+        } else box(gFix, dx,f.y0+.02,f.x1-.01,fr, zb,zt, M.cab);   // armário da pia, duas portas de giro
         box(gFix, dx-.003,fr,dx+.003,fr+.003, zb,zt, M.cabGap, {cast:false});
         box(gFix, sm-.003,fr,sm+.003,fr+.003, zb,zt, M.cabGap, {cast:false});
         box(gFix, dx+.006,fr,f.x1-.014,fr+.012, zt-.024,zt-.004, M.chrome, {cast:false});
@@ -1997,16 +2024,18 @@ function init3d(){
     });
   }
   var gapMat = new T.MeshBasicMaterial({color:0x17a394, depthTest:false, transparent:true, toneMapped:false});
-  function buildGaps(){                            // passagens: linha no chão com a medida, visível por cima dos móveis
-    while (gGap.children.length){ var o = gGap.children.pop(); if (o.isSprite){ o.material.map.dispose(); o.material.dispose(); } else o.geometry.dispose(); }
-    function bar(x0,y0,x1,y1){
-      var len = Math.hypot(x1-x0, y1-y0), me = new T.Mesh(new T.BoxGeometry(Math.abs(x1-x0) < .01 ? .03 : len, .004, Math.abs(x1-x0) < .01 ? len : .03), gapMat);
-      me.position.set((x0+x1)/2, .03, (y0+y1)/2); me.renderOrder = 9; gGap.add(me);
-    }
-    G.gaps.forEach(function(q){
-      var len = Math.hypot(q.x1-q.x0, q.y1-q.y0), hz = Math.abs(q.y1-q.y0) < .01, txt = f2(len) + ' m';
+  function buildGaps(){                            // passagens no chão e medidas em cima da pedra: linha com a medida, visível por cima dos móveis
+    [gGap, gStone].forEach(function(gr){
+      while (gr.children.length){ var o = gr.children.pop(); if (o.isSprite){ o.material.map.dispose(); o.material.dispose(); } else o.geometry.dispose(); }
+    });
+    function draw(gr, q, txt, z, th, tick, lift, sw){
+      function bar(x0,y0,x1,y1){
+        var len = Math.hypot(x1-x0, y1-y0), me = new T.Mesh(new T.BoxGeometry(Math.abs(x1-x0) < .01 ? th : len, .004, Math.abs(x1-x0) < .01 ? len : th), gapMat);
+        me.position.set((x0+x1)/2, z, (y0+y1)/2); me.renderOrder = 9; gr.add(me);
+      }
+      var hz = Math.abs(q.y1-q.y0) < .01;
       bar(q.x0,q.y0,q.x1,q.y1);
-      [[q.x0,q.y0],[q.x1,q.y1]].forEach(function(e){ if (hz) bar(e[0],e[1]-.08,e[0],e[1]+.08); else bar(e[0]-.08,e[1],e[0]+.08,e[1]); });
+      [[q.x0,q.y0],[q.x1,q.y1]].forEach(function(e){ if (hz) bar(e[0],e[1]-tick,e[0],e[1]+tick); else bar(e[0]-tick,e[1],e[0]+tick,e[1]); });
       var cv = document.createElement('canvas'); cv.width = 224; cv.height = 80; var g = cv.getContext('2d');
       g.font = '700 34px Inter, system-ui, sans-serif'; var w = Math.min(214, g.measureText(txt).width + 30), x = (224-w)/2;
       g.fillStyle = q.w ? 'rgba(15,110,100,.95)' : 'rgba(23,163,148,.96)';
@@ -2014,9 +2043,11 @@ function init3d(){
       g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 112, 41, 200);
       var tx = new T.CanvasTexture(cv); tx.encoding = T.sRGBEncoding;
       var sp = new T.Sprite(new T.SpriteMaterial({map:tx, depthTest:false, transparent:true, toneMapped:false}));
-      sp.position.set((q.x0+q.x1)/2, .22, (q.y0+q.y1)/2); sp.scale.set(.62, .22, 1); sp.renderOrder = 12; gGap.add(sp);
-    });
-    gGap.visible = showGaps;
+      sp.position.set((q.x0+q.x1)/2, z+lift, (q.y0+q.y1)/2); sp.scale.set(sw, sw*80/224, 1); sp.renderOrder = 12; gr.add(sp);
+    }
+    G.gaps.forEach(function(q){ draw(gGap, q, f2(Math.hypot(q.x1-q.x0, q.y1-q.y0)) + ' m', .03, .03, .08, .19, .62); });
+    stoneMeas().forEach(function(q){ draw(gStone, q, Math.round(Math.hypot(q.x1-q.x0, q.y1-q.y0)*100) + ' cm', .906, .010, .035, .055, .30); });
+    gGap.visible = showGaps; gStone.visible = showStone;
   }
   function buildLabels(){
     G.rooms.forEach(function(r){
@@ -2303,6 +2334,7 @@ function init3d(){
     start: function(){ if (running) return; running = true; resize(); last = performance.now(); requestAnimationFrame(frame); },
     stop: function(){ running = false; },
     gaps: function(){ gGap.visible = showGaps; },
+    stone: function(){ gStone.visible = showStone; },
     dims: function(){ gDim.children.forEach(function(sp){ sp.visible = !!dimOn[sp.userData.i]; }); },
     rebuild: function(){ build(); gMov.visible = $('chk-furn').checked; if (mode === 'walk'){ var q = collide(walk.x, walk.z); walk.x = q[0]; walk.z = q[1]; } },
     debug: {setMode:setMode, walk:walk, orb:orb, cam:cam, pick:pick, focusAt:focusAt, zoomAt:zoomAt, keys:keys, collide:collide, get lamps(){ return lamps; }, renderer:renderer, scene:scene}
