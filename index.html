@@ -361,8 +361,8 @@ function geometry(id){
       {k:'bench',x0:6.41,y0:6.65,x1:6.86,y1:7.47,back:'x1',bh:.66,pillows:true,pet:true,nm:'Banco da varanda (assento a 0,47, caminha embaixo)'},
       {k:'pendant',type:'globe',cx:6.62,cy:7.03,z:1.70},
       {k:'pendant',type:'sconce',cx:6.86,cy:6.74,z:1.42},
-      {k:'luna',x0:5.05,y0:6.78,x1:5.65,y1:7.42,face:[1,0],nm:'Poltrona Luna bouclê verde 64 × 60 × 75, virada para o banco'},   // 09/12/2026: kit Belufan (MadeiraMadeira 184393510). Antes: Leo Stof {k:'leo',x0:5.185,y0:6.78,x1:5.745,y1:7.45}
-      {k:'lunapuff',cx:6.16,cy:7.18,r:.2125,nm:'Puff Luna Ø 0,425 × 0,515, na frente do banco'},   // 09/12/2026: Tok&Stok, nozes/bege, no lugar da poltrona em A {k:'achair',x0:5.185,y0:6.90,x1:5.745,y1:7.43}   // poltrona de braço em A: madeira, assento e encosto curvo estofados em caramelo; 56 L × 53 P × 85 A (foto enviada em 23/11/2026). Antes: concha {k:'tub',x0:5.085,y0:6.86,x1:5.845,y1:7.43}
+      {k:'luna',x0:5.22,y0:6.78,x1:5.82,y1:7.42,face:[1,0],nm:'Poltrona Luna 64 × 60 × 75, no verde do sofá, virada para o banco'},   // 09/12/2026: kit Belufan (MadeiraMadeira 184393510). Antes: Leo Stof {k:'leo',x0:5.185,y0:6.78,x1:5.745,y1:7.45}
+      {k:'ott',x0:6.00,y0:7.00,x1:6.36,y1:7.38,nm:'Pufe igual aos da sala, na frente do banco (0,36 × 0,38 × 0,42)'},   // 09/12/2026: no lugar do puff Luna, que ficou grande   // 09/12/2026: Tok&Stok, nozes/bege, no lugar da poltrona em A {k:'achair',x0:5.185,y0:6.90,x1:5.745,y1:7.43}   // poltrona de braço em A: madeira, assento e encosto curvo estofados em caramelo; 56 L × 53 P × 85 A (foto enviada em 23/11/2026). Antes: concha {k:'tub',x0:5.085,y0:6.86,x1:5.845,y1:7.43}
       {k:'plant',cx:4.13,cy:4.03,r:.11,h:.75},
       {k:'plant',cx:4.76,cy:6.04,r:.055,h:.24,z:.65},
       {k:'plant',cx:4.44,cy:1.78,r:.055,h:.22,z:1.05});
@@ -1934,7 +1934,7 @@ function init3d(){
         oback.castShadow = true; oback.receiveShadow = true; og.add(oback);
       }
       else if (f.k==='luna' || f.k==='lunapuff'){  // kit Luna: corpo redondo em bouclê verde-sálvia, pés de lâmina de madeira por fora; poltrona com encosto curvo que vira braço e almofada
-        if (!M.sage2) M.sage2 = std({color:0x9aa486, map:TX.boucle, roughness:1, env:.2});
+        if (!M.sage2) M.sage2 = M.sofa;   // mesmo verde do sofá e dos pufes
         if (!M.lunaW) M.lunaW = std({color:0xb06a35, roughness:.55});
         var ng = new T.Group(); gMov.add(ng);
         var nr, nz0 = .14, legs, ncx, ncy;
