@@ -307,8 +307,8 @@ function geometry(id){
   var doors = [
     {h:[6.90,1.75],c:[6.10,1.75],o:[6.90,2.55], closed3d:true},
     {h:[.04,1.60],c:[.64,1.60],o:[.04,1.00],wc:1.675},
-    {h:[3.77,3.95],c:[3.17,3.95],o:[3.77,3.35],wc:4.025},
-    {h:[2.88,4.90],c:[2.88,4.18],o:[2.16,4.90],wc:2.93}
+    {h:[3.77,3.95],c:[3.17,3.95],o:[3.77,3.35],wc:4.025,wood:true},   // portas do corredor: de madeira (09/12/2026)
+    {h:[2.88,4.90],c:[2.88,4.18],o:[2.16,4.90],wc:2.93,wood:true}
   ];
   var estar, quarto, ghost = [], notes = [], inL = kitForm !== 'reta', virada = kitForm === 'Lv';
   FIX.forEach(function(f){ if (f.k === 'tank'){ var t = virada ? [1.87,.54,2.37,.94] : inL ? [1.93,1.02,2.33,1.52] : [1.76,1.04,2.18,1.55]; f.x0 = t[0]; f.y0 = t[1]; f.x1 = t[2]; f.y1 = t[3]; } });
@@ -331,7 +331,7 @@ function geometry(id){
     {k:'tv',x0:2.355,y0:2.965,x1:2.40,y1:3.935,z:1.05,hh:.56});
   if (!recuo){
     walls.push({x0:1.35,y0:4.95,x1:4.55,y1:5.10, ops:[door(3.66,4.38)]}, {x0:4.40,y0:5.10,x1:4.55,y1:7.65});
-    doors.push({h:[4.38,5.10],c:[3.66,5.10],o:[4.38,5.82],wc:5.025});
+    doors.push({h:[4.38,5.10],c:[3.66,5.10],o:[4.38,5.82],wc:5.025,wood:true});
     estar = {wood:true,name:['Estar / jantar'],area:12.80,dims:[3.00,4.25],lab:[5.42,4.42],
       pts:[[3.95,1.75],[6.95,1.75],[6.95,6.00],[4.55,6.00],[4.55,4.95],[2.98,4.95],[2.98,4.10],[3.95,4.10]]};
     quarto = {name:['Quarto'],area:7.32,dims:[3.05,2.40],lab:[2.70,6.22], pts:[[1.35,5.10],[4.40,5.10],[4.40,7.50],[1.35,7.50]]};
@@ -385,7 +385,7 @@ function geometry(id){
       {x0:3.80,y0:5.10,x1:3.95,y1:5.95, ops: A ? [] : [door(5.15,5.87)]},
       {x0:3.80,y0:5.95,x1:4.40,y1:6.10},
       {x0:4.40,y0:5.95,x1:4.55,y1:7.65});
-    doors.push(A ? {h:[3.78,5.10],c:[3.06,5.10],o:[3.78,5.82],wc:5.025} : {h:[3.80,5.15],c:[3.80,5.87],o:[3.08,5.15]});
+    doors.push(A ? {h:[3.78,5.10],c:[3.06,5.10],o:[3.78,5.82],wc:5.025,wood:true} : {h:[3.80,5.15],c:[3.80,5.87],o:[3.08,5.15],wood:true});
     estar = {wood:true,name:['Estar / jantar'],area:13.40,dims:[3.00,4.25],lab:[5.42,4.42],changed:true,
       pts:[[3.95,1.75],[6.95,1.75],[6.95,6.00],[4.55,6.00],[4.55,5.95],[3.95,5.95],[3.95,4.95],[2.98,4.95],[2.98,4.10],[3.95,4.10]]};
     quarto = {name:['Quarto'],area:6.72,dims:[3.05,2.40],lab:[2.60,6.22],changed:true,dimNote:' · 2,45 na entrada',
@@ -451,7 +451,7 @@ function geometry(id){
     {name:['Banho','social'],table:'Banho social',area:2.81,dims:[1.25,2.20],lab:[3.30,2.72],wet:true,
      pts:[[2.55,1.75],[3.80,1.75],[3.80,3.95],[2.55,3.95]]},
     estar, quarto,
-    {name:['Varanda'],area:3.59,dims:[2.40,1.50],lab:[6.02,6.62],wet:true,
+    {name:['Varanda'],area:3.59,dims:[2.40,1.50],lab:[6.02,6.62],wet:true,wood:true,   // 09/12/2026: piso de madeira igual ao da sala
      pts:[[4.55,6.00],[6.95,6.00],[6.95,7.50],[4.55,7.50]]}
   ];
   var solids = [], ops = [];
@@ -1242,8 +1242,9 @@ function init3d(){
       if (d.wc !== undefined && $('chk-doors').checked){
         var ax = Math.abs(d.c[0]-d.h[0]) > .01, p0 = ax ? Math.min(d.c[0],d.h[0]) : Math.min(d.c[1],d.h[1]), p1 = ax ? Math.max(d.c[0],d.h[0]) : Math.max(d.c[1],d.h[1]);
         var kn = (ax ? d.c[0] : d.c[1]) > (p0+p1)/2 ? p1-.09 : p0+.05;
-        if (ax){ box(gShell, p0,d.wc-.018,p1,d.wc+.018, 0,2.06, M.door); box(gShell, kn,d.wc-.05,kn+.04,d.wc+.05, 1.0,1.03, M.chrome, {cast:false}); }
-        else { box(gShell, d.wc-.018,p0,d.wc+.018,p1, 0,2.06, M.door); box(gShell, d.wc-.05,kn,d.wc+.05,kn+.04, 1.0,1.03, M.chrome, {cast:false}); }
+        var dm = d.wood ? M.wood : M.door;
+        if (ax){ box(gShell, p0,d.wc-.018,p1,d.wc+.018, 0,2.06, dm); box(gShell, kn,d.wc-.05,kn+.04,d.wc+.05, 1.0,1.03, M.chrome, {cast:false}); }
+        else { box(gShell, d.wc-.018,p0,d.wc+.018,p1, 0,2.06, dm); box(gShell, d.wc-.05,kn,d.wc+.05,kn+.04, 1.0,1.03, M.chrome, {cast:false}); }
         return;
       }
       var e = d.closed3d ? d.c : d.o, t = .035;
@@ -1252,7 +1253,7 @@ function init3d(){
       if (!alongX){ if (d.c[0] > d.h[0]) x1 += t; else x0 -= t; }
       else if (d.closed3d){ y0 -= .09; y1 = y0 + t; }
       else if (d.c[1] < d.h[1]) y0 -= t; else y1 += t;
-      box(gShell, x0,y0,x1,y1, 0,2.06, M.door);
+      box(gShell, x0,y0,x1,y1, 0,2.06, d.wood ? M.wood : M.door);
       var hx = alongX ? (e[0] > d.h[0] ? x1-.09 : x0+.05) : x0-.03, hy = alongX ? y0-.03 : (e[1] > d.h[1] ? y1-.09 : y0+.05);
       if (alongX) box(gShell, hx,hy,hx+.04,hy+t+.06, 1.0,1.03, M.chrome, {cast:false});
       else box(gShell, hx,hy,hx+t+.06,hy+.04, 1.0,1.03, M.chrome, {cast:false});
