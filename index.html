@@ -255,7 +255,7 @@ function win(a,b,sill){ return {a:a,b:b,sill:sill||1.1,head:2.1,type:'win'}; }
 function door(a,b){ return {a:a,b:b,sill:0,head:2.1,type:'door'}; }
 var DESC = {
   orig: 'Opção A. Parede como a construtora entrega. A TV de 50" fica na parede do quarto, deslocada para o lado da varanda, com o sofá-cama Marad de 2,10 m em frente. Mesa de 4 lugares junto ao banheiro e bancada com 2 banquetas no vão da cozinha, que deixa 0,60 m de passagem.',
-  origC: 'Opção A2. Mesma parede da A, com a sala reorganizada. Logo depois da porta, banco sem encosto que serve de sapateira; o banco segue em L pela parede até perto do sofá, com mesa oval de 1,20 × 0,76 m no sentido do sofá e uma cadeira estofada do lado livre. Sofá-cama de 2,10 m na mesma parede e, na varanda, o banco na cor do sofá com o arco pintado atrás. Na parede do banheiro, estante aberta de tubos pretos com prateleiras de madeira de 28 cm; a prateleira a 0,75 m serve de mesa e os bancos cabem embaixo. Bancada da cozinha a 0,75 m, com dois bancos na altura de cadeira (assento a 47 cm), que também servem na mesa e na varanda. Móvel gourmet com cafeteira na parede do quarto. Pintura proposta: Castelo do Deserto nas paredes, Chocolate Quente na parede do sofá, na faixa do teto e no arco, Pomar Verde na parede da TV e no corredor inteiro. Na cozinha, ripado entre a bancada e a lava-roupas e Chocolate Quente na parede da bancada.',
+  origC: 'Opção A2. Mesma parede da A, com a sala reorganizada. Logo depois da porta, banco sem encosto que serve de sapateira; o banco segue em L pela parede até perto do sofá, com mesa oval de 1,20 × 0,76 m no sentido do sofá e uma cadeira estofada do lado livre. Sofá-cama de 2,10 m na mesma parede e, na varanda, banco em L na cor do sofá com o arco pintado atrás; o lado do guarda-corpo tem 1,85 m livres para deitar e a caminha da cachorra embaixo. Na parede do banheiro, estante aberta de tubos pretos com prateleiras de madeira de 28 cm; a prateleira a 0,75 m serve de mesa e os bancos cabem embaixo. Bancada da cozinha a 0,75 m, com dois bancos na altura de cadeira (assento a 47 cm), que também servem na mesa e na varanda. Móvel gourmet com cafeteira na parede do quarto. Pintura proposta: Castelo do Deserto nas paredes, Chocolate Quente na parede do sofá, na faixa do teto e no arco, Pomar Verde na parede da TV e no corredor inteiro. Na cozinha, ripado entre a bancada e a lava-roupas e Chocolate Quente na parede da bancada.',
   recuoA: 'Opção B. A parede entre o quarto e a sala recua 60 cm, alinhada com a parede do banheiro, só até a linha da varanda, e o nicho vira canto alemão. A TV de 50" vai para a parede do banheiro e o sofá-cama Marad de 2,10 m para a parede do vizinho. A sala ganha 0,60 m² e o quarto perde o mesmo. A porta do quarto fica de frente para a do banheiro.'
 };
 var showMeet = false;                              // simulação de reunião: cadeiras em roda e lugares numerados
@@ -358,10 +358,11 @@ function geometry(id){
       {k:'chair2',cx:4.36,cy:3.25,r:.22,ang:Math.PI},
       {k:'robot',x0:3.95,y0:3.55,x1:4.42,y1:3.87},      // robô KaBuM! K800 Pro (comprado em 27/11/2026) na base autolimpante, embaixo da ponta da mesa do computador   // cadeira igual à da mesa de jantar, encaixada sob a mesa do computador
       {k:'gourmet',x0:4.55,y0:6.25,x1:4.87,y1:7.45},
-      {k:'bench',x0:6.41,y0:6.65,x1:6.86,y1:7.47,back:'x1',bh:.66,pillows:true,pet:true,nm:'Banco da varanda (assento a 0,47, caminha embaixo)'},
+      {k:'bench',x0:6.41,y0:6.65,x1:6.86,y1:7.47,back:'x1',bh:.66,pillows:true,nm:'Banco da varanda, lado da parede (assento a 0,47)'},
+      {k:'bench',x0:4.92,y0:6.85,x1:6.41,y1:7.47,back:'none',day:true,bh:.47,nm:'Banco em L para deitar: 1,85 m livres até o encosto, 62 cm de fundo (caminha embaixo)'},   // 09/12/2026: no lugar da poltrona; almofadas soltas no guarda-corpo
       {k:'pendant',type:'globe',cx:6.62,cy:7.03,z:1.70},
       {k:'pendant',type:'sconce',cx:6.86,cy:6.74,z:1.42},
-      {k:'achair',x0:5.185,y0:6.90,x1:5.745,y1:7.43},   // poltrona de braço em A: madeira, assento e encosto curvo estofados em caramelo; 56 L × 53 P × 85 A (foto enviada em 23/11/2026). Antes: concha {k:'tub',x0:5.085,y0:6.86,x1:5.845,y1:7.43}
+      // {k:'achair',x0:5.185,y0:6.90,x1:5.745,y1:7.43},   // saiu em 09/12/2026 para o banco em L   // poltrona de braço em A: madeira, assento e encosto curvo estofados em caramelo; 56 L × 53 P × 85 A (foto enviada em 23/11/2026). Antes: concha {k:'tub',x0:5.085,y0:6.86,x1:5.845,y1:7.43}
       {k:'plant',cx:4.13,cy:4.03,r:.11,h:.75},
       {k:'plant',cx:4.76,cy:6.04,r:.055,h:.24,z:.65},
       {k:'plant',cx:4.44,cy:1.78,r:.055,h:.22,z:1.05});
@@ -372,7 +373,7 @@ function geometry(id){
         mov.push({k:'chair2',cx:q[0],cy:q[1],r:.22,ang:Math.atan2(4.30-q[1], 5.70-q[0]),meet:true,nm:'Cadeira da roda (assento a 0,47)'});
       });
       seats = [[6.32,4.93],[6.32,5.60],[6.32,6.27], [6.17,2.90],[6.70,3.30],[6.70,3.88], [6.12,4.08], [5.06,5.31],[5.06,5.89],
-        [5.15,4.82],[4.90,4.18],[4.98,3.48],[5.50,2.98], [4.30,2.21], [6.62,6.86],[6.62,7.26],[5.465,7.15]];
+        [5.15,4.82],[4.90,4.18],[4.98,3.48],[5.50,2.98], [4.30,2.21], [6.62,6.86],[6.62,7.26],[5.60,7.16]];
       route = [[6.45,2.18],[5.40,2.36],[4.50,2.60],[4.45,4.52],[3.80,4.52]];   // sobra ~40 cm entre a roda e a mesa do computador / vaso
     }
     if (id === 'origC' && showExtras && !showMeet) mov = mov.filter(function(f){ return !(f.k === 'chair2' && f.cx < 4.5); });   // a cadeira do computador vira uma das extras
@@ -432,9 +433,10 @@ function geometry(id){
     gap(3.95,3.30, 6.95,3.30, true);                                    // largura da sala no jantar (parede a parede)
     if (!recuo) gap(4.55,5.80, 6.95,5.80, true);                        // largura da sala na TV (parede a parede)
     if (gm && rd) gap(gm.x1,rd.cy, rd.cx-rd.r,rd.cy);                   // móvel do café ↔ mesa redonda
-    var sw = first('achair') || first('tub') || first('armchair'), pb = mov.filter(function(f){ return f.k === 'bench' && f.pet; })[0];
+    var sw = first('achair') || first('tub') || first('armchair'), pb = mov.filter(function(f){ return f.k === 'bench' && (f.pet || f.day); })[0];
     if (gm && sw) gap(gm.x1,(sw.y0+sw.y1)/2, sw.x0,(sw.y0+sw.y1)/2);    // aparador do café ↔ poltrona
     if (sw && pb) gap(sw.x1,(sw.y0+sw.y1)/2, pb.x0,(sw.y0+sw.y1)/2);    // poltrona ↔ banco da varanda
+    if (pb && pb.day) gap(5.45,6.00, 5.45,pb.y0);                       // varanda: linha da antiga porta ↔ banco em L
     if (sb && wds[0]) gap(1.5,wds[0].y1, 1.5,sb.y0);                    // suíte: guarda-roupa ↔ cama
     if (sb && pt && pt.y0 > sb.y1) gap(.9,sb.y1, .9,pt.y0);             // suíte: cama ↔ penteadeira
     if (sb) gap(sb.x1,sb.y0+.09, 2.40,sb.y0+.09);                       // suíte: pé da cama ↔ parede
@@ -1168,7 +1170,7 @@ function init3d(){
     if (k !== autoKey){ autoKey = k; applyCut(); }
   }
   var FOCUS = {tudo:[3.5,3.75,13.5], sala:[5.45,4.55,9.5], cozinha:[3.6,.9,8], bancada:[3.50,.35,3.25,.04,1.04,1.05], servico:[2.45,.80,3.0,.40,.72,.75], suite:[1.2,3.3,8], quarto:[2.9,6.3,8],
-    caminha:[6.5,7.06,1.9,-.9,1.2,.25]};   // vista pronta: [x, y, distância, giro, inclinação, altura fixa da mira]
+    caminha:[5.97,7.10,1.9,-.9,1.2,.25]};   // vista pronta: [x, y, distância, giro, inclinação, altura fixa da mira]
 
   /* --- tudo que depende do layout --- */
   function build(){
@@ -1706,6 +1708,22 @@ function init3d(){
             var sp = new T.Mesh(new T.SphereGeometry(q[2], 14, 10), M.boucle); sp.position.set(q[0], q[3], q[1]); sp.receiveShadow = true; gMov.add(sp);
           });
           var pc = new T.Mesh(new T.SphereGeometry(1, 22, 12), M.terra); pc.scale.set((p1-p0)/2-.085, .075, (q1-q0)/2-.10); pc.position.set((p0+p1)/2-.01, .085, (q0+q1)/2); pc.receiveShadow = true; gMov.add(pc);
+        } else if (f.day){                          // lado comprido do L: dá para deitar; base fechada, nicho aberto para a sala com a caminha, colchonete e almofadas soltas
+          var px0 = f.x1-.84, px1 = f.x1-.02;
+          box(gMov, f.x0,f.y0+.03,px0,f.y1, 0,.36, M.wood);
+          box(gMov, px0,f.y0,f.x1,f.y1, .33,.36, M.wood); box(gMov, px0,f.y1-.02,f.x1,f.y1, 0,.33, M.wood, {cast:false});
+          box(gMov, px0,f.y0,px0+.02,f.y1, 0,.33, M.wood);
+          var c0 = px0+.03, c1 = px1-.01, d0 = f.y0+.05, d1 = f.y1-.04, cr = .06, cz = .09;
+          box(gMov, c0+.02,d0+.03,c1-.02,d1-.03, 0,.05, M.boucle, {cast:false});
+          rod(gMov, c0+cr,d1-cr,cz, c1-cr,d1-cr,cz, cr, M.boucle, {seg:16, cast:false});
+          rod(gMov, c0+cr,d0+.05,cz, c0+cr,d1-cr,cz, cr, M.boucle, {seg:16, cast:false}); rod(gMov, c1-cr,d0+.05,cz, c1-cr,d1-cr,cz, cr, M.boucle, {seg:16, cast:false});
+          rod(gMov, c0+cr,d0+.045,.05, c1-cr,d0+.045,.05, .042, M.boucle, {seg:14, cast:false});
+          var pc2 = new T.Mesh(new T.SphereGeometry(1, 22, 12), M.terra); pc2.scale.set((c1-c0)/2-.10, .075, (d1-d0)/2-.085); pc2.position.set((c0+c1)/2, .085, (d0+d1)/2+.01); pc2.receiveShadow = true; gMov.add(pc2);
+          box(gMov, f.x0+.004,f.y0+.004,f.x1,f.y1-.004, .36,.47, um);
+          rod(gMov, f.x0+.09,f.y0+.10,.555, f.x0+.09,f.y1-.10,.555, .085, M.boucle, {seg:18});   // rolo na cabeceira
+          [[.30,.78,M.terra],[.86,1.34,M.boucle]].forEach(function(q){                         // almofadas soltas encostadas no guarda-corpo: tira para deitar
+            box(gMov, f.x0+q[0],f.y1-.17,f.x0+q[1],f.y1-.03, .47,.86, q[2]);
+          });
         } else if (f.shoe){                         // sapateira aberta: laterais, prateleira no meio e sapatos
           box(gMov, f.x0,f.y0,f.x0+.02,f.y1, 0,.40, M.wood); box(gMov, f.x1-.02,f.y0,f.x1,f.y1, 0,.40, M.wood);
           box(gMov, f.x0,f.y1-.015,f.x1,f.y1, 0,.40, M.wood); box(gMov, f.x0+.02,f.y0,f.x1-.02,f.y1, .38,.40, M.wood);   // aberta para o lado da porta
