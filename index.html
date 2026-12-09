@@ -361,7 +361,8 @@ function geometry(id){
       {k:'bench',x0:6.41,y0:6.65,x1:6.86,y1:7.47,back:'x1',bh:.66,pillows:true,pet:true,nm:'Banco da varanda (assento a 0,47, caminha embaixo)'},
       {k:'pendant',type:'globe',cx:6.62,cy:7.03,z:1.70},
       {k:'pendant',type:'sconce',cx:6.86,cy:6.74,z:1.42},
-      {k:'leo',x0:5.185,y0:6.78,x1:5.745,y1:7.45,nm:'Poltrona Leo Stof 56 × 67 × 68 (assento a 0,36)'},   // 09/12/2026: Tok&Stok, nozes/bege, no lugar da poltrona em A {k:'achair',x0:5.185,y0:6.90,x1:5.745,y1:7.43}   // poltrona de braço em A: madeira, assento e encosto curvo estofados em caramelo; 56 L × 53 P × 85 A (foto enviada em 23/11/2026). Antes: concha {k:'tub',x0:5.085,y0:6.86,x1:5.845,y1:7.43}
+      {k:'luna',x0:5.05,y0:6.78,x1:5.65,y1:7.42,face:[1,0],nm:'Poltrona Luna bouclê verde 64 × 60 × 75, virada para o banco'},   // 09/12/2026: kit Belufan (MadeiraMadeira 184393510). Antes: Leo Stof {k:'leo',x0:5.185,y0:6.78,x1:5.745,y1:7.45}
+      {k:'lunapuff',cx:6.16,cy:7.18,r:.2125,nm:'Puff Luna Ø 0,425 × 0,515, na frente do banco'},   // 09/12/2026: Tok&Stok, nozes/bege, no lugar da poltrona em A {k:'achair',x0:5.185,y0:6.90,x1:5.745,y1:7.43}   // poltrona de braço em A: madeira, assento e encosto curvo estofados em caramelo; 56 L × 53 P × 85 A (foto enviada em 23/11/2026). Antes: concha {k:'tub',x0:5.085,y0:6.86,x1:5.845,y1:7.43}
       {k:'plant',cx:4.13,cy:4.03,r:.11,h:.75},
       {k:'plant',cx:4.76,cy:6.04,r:.055,h:.24,z:.65},
       {k:'plant',cx:4.44,cy:1.78,r:.055,h:.22,z:1.05});
@@ -432,7 +433,7 @@ function geometry(id){
     gap(3.95,3.30, 6.95,3.30, true);                                    // largura da sala no jantar (parede a parede)
     if (!recuo) gap(4.55,5.80, 6.95,5.80, true);                        // largura da sala na TV (parede a parede)
     if (gm && rd) gap(gm.x1,rd.cy, rd.cx-rd.r,rd.cy);                   // móvel do café ↔ mesa redonda
-    var sw = first('leo') || first('achair') || first('tub') || first('armchair'), pb = mov.filter(function(f){ return f.k === 'bench' && f.pet; })[0];
+    var sw = mov.some(function(f){ return f.k === 'luna'; }) ? null : first('leo') || first('achair') || first('tub') || first('armchair'), pb = mov.filter(function(f){ return f.k === 'bench' && f.pet; })[0];
     if (gm && sw) gap(gm.x1,(sw.y0+sw.y1)/2, sw.x0,(sw.y0+sw.y1)/2);    // aparador do café ↔ poltrona
     if (sw && pb) gap(sw.x1,(sw.y0+sw.y1)/2, pb.x0,(sw.y0+sw.y1)/2);    // poltrona ↔ banco da varanda
     if (sb && wds[0]) gap(1.5,wds[0].y1, 1.5,sb.y0);                    // suíte: guarda-roupa ↔ cama
@@ -495,7 +496,7 @@ var G = geometry('origC');
 
 /* ---------- medidas dos móveis: [nome, altura, altura do rótulo no 3D] ---------- */
 var KIND = {sofa:['Sofá-cama (assento a 0,46)',.66], bench:['Banco (assento a 0,47)',null], oval:['Mesa oval',null], table:['Mesa',.76], chair:['Cadeira (assento a 0,50)',.85],
-  stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
+  stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], luna:['Poltrona Luna (assento a 0,42)',.75], lunapuff:['Puff Luna',.515], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
   rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
   bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], tank:['Tanque',null,1.15], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
 var dimAll = false, dimOn = {};
@@ -1223,12 +1224,13 @@ function init3d(){
         [op.x0, (op.x0+op.x1)/2-.02, op.x1-.04].forEach(function(xx){ box(gShell, xx,mid-.03,xx+.04,mid+.03, op.sill,op.head, M.frame, {cast:false}); });
         box(gShell, op.x0-.02,op.y0-.02,op.x1+.02,op.y1+.02, op.sill-.03,op.sill, M.granite, {cast:false});
       } else if (op.type === 'door'){
+        var tm = G.doors.some(function(d){ return d.wood && d.h[0] > op.x0-.12 && d.h[0] < op.x1+.12 && d.h[1] > op.y0-.12 && d.h[1] < op.y1+.12; }) ? M.wood : M.trim;   // portas de madeira: moldura de madeira também
         if (op.horiz){
-          [op.x0, op.x1-.035].forEach(function(xx){ box(gShell, xx,op.y0-.014,xx+.035,op.y1+.014, 0,2.1, M.trim, {cast:false}); });
-          box(gShell, op.x0,op.y0-.014,op.x1,op.y1+.014, 2.065,2.1, M.trim, {cast:false});
+          [op.x0, op.x1-.035].forEach(function(xx){ box(gShell, xx,op.y0-.014,xx+.035,op.y1+.014, 0,2.1, tm, {cast:false}); });
+          box(gShell, op.x0,op.y0-.014,op.x1,op.y1+.014, 2.065,2.1, tm, {cast:false});
         } else {
-          [op.y0, op.y1-.035].forEach(function(yy){ box(gShell, op.x0-.014,yy,op.x1+.014,yy+.035, 0,2.1, M.trim, {cast:false}); });
-          box(gShell, op.x0-.014,op.y0,op.x1+.014,op.y1, 2.065,2.1, M.trim, {cast:false});
+          [op.y0, op.y1-.035].forEach(function(yy){ box(gShell, op.x0-.014,yy,op.x1+.014,yy+.035, 0,2.1, tm, {cast:false}); });
+          box(gShell, op.x0-.014,op.y0,op.x1+.014,op.y1, 2.065,2.1, tm, {cast:false});
         }
       }
     });
@@ -1930,6 +1932,42 @@ function init3d(){
         oseat.castShadow = true; oseat.receiveShadow = true; og.add(oseat);
         var oback = new T.Mesh(new T.BoxGeometry(2*ow-.07, .25, .065), M.boucle); oback.position.set(0, .555, od-.12); oback.rotation.x = .30;
         oback.castShadow = true; oback.receiveShadow = true; og.add(oback);
+      }
+      else if (f.k==='luna' || f.k==='lunapuff'){  // kit Luna: corpo redondo em bouclê verde-sálvia, pés de lâmina de madeira por fora; poltrona com encosto curvo que vira braço e almofada
+        if (!M.sage2) M.sage2 = std({color:0x9aa486, map:TX.boucle, roughness:1, env:.2});
+        if (!M.lunaW) M.lunaW = std({color:0xb06a35, roughness:.55});
+        var ng = new T.Group(); gMov.add(ng);
+        var nr, nz0 = .14, legs, ncx, ncy;
+        if (f.k === 'lunapuff'){
+          ncx = f.cx; ncy = f.cy; nr = f.r; ng.position.set(ncx, 0, ncy);
+          var pb2 = new T.Mesh(new T.CylinderGeometry(nr-.005, nr-.005, .515-nz0, 32), M.sage2); pb2.position.y = (nz0+.515)/2; pb2.castShadow = pb2.receiveShadow = true; ng.add(pb2);
+          var pt2 = new T.Mesh(new T.TorusGeometry(nr-.03, .028, 10, 32), M.sage2); pt2.rotation.x = Math.PI/2; pt2.position.y = .515-.028; ng.add(pt2);
+          legs = [0, 2.094, 4.189];
+        } else {
+          ncx = (f.x0+f.x1)/2; ncy = (f.y0+f.y1)/2; ng.position.set(ncx, 0, ncy);
+          nr = Math.min(f.x1-f.x0, f.y1-f.y0)/2;
+          var sb2 = new T.Mesh(new T.CylinderGeometry(nr-.01, nr-.02, .42-nz0, 36), M.sage2); sb2.position.y = (nz0+.42)/2; sb2.castShadow = sb2.receiveShadow = true; ng.add(sb2);
+          var st2 = new T.Mesh(new T.TorusGeometry(nr-.05, .04, 10, 36), M.sage2); st2.rotation.x = Math.PI/2; st2.position.y = .40; ng.add(st2);
+          var sc2 = new T.Mesh(new T.CylinderGeometry(nr-.05, nr-.05, .05, 36), M.sage2); sc2.position.y = .415; ng.add(sc2);
+          var bn2 = 26, ba0 = Math.PI/2-1.95, ba1 = Math.PI/2+1.95;           // encosto: faixa curva atrás, descendo nos braços
+          for (i=0;i<bn2;i++){
+            var bam = ba0+(ba1-ba0)*(i+.5)/bn2, bx = (nr-.06)*Math.cos(bam), by = (nr-.06)*Math.sin(bam);
+            var bsl = (nr-.06)*(ba1-ba0)/bn2*1.12, bhz = .62 + .13*Math.pow(Math.max(0, Math.sin(bam)), 1.5);
+            var bm2 = new T.Mesh(new T.BoxGeometry(bsl, bhz-.40, .12), M.sage2); bm2.position.set(bx, (.40+bhz)/2, by); bm2.rotation.y = Math.atan2(-Math.cos(bam), -Math.sin(bam));
+            bm2.castShadow = bm2.receiveShadow = true; ng.add(bm2);
+            var bc2 = new T.Mesh(new T.CylinderGeometry(.06, .06, bsl, 10), M.sage2); bc2.rotation.z = Math.PI/2;
+            var bw2 = new T.Group(); bw2.position.set(bx, bhz, by); bw2.rotation.y = bm2.rotation.y; bw2.add(bc2); ng.add(bw2);
+          }
+          var pil = new T.Mesh(new T.BoxGeometry(.40, .36, .12), M.sage2); pil.position.set(0, .62, nr-.20); pil.rotation.x = -.18; pil.castShadow = true; ng.add(pil);   // almofada
+          legs = [Math.PI/4, 3*Math.PI/4, 5*Math.PI/4, 7*Math.PI/4];
+          if (f.face) ng.rotation.y = Math.atan2(-f.face[0], -f.face[1]);
+        }
+        legs.forEach(function(a){                                         // pé de lâmina de madeira encostado por fora do corpo
+          var lp = new T.Mesh(new T.BoxGeometry(.035, (f.k === 'lunapuff' ? .30 : .27), .07), M.lunaW);
+          lp.position.set(Math.cos(a)*(nr+.01), (f.k === 'lunapuff' ? .15 : .135), Math.sin(a)*(nr+.01)); lp.rotation.y = -a;
+          lp.castShadow = true; ng.add(lp);
+        });
+        blob(gMov, ncx-nr,ncy-nr,ncx+nr,ncy+nr, .1);
       }
       else if (f.k==='tub'){                       // poltrona concha: encosto curvo que vira braço, assento redondo, quatro pés palito abertos; frente para y0
         var tw = f.x1-f.x0, td = f.y1-f.y0, tg = new T.Group(); tg.position.set((f.x0+f.x1)/2, 0, (f.y0+f.y1)/2); gMov.add(tg);
