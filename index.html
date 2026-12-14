@@ -140,7 +140,7 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
         <select id="layout" aria-label="Layout">
           <option value="orig">A · parede original, TV perto da varanda</option>
           <option value="origC" selected>A2 · sapateira, home office e varanda gourmet</option>
-          <option value="recuoA">B · parede recuada, canto alemão</option>
+          <option value="recuoA">B · igual à A2, parede do quarto recuada</option>
         </select>
         <label class="chk" id="lbl-hall"><input type="checkbox" id="chk-hall" checked> Corredor fechado, porta escondida no painel de madeira</label>
       </section>
@@ -257,7 +257,7 @@ function door(a,b){ return {a:a,b:b,sill:0,head:2.1,type:'door'}; }
 var DESC = {
   orig: 'Opção A. Parede como a construtora entrega. A TV de 50" fica na parede do quarto, deslocada para o lado da varanda, com o sofá-cama Marad de 2,10 m em frente. Mesa de 4 lugares junto ao banheiro e bancada com 2 banquetas no vão da cozinha, que deixa 0,60 m de passagem.',
   origC: 'Opção A2. Mesma parede da A, com a sala reorganizada. Logo depois da porta, banco sem encosto que serve de sapateira; o banco segue em L pela parede até perto do sofá, com mesa oval de 1,20 × 0,76 m no sentido do sofá e uma cadeira estofada do lado livre. Sofá-cama de 2,10 m na mesma parede e, na varanda, o banco na cor do sofá com o arco pintado atrás. Na parede do banheiro, estante aberta de tubos pretos com prateleiras de madeira de 28 cm; a prateleira a 0,75 m serve de mesa e os bancos cabem embaixo. Bancada da cozinha a 0,75 m, com dois bancos na altura de cadeira (assento a 47 cm), que também servem na mesa e na varanda. Móvel gourmet com cafeteira na parede do quarto. Pintura proposta: Castelo do Deserto nas paredes, Chocolate Quente na parede do sofá, na faixa do teto e no arco, Pomar Verde na parede da TV e no corredor inteiro. Na cozinha, ripado entre a bancada e a lava-roupas e Chocolate Quente na parede da bancada.',
-  recuoA: 'Opção B. A parede entre o quarto e a sala recua 60 cm, alinhada com a parede do banheiro, só até a linha da varanda, e o nicho vira canto alemão. A TV de 50" vai para a parede do banheiro e o sofá-cama Marad de 2,10 m para a parede do vizinho. A sala ganha 0,60 m² e o quarto perde o mesmo. A porta do quarto fica de frente para a do banheiro.'
+  recuoA: 'Opção B. Igual à A2 (sapateira, home office, mesa oval e varanda do café), mas a parede entre o quarto e a sala recua 60 cm, alinhada com a parede do banheiro, até a linha da varanda. A TV de 50" fica nessa parede, no mesmo plano da estante e da porta escondida do corredor, e o painel de madeira pega tudo. A sala ganha 0,60 m² e o quarto perde o mesmo.'
 };
 var showMeet = false;                              // simulação de reunião: cadeiras em roda e lugares numerados
 var hallClosed = true;                              // teste de 14/12/2026: corredor fechado, parede do banho social esticada 60 cm até a linha da TV, porta escondida no painel de madeira
@@ -331,28 +331,7 @@ function geometry(id){
     {k:'pent',x0:.14,y0:4.60,x1:1.04,y1:4.95},
     {k:'pouf',cx:.59,cy:4.49,r:.17},
     {k:'tv',x0:2.355,y0:2.965,x1:2.40,y1:3.935,z:1.05,hh:.56});
-  if (!recuo){
-    walls.push({x0:1.35,y0:4.95,x1:4.55,y1:5.10, ops:[door(3.66,4.38)]}, {x0:4.40,y0:5.10,x1:4.55,y1:7.65});
-    doors.push({h:[4.38,5.10],c:[3.66,5.10],o:[4.38,5.82],wc:5.025,wood:true});
-    if (id === 'origC' && hallClosed){                 // corredor fechado: +60 cm na parede do banho social até a linha da TV, e 85 cm com a porta escondida (vão 0,75, abre para dentro do corredor)
-      walls.push({x0:3.95,y0:3.95,x1:4.55,y1:4.10}, {x0:4.40,y0:4.10,x1:4.55,y1:4.95, ops:[door(4.15,4.90)]});
-      doors.push({h:[4.47,4.15],c:[4.47,4.90],o:[3.72,4.15],wood:true,hidden:true,fx:4.55,wx:4.40,py:[3.93,6.00]});
-    }
-    estar = {wood:true,name:['Estar / jantar'],area:12.80,dims:[3.00,4.25],lab:[5.42,4.42],
-      pts:[[3.95,1.75],[6.95,1.75],[6.95,6.00],[4.55,6.00],[4.55,4.95],[2.98,4.95],[2.98,4.10],[3.95,4.10]]};
-    quarto = {name:['Quarto'],area:7.32,dims:[3.05,2.40],lab:[2.70,6.22], pts:[[1.35,5.10],[4.40,5.10],[4.40,7.50],[1.35,7.50]]};
-    var sy = id === 'orig' ? 4.50 : 4.55;            // sofá-cama Marad: 2,10 × 0,88 m
-    mov.push({k:'bed',x0:1.35,y0:5.10,x1:3.24,y1:5.90}, {k:'wardrobe',x0:3.86,y0:5.93,x1:4.40,y1:7.50,front:'x0'},
-      {k:'rack',x0:4.55,y0:4.95,x1:4.83,y1:(id === 'origC' ? 6.27 : 6.20),tvc:sy+1.05},
-      {k:'ott',x0:4.57,y0:sy+.57,x1:4.93,y1:sy+.95}, {k:'ott',x0:4.57,y0:sy+1.15,x1:4.93,y1:sy+1.53},
-      {k:'rug',x0:4.98,y0:sy+.18,x1:6.22,y1:sy+1.92},
-      {k:'sofa',x0:5.98,y0:sy,x1:6.86,y1:sy+2.10},
-      {k:'ac',x0:6.74,y0:sy+.65,x1:6.95,y1:sy+1.45,z:2.12,hh:.29});
-    if (id === 'orig') mov.push(
-      {k:'table',x0:3.97,y0:2.95,x1:5.17,y1:3.75},
-      {k:'chair',x0:4.08,y0:2.52,x1:4.48,y1:2.92,back:'y0'}, {k:'chair',x0:4.66,y0:2.52,x1:5.06,y1:2.92,back:'y0'},
-      {k:'chair',x0:4.08,y0:3.78,x1:4.48,y1:4.18,back:'y1'}, {k:'chair',x0:4.66,y0:3.78,x1:5.06,y1:4.18,back:'y1'});
-    else mov.push(
+  function livingC(sy){ return [                   // sala de jantar, home office e varanda da A2 (a B usa a mesma)
       {k:'bench',x0:5.85,y0:2.66,x1:6.50,y1:3.11,back:'none',shoe:true,mat:'boucle',bh:.47,nm:'Banco-sapateira da entrada, sem encosto (assento a 0,47)'},   // 09/12/2026: o ripado saiu, o banco vira sapateira
       {k:'bench',x0:6.50,y0:2.66,x1:6.95,y1:4.15,back:'x1',mat:'boucle',nm:'Banco da parede (assento a 0,47)'},
       {k:'oval',cx:6.12,cy:3.65,rx:.38,ry:.60,h:.75,tulip:true,nm:'Mesa oval tulipa'},
@@ -370,7 +349,30 @@ function geometry(id){
       {k:'luna',x0:5.15,y0:6.85,x1:5.79,y1:7.45,nm:'Poltrona Luna 64 × 60 × 75, no verde do sofá, virada para a sala'},   // 09/12/2026: kit Belufan (MadeiraMadeira 184393510). Antes: Leo Stof {k:'leo',x0:5.185,y0:6.78,x1:5.745,y1:7.45}
       {k:'plant',cx:4.13,cy:4.03,r:.11,h:.75},
       {k:'plant',cx:4.76,cy:6.04,r:.055,h:.24,z:.65},
-      {k:'plant',cx:4.44,cy:1.78,r:.055,h:.22,z:1.05});
+      {k:'plant',cx:4.44,cy:1.78,r:.055,h:.22,z:1.05}
+  ]; }
+  if (!recuo){
+    walls.push({x0:1.35,y0:4.95,x1:4.55,y1:5.10, ops:[door(3.66,4.38)]}, {x0:4.40,y0:5.10,x1:4.55,y1:7.65});
+    doors.push({h:[4.38,5.10],c:[3.66,5.10],o:[4.38,5.82],wc:5.025,wood:true});
+    if (id === 'origC' && hallClosed){                 // corredor fechado: +60 cm na parede do banho social até a linha da TV, e 85 cm com a porta escondida (vão 0,75, abre para dentro do corredor)
+      walls.push({x0:3.95,y0:3.95,x1:4.55,y1:4.10}, {x0:4.40,y0:4.10,x1:4.55,y1:4.95, ops:[door(4.15,4.90)]});
+      doors.push({h:[4.47,4.15],c:[4.47,4.90],o:[3.72,4.15],wood:true,hidden:true,fx:4.55,wx:4.40,py:[3.93,6.00],ya:4.15,yb:4.90});
+    }
+    estar = {wood:true,name:['Estar / jantar'],area:12.80,dims:[3.00,4.25],lab:[5.42,4.42],
+      pts:[[3.95,1.75],[6.95,1.75],[6.95,6.00],[4.55,6.00],[4.55,4.95],[2.98,4.95],[2.98,4.10],[3.95,4.10]]};
+    quarto = {name:['Quarto'],area:7.32,dims:[3.05,2.40],lab:[2.70,6.22], pts:[[1.35,5.10],[4.40,5.10],[4.40,7.50],[1.35,7.50]]};
+    var sy = id === 'orig' ? 4.50 : 4.55;            // sofá-cama Marad: 2,10 × 0,88 m
+    mov.push({k:'bed',x0:1.35,y0:5.10,x1:3.24,y1:5.90}, {k:'wardrobe',x0:3.86,y0:5.93,x1:4.40,y1:7.50,front:'x0'},
+      {k:'rack',x0:4.55,y0:4.95,x1:4.83,y1:(id === 'origC' ? 6.27 : 6.20),tvc:sy+1.05},
+      {k:'ott',x0:4.57,y0:sy+.57,x1:4.93,y1:sy+.95}, {k:'ott',x0:4.57,y0:sy+1.15,x1:4.93,y1:sy+1.53},
+      {k:'rug',x0:4.98,y0:sy+.18,x1:6.22,y1:sy+1.92},
+      {k:'sofa',x0:5.98,y0:sy,x1:6.86,y1:sy+2.10},
+      {k:'ac',x0:6.74,y0:sy+.65,x1:6.95,y1:sy+1.45,z:2.12,hh:.29});
+    if (id === 'orig') mov.push(
+      {k:'table',x0:3.97,y0:2.95,x1:5.17,y1:3.75},
+      {k:'chair',x0:4.08,y0:2.52,x1:4.48,y1:2.92,back:'y0'}, {k:'chair',x0:4.66,y0:2.52,x1:5.06,y1:2.92,back:'y0'},
+      {k:'chair',x0:4.08,y0:3.78,x1:4.48,y1:4.18,back:'y1'}, {k:'chair',x0:4.66,y0:3.78,x1:5.06,y1:4.18,back:'y1'});
+    else mov.push.apply(mov, livingC(sy));
     if (id === 'origC' && hallClosed) mov = mov.filter(function(f){ return !(f.k === 'plant' && f.cx === 4.13); });   // o vaso do canto sai: ali vira parede
     if (id === 'origC' && showMeet){                     // reunião: cadeira do computador vira para a roda, entram mais três; caminho de 60 cm da porta ao corredor fica livre
       mov = mov.filter(function(f){ return !(f.k === 'chair2' && f.cx < 4.5); });
@@ -394,22 +396,23 @@ function geometry(id){
       {x0:4.40,y0:5.95,x1:4.55,y1:7.65});
     doors.push(A ? {h:[3.78,5.10],c:[3.06,5.10],o:[3.78,5.82],wc:5.025,wood:true} : {h:[3.80,5.15],c:[3.80,5.87],o:[3.08,5.15],wood:true});
     if (A && hallClosed){                               // corredor fechado na B: a parede do quarto já está na linha do banho social, só fecha os 85 cm com a porta escondida (abre para a sala, para não tapar a porta do banheiro)
-      walls.push({x0:3.80,y0:4.10,x1:3.95,y1:4.95, ops:[door(4.15,4.90)]});
-      doors.push({h:[3.93,4.15],c:[3.93,4.90],o:[4.68,4.15],wood:true,hidden:true,fx:3.95,wx:3.80,out:true,py:[1.75,5.95]});
+      walls.push({x0:3.80,y0:4.10,x1:3.95,y1:4.95, ops:[door(4.12,4.84)]});   // vão de 0,72 puxado para cima, para a TV caber até a quina
+      doors.push({h:[3.93,4.12],c:[3.93,4.84],o:[4.65,4.12],wood:true,hidden:true,fx:3.95,wx:3.80,out:true,py:[1.75,5.95],ya:4.12,yb:4.84});
     }
     estar = {wood:true,name:['Estar / jantar'],area:13.40,dims:[3.00,4.25],lab:[5.42,4.42],changed:true,
       pts:[[3.95,1.75],[6.95,1.75],[6.95,6.00],[4.55,6.00],[4.55,5.95],[3.95,5.95],[3.95,4.95],[2.98,4.95],[2.98,4.10],[3.95,4.10]]};
     quarto = {name:['Quarto'],area:6.72,dims:[3.05,2.40],lab:[2.60,6.22],changed:true,dimNote:' · 2,45 na entrada',
       pts:[[1.35,5.10],[3.80,5.10],[3.80,6.10],[4.40,6.10],[4.40,7.50],[1.35,7.50]]};
     ghost = [{x0:3.95,y0:4.95,x1:4.55,y1:5.10},{x0:4.40,y0:5.10,x1:4.55,y1:5.95}];
+    var syB = 4.55;                                     // 14/12/2026: mesma sala e varanda da A2; a TV vai para a parede do banheiro, no mesmo plano da estante e da porta escondida
     mov.push({k:'wardrobe',x0:3.86,y0:6.12,x1:4.40,y1:7.50,front:'x0'},
-      {k:'rack',x0:3.95,y0:2.58,x1:4.23,y1:4.08,tvc:3.50},
-      {k:'ott',x0:3.97,y0:3.02,x1:4.33,y1:3.40}, {k:'ott',x0:3.97,y0:3.60,x1:4.33,y1:3.98},
-      {k:'sofa',x0:6.05,y0:2.62,x1:6.93,y1:4.72},
-      {k:'ac',x0:6.74,y0:3.27,x1:6.95,y1:4.07,z:2.12,hh:.29},
-      {k:'bench',x0:3.95,y0:4.97,x1:4.40,y1:5.95},
-      {k:'table',x0:4.46,y0:5.00,x1:5.16,y1:5.92},
-      {k:'chair',x0:5.20,y0:5.02,x1:5.60,y1:5.42,back:'x1'}, {k:'chair',x0:5.20,y0:5.50,x1:5.60,y1:5.90,back:'x1'});
+      {k:'rack',x0:3.95,y0:4.86,x1:4.23,y1:5.95,tvc:5.395},
+      {k:'ott',x0:3.97,y0:4.98,x1:4.33,y1:5.36}, {k:'ott',x0:3.97,y0:5.52,x1:4.33,y1:5.90},
+      {k:'rug',x0:4.60,y0:syB+.18,x1:6.22,y1:syB+1.92},
+      {k:'sofa',x0:5.98,y0:syB,x1:6.86,y1:syB+2.10},
+      {k:'ac',x0:6.74,y0:syB+.65,x1:6.95,y1:syB+1.45,z:2.12,hh:.29});
+    mov.push.apply(mov, livingC(syB));
+    if (hallClosed) mov = mov.filter(function(f){ return !(f.k === 'plant' && f.cx === 4.13); });   // o vaso sai: a porta abre por cima dele
   }
   var gaps = [];
   (function(){
@@ -441,7 +444,7 @@ function geometry(id){
     if (tp && sf && sf.x0 > tp.x1){ var ym = Math.min(Math.max((tp.y0+tp.y1)/2, sf.y0+.25), sf.y1-.25); gap(tp.x1,ym, sf.x0,ym); }   // pufes da TV ↔ sofá
     gap(3.47,4.10, 3.47,4.95);                                          // corredor dos quartos
     gap(3.95,3.30, 6.95,3.30, true);                                    // largura da sala no jantar (parede a parede)
-    if (!recuo) gap(4.55,5.80, 6.95,5.80, true);                        // largura da sala na TV (parede a parede)
+    gap(recuo ? 4.23 : 4.55,5.80, 6.95,5.80, true);                        // largura da sala na TV (parede a parede)
     if (gm && rd) gap(gm.x1,rd.cy, rd.cx-rd.r,rd.cy);                   // móvel do café ↔ mesa redonda
     var sw = mov.some(function(f){ return f.k === 'luna'; }) ? null : first('leo') || first('achair') || first('tub') || first('armchair'), pb = mov.filter(function(f){ return f.k === 'bench' && f.pet; })[0];
     if (gm && sw) gap(gm.x1,(sw.y0+sw.y1)/2, sw.x0,(sw.y0+sw.y1)/2);    // aparador do café ↔ poltrona
@@ -1208,9 +1211,9 @@ function init3d(){
     // pintura proposta (a pastilha da varanda saiu): terracota na parede do sofá, verde na parede da TV, arco na varanda
     box(gPaint, 6.944,2.60,6.95,6.39, .07,H, M.paintT, {cast:false});
     box(gPaint, 6.86,6.384,6.95,6.39, .07,H, M.paintT, {cast:false});
-    if (G.id === 'recuoA') box(gPaint, 3.95,1.75,3.956,4.10, .07,H, M.paintG, {cast:false});
+    if (G.id === 'recuoA') box(gPaint, 4.55,5.95,4.556,7.50, .07,H, M.paintG, {cast:false});
     else box(gPaint, 4.55,4.95,4.556,7.50, .07,H, M.paintG, {cast:false});
-    if (G.id === 'origC'){
+    if (G.id !== 'orig'){
       box(gPaint, 6.854,6.59,6.86,7.47, .07,1.70, M.paintT, {cast:false});
       var cg = new T.CircleGeometry(.44, 40, 0, Math.PI); cg.translate(0,-.22,0);
       var ar = new T.Mesh(cg, M.paintT); ar.rotation.y = -Math.PI/2; ar.position.set(6.853, 1.92, 7.03);
@@ -1229,7 +1232,7 @@ function init3d(){
     else { pg(2.98,4.944,3.66,4.95, .07,H); pg(4.38,4.944,4.55,4.95, .07,H); pg(3.66,4.944,4.38,4.95, 2.1,H); }
     G.doors.forEach(function(d){ if (!d.hidden) return;
       if (d.fx > 4) pg(3.95,4.10,4.40,4.106, .07,H);
-      pg(d.wx-.006,4.10,d.wx,4.15, .07,H); pg(d.wx-.006,4.90,d.wx,4.95, .07,H); pg(d.wx-.006,4.15,d.wx,4.90, 2.1,H);
+      pg(d.wx-.006,4.10,d.wx,d.ya, .07,H); pg(d.wx-.006,d.yb,d.wx,4.95, .07,H); pg(d.wx-.006,d.ya,d.wx,d.yb, 2.1,H);
     });
     applyPaint();
     // janelas, guarnições de porta
@@ -1265,12 +1268,12 @@ function init3d(){
       if (d.hidden){                                                      // folha rente ao painel, fresta escura em volta e puxador cavado na vertical
         var fx = d.fx, wx = d.wx;
         if ($('chk-doors').checked){
-          box(gShell, fx,4.15,fx+.021,4.90, 0,2.10, M.dark, {cast:false});
-          box(gShell, fx-.025,4.154,fx+.022,4.896, .003,2.096, M.wood);
-          box(gShell, fx+.017,4.805,fx+.025,4.83, .60,1.60, M.dark, {cast:false});
-        } else if (d.out) box(gShell, fx+.022,4.11,fx+.76,4.15, .003,2.096, M.wood);
-        else box(gShell, fx-.77,4.155,fx-.03,4.195, .003,2.096, M.wood);
-        box(gShell, wx,4.15,fx,4.162, 0,2.10, M.wood, {cast:false}); box(gShell, wx,4.888,fx,4.90, 0,2.10, M.wood, {cast:false}); box(gShell, wx,4.15,fx,4.90, 2.088,2.10, M.wood, {cast:false});   // vão forrado de madeira
+          box(gShell, fx,d.ya,fx+.021,d.yb, 0,2.10, M.dark, {cast:false});
+          box(gShell, fx-.025,d.ya+.004,fx+.022,d.yb-.004, .003,2.096, M.wood);
+          box(gShell, fx+.017,d.yb-.095,fx+.025,d.yb-.07, .60,1.60, M.dark, {cast:false});
+        } else if (d.out) box(gShell, fx+.022,d.ya-.04,fx+.022+(d.yb-d.ya),d.ya, .003,2.096, M.wood);
+        else box(gShell, fx-.03-(d.yb-d.ya),d.ya+.005,fx-.03,d.ya+.045, .003,2.096, M.wood);
+        box(gShell, wx,d.ya,fx,d.ya+.012, 0,2.10, M.wood, {cast:false}); box(gShell, wx,d.yb-.012,fx,d.yb, 0,2.10, M.wood, {cast:false}); box(gShell, wx,d.ya,fx,d.yb, 2.088,2.10, M.wood, {cast:false});   // vão forrado de madeira
         return;
       }
       if (d.wc !== undefined && $('chk-doors').checked){
@@ -1293,7 +1296,7 @@ function init3d(){
       else box(gShell, hx,hy,hx+t+.06,hy+.04, 1.0,1.03, M.chrome, {cast:false});
     });
     G.doors.forEach(function(d){ if (!d.hidden) return;                 // painel de madeira do chão ao teto na parede da porta escondida e da TV
-      box(gShell, d.fx,d.py[0],d.fx+.022,4.15, 0,H-.002, M.wood); box(gShell, d.fx,4.90,d.fx+.022,d.py[1], 0,H-.002, M.wood); box(gShell, d.fx,4.15,d.fx+.022,4.90, 2.10,H-.002, M.wood);
+      box(gShell, d.fx,d.py[0],d.fx+.022,d.ya, 0,H-.002, M.wood); box(gShell, d.fx,d.yb,d.fx+.022,d.py[1], 0,H-.002, M.wood); box(gShell, d.fx,d.ya,d.fx+.022,d.yb, 2.10,H-.002, M.wood);
     });
     if (ceilGreen2) ceilGreen2.visible = ceilGreen.visible && G.doors.some(function(d){ return d.hidden && d.fx > 4; });
     gShell.children.concat(gPaint.children).forEach(function(c){ if (c.material) c.material = clipMat(c.material); });
