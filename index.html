@@ -399,32 +399,36 @@ function geometry(id){
       {x0:4.40,y0:5.95,x1:4.55,y1:7.65});
     doors.push(A ? {h:[3.78,5.10],c:[3.06,5.10],o:[3.78,5.82],wc:5.025,wood:true} : {h:[3.80,5.15],c:[3.80,5.87],o:[3.08,5.15],wood:true});
     if (A){                               // corredor fechado na B: a parede do quarto já está na linha do banho social, só fecha os 85 cm com a porta escondida (abre para a sala, para não tapar a porta do banheiro)
-      walls.push({x0:3.80,y0:4.10,x1:3.95,y1:4.95, ops:[door(4.18,4.90)]});   // vão de 0,72 puxado para baixo, para a TV ficar alinhada com o sofá sem bater na porta
-      doors.push({h:[3.93,4.18],c:[3.93,4.90],o:[4.65,4.18],wood:true,hidden:true,fx:3.95,wx:3.80,out:true,py:[4.10,5.95],ya:4.18,yb:4.90});   // painel de madeira só na porta e na parede da estante; a parede da TV segue verde
+      walls.push({x0:3.80,y0:4.10,x1:3.95,y1:4.95, ops:[door(4.20,4.92)]});   // vão de 0,72 puxado para baixo, para a TV ficar alinhada com o sofá sem bater na porta
+      doors.push({h:[3.93,4.20],c:[3.93,4.92],o:[4.65,4.20],wood:true,hidden:true,fx:3.95,wx:3.80,out:true,py:[4.10,5.95],ya:4.20,yb:4.92});   // painel de madeira só na porta e na parede da estante; a parede da TV segue verde
     }
     estar = {wood:true,name:['Estar / jantar'],area:13.40,dims:[3.00,4.25],lab:[5.42,4.42],changed:true,
       pts:[[3.95,1.75],[6.95,1.75],[6.95,6.00],[4.55,6.00],[4.55,5.95],[3.95,5.95],[3.95,4.95],[2.98,4.95],[2.98,4.10],[3.95,4.10]]};
     quarto = {name:['Quarto'],area:6.72,dims:[3.05,2.40],lab:[2.60,6.22],changed:true,dimNote:' · 2,45 na entrada',
       pts:[[1.35,5.10],[3.80,5.10],[3.80,6.10],[4.40,6.10],[4.40,7.50],[1.35,7.50]]};
     ghost = [{x0:3.95,y0:4.95,x1:4.55,y1:5.10},{x0:4.40,y0:5.10,x1:4.55,y1:5.95}];
-    var syB = 2.57;                                     // 14/12/2026: TV na parede do banheiro (verde) alinhada com o sofá na parede do vizinho; estante do computador na parede menor, ao lado da porta escondida; mesa oval e banco perto da varanda; varanda igual à A2
+    var syB = 2.64;                                     // 14/12/2026 (3ª): ripado na frente da porta de entrada, sofá logo depois; banco único e comprido da mesa até a varanda (caminha na ponta), sem cadeiras no caminho; varanda com duas poltronas; prateleiras ao lado da TV
     mov.push({k:'wardrobe',x0:3.86,y0:6.12,x1:4.40,y1:7.50,front:'x0'},
-      {k:'rack',x0:3.95,y0:2.42,x1:4.27,y1:4.10,tvc:3.58,cab:[2.42,3.08]},
-      {k:'ott',x0:3.97,y0:3.17,x1:4.33,y1:3.55}, {k:'ott',x0:3.97,y0:3.66,x1:4.33,y1:4.04},
+      {k:'ripado',x0:5.85,y0:2.58,x1:6.95,y1:2.62,nm:'Ripado da entrada (1,10 m)'},
+      {k:'rack',x0:3.95,y0:2.62,x1:4.27,y1:4.10,tvc:3.60,cab:[2.62,3.12],sh:[[2.64,3.00,1.08],[2.64,3.00,1.48]]},
+      {k:'ott',x0:3.97,y0:3.19,x1:4.33,y1:3.57}, {k:'ott',x0:3.97,y0:3.68,x1:4.33,y1:4.06},
       {k:'rug',x0:4.50,y0:syB+.18,x1:5.88,y1:syB+1.92},
       {k:'sofa',x0:5.98,y0:syB,x1:6.86,y1:syB+2.10},
       {k:'ac',x0:6.74,y0:syB+.65,x1:6.95,y1:syB+1.45,z:2.12,hh:.29},
       {k:'panels',xw:6.95,ya:syB+.17,yb:syB+1.07},
-      {k:'bench',x0:6.50,y0:4.80,x1:6.95,y1:6.00,back:'x1',mat:'boucle',nm:'Banco da parede (assento a 0,47)'},
-      {k:'oval',cx:6.12,cy:5.40,rx:.38,ry:.60,h:.75,tulip:true,nm:'Mesa oval tulipa'},
-      {k:'chair2',cx:5.52,cy:5.10,r:.22,ang:0}, {k:'chair2',cx:5.52,cy:5.70,r:.22,ang:0},
-      {k:'green',xw:6.95,y0:4.80,y1:6.00},
-      {k:'pendant',type:'bar',cx:6.12,cy:5.40,len:.90,z:1.52,dir:'y'},
+      {k:'bench',x0:6.50,y0:4.86,x1:6.95,y1:6.35,back:'x1',bh:.66,pillows:true,pet:[5.72,6.35],nm:'Banco da mesa, 1,49 m até a varanda (assento a 0,47, caminha na ponta)'},
+      {k:'oval',cx:6.12,cy:5.55,rx:.38,ry:.60,h:.75,tulip:true,nm:'Mesa oval tulipa'},
+      {k:'green',xw:6.95,y0:4.86,y1:5.70},
+      {k:'pendant',type:'bar',cx:6.12,cy:5.55,len:.90,z:1.52,dir:'y'},
       {k:'desk',x0:3.95,y0:4.95,x1:4.23,y1:5.95},
       {k:'chair2',cx:4.36,cy:5.42,r:.22,ang:Math.PI},
-      {k:'robot',x0:3.95,y0:5.60,x1:4.42,y1:5.92});
-    mov.push.apply(mov, livingC(syB).filter(function(f){           // da A2 só vem a varanda e as plantinhas; sala é desta opção
-      return ['gourmet','luna','plant'].indexOf(f.k) >= 0 || (f.k === 'bench' && f.pet) || (f.k === 'pendant' && f.type !== 'bar');
+      {k:'robot',x0:3.95,y0:5.60,x1:4.42,y1:5.92},
+      {k:'luna',x0:5.10,y0:6.85,x1:5.74,y1:7.45,nm:'Poltrona Luna 64 × 60 × 75, virada para a sala'},
+      {k:'luna',x0:6.16,y0:6.85,x1:6.80,y1:7.45,nm:'Poltrona Luna 64 × 60 × 75, virada para a sala'},
+      {k:'sidet',cx:5.95,cy:7.18,r:.18,h:.50,nm:'Mesinha de apoio Ø 0,36'},
+      {k:'pendant',type:'globe',cx:5.95,cy:7.12,z:1.70});
+    mov.push.apply(mov, livingC(syB).filter(function(f){           // da A2 só vem o móvel do café, a arandela e as plantinhas
+      return ['gourmet','plant'].indexOf(f.k) >= 0 || (f.k === 'pendant' && f.type === 'sconce');
     }));
     mov = mov.filter(function(f){ return !(f.k === 'plant' && f.cx === 4.13); });   // o vaso sai: a porta abre por cima dele
   }
@@ -444,7 +448,7 @@ function geometry(id){
     if (bar){ gap(4.30,ky, 4.30,bar.y0); gap(bar.x1+.01,1.70, 5.45,1.70); }   // pia ↔ forno; ponta da bancada ↔ shaft
     var shoe = mov.filter(function(f){ return f.shoe; })[0];
     if (rp) gap(6.5,1.75, 6.5,rp.y0);                                   // hall: porta de entrada ↔ ripado
-    if (rp && dk) gap(dk.x1,2.82, rp.x0,2.82);                          // entrada da sala: estante ↔ banco do ripado
+    var ra = recuo ? rk : dk; if (rp && ra) gap(ra.x1,2.82, rp.x0,2.82);                          // entrada da sala: estante ↔ banco do ripado
     if (shoe) gap(6.2,1.75, 6.2,shoe.y0);                               // hall: porta de entrada ↔ banco-sapateira
     if (shoe && dk) gap(dk.x1,2.88, shoe.x0,2.88);                      // entrada da sala: estante ↔ banco-sapateira
     var ex = mov.filter(function(f){ return f.extra; })[0];
@@ -524,7 +528,7 @@ var G = geometry('origC');
 /* ---------- medidas dos móveis: [nome, altura, altura do rótulo no 3D] ---------- */
 var KIND = {sofa:['Sofá-cama (assento a 0,46)',.66], bench:['Banco (assento a 0,47)',null], oval:['Mesa oval',null], table:['Mesa',.76], chair:['Cadeira (assento a 0,50)',.85],
   stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], luna:['Poltrona Luna (assento a 0,42)',.75], lunapuff:['Puff Luna',.515], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
-  rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
+  rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], sidet:['Mesinha de apoio',.50], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
   bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], tank:['Tanque',null,1.15], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
 var dimAll = false, dimOn = {};
 function dimItems(){ return G.mov.concat(FIX).filter(function(f){ return KIND[f.k]; }); }
@@ -1157,6 +1161,13 @@ function init3d(){
   var staticShell = gShell.children.slice(), staticBoxes = boxes.slice();
 
   function loadImg(src, cb){ var im = new Image(); im.onload = function(){ cb(im); }; im.src = src; }
+  M.tvArt = new T.MeshBasicMaterial({color:0xd8d8d8});            // tela da TV: "Noite estrelada sobre o Ródano" (Van Gogh), recortada em 16:9 sem distorcer
+  loadImg('tex/tv-rhone.jpg', function(im){ var t = new T.Texture(im); t.encoding = T.sRGBEncoding; t.anisotropy = Math.min(8, maxAniso); t.needsUpdate = true; M.tvArt.map = t; M.tvArt.needsUpdate = true; });
+  function tvArt(g, x, cy, z0, z1, w, face){                       // imagem na tela, virada para +x (face 1) ou -x (face -1); w/(z1-z0) ≈ 1,8 como a imagem
+    var pg = new T.PlaneGeometry(w, z1-z0), r = w/(z1-z0)/1.8, uv = pg.attributes.uv;   // corta (nunca estica) se a tela for mais estreita ou mais larga que a imagem
+    for (var i = 0; i < uv.count; i++){ if (r < 1) uv.setX(i, .5 + (uv.getX(i)-.5)*r); else uv.setY(i, .5 + (uv.getY(i)-.5)/r); }
+    var m = new T.Mesh(pg, M.tvArt); m.rotation.y = face * Math.PI/2; m.position.set(x, (z0+z1)/2, cy); g.add(m);
+  }
   loadImg('tex/oak_veneer_01.jpg', function(im){     // lâmina de carvalho, 1,83 m de lado; a foto tem o veio na vertical
     var c = document.createElement('canvas'); c.width = c.height = 2048; var g = c.getContext('2d');
     g.translate(0, 2048); g.rotate(-Math.PI/2); g.drawImage(im, 0, 0, 2048, 2048);
@@ -1798,7 +1809,9 @@ function init3d(){
           box(gMov, f.x0,f.y0,f.x1,f.y1, .36,.40, M.wood);
           box(gMov, f.x0,f.y0,f.x1,f.y0+.03, 0,.36, M.wood); box(gMov, f.x0,f.y1-.03,f.x1,f.y1, 0,.36, M.wood);
           box(gMov, f.x1-.02,f.y0+.03,f.x1,f.y1-.03, 0,.36, M.wood, {cast:false});
-          var p0 = f.x0+.02, p1 = f.x1-.04, q0 = f.y0+.07, q1 = f.y1-.07, br = .065, bz = .095;   // caminha fofinha: bordas roliças em bouclê e almofada terracota
+          var pr = f.pet.length ? f.pet : [f.y0, f.y1];
+          if (f.pet.length) box(gMov, f.x0,pr[0]-.03,f.x1,pr[0], 0,.36, M.wood);   // divisória: a caminha fica só na ponta da varanda
+          var p0 = f.x0+.02, p1 = f.x1-.04, q0 = pr[0]+.07, q1 = pr[1]-.07, br = .065, bz = .095;   // caminha fofinha: bordas roliças em bouclê e almofada terracota
           box(gMov, p0+.02,q0+.03,p1-.02,q1-.03, 0,.05, M.boucle, {cast:false});
           rod(gMov, p1-br,q0+br,bz, p1-br,q1-br,bz, br, M.boucle, {seg:16, cast:false});
           rod(gMov, p0+.05,q0+br,bz, p1-br,q0+br,bz, br, M.boucle, {seg:16, cast:false}); rod(gMov, p0+.05,q1-br,bz, p1-br,q1-br,bz, br, M.boucle, {seg:16, cast:false});
@@ -1833,6 +1846,10 @@ function init3d(){
       else if (f.k==='plant'){
         blob(gMov, f.cx-f.r,f.cy-f.r,f.cx+f.r,f.cy+f.r, .06);
         plant(gMov, f.cx, f.cy, f.z || 0, f.r, f.h);
+      }
+      else if (f.k==='sidet'){                     // mesinha de apoio: tampo redondo de madeira, coluna e base redonda
+        cyl(gMov, f.cx, f.cy, f.r, f.h-.03, f.h, M.wood, {seg:28}); cyl(gMov, f.cx, f.cy, .05, .02, f.h-.03, M.wood, {seg:18}); cyl(gMov, f.cx, f.cy, f.r*.8, 0, .02, M.wood, {seg:28});
+        cyl(gMov, f.cx-.05, f.cy, .035, f.h, f.h+.09, M.vase, {r2:.03, seg:14, cast:false});
       }
       else if (f.k==='ripado'){
         if (f.y1-f.y0 > f.x1-f.x0){ n = Math.round((f.y1-f.y0+.03)/.07); for (i=0;i<n;i++) box(gMov, f.x0,f.y0+i*.07,f.x1,f.y0+i*.07+.04, 0,H, M.wood); }
@@ -2149,6 +2166,7 @@ function init3d(){
       else if (f.k==='tv'){                        // TV na parede, tela virada para a cama
         box(gMov, f.x0,f.y0,f.x1,f.y1, f.z,f.z+f.hh, M.screen);
         box(gMov, f.x0-.002,f.y0+.012,f.x0,f.y1-.012, f.z+.012,f.z+f.hh-.012, M.tvglass, {cast:false});
+        tvArt(gMov, f.x0-.0026, (f.y0+f.y1)/2, f.z+.012,f.z+f.hh-.012, f.y1-f.y0-.024, -1);
       }
       else if (f.k==='oval'){                      // mesa oval de pedra clara com pé central
         blob(gMov, f.cx-f.rx,f.cy-f.ry,f.cx+f.rx,f.cy+f.ry, .1);
@@ -2200,10 +2218,16 @@ function init3d(){
         var sz = 1.94, lz = .55, sx = f.x0+.105, sdp = .24;
         box(gMov, f.x0+.04,cy-.555,f.x0+.078,cy+.555, 1.0,1.63, M.screen);
         box(gMov, f.x0+.078,cy-.54,f.x0+.08,cy+.54, 1.015,1.615, M.tvglass, {cast:false});
+        tvArt(gMov, f.x0+.0806, cy, 1.015,1.615, 1.08, 1);
         box(gMov, f.x0,f.y0,f.x0+sdp,f.y1, sz-.045,sz, M.wood);                             // prateleira alta, grossa, presa na parede (mão-francesa escondida)
         box(gMov, f.x0+sdp-.04,f.y0+.03,f.x0+sdp-.026,f.y1-.03, sz-.052,sz-.045, M.led, {cast:false});
         box(gMov, f.x0,f.y0,f.x1,f.y1, lz-.045,lz, M.wood);                                 // tampo do aparador, suspenso, pufes embaixo
         box(gMov, f.x1-.04,f.y0+.03,f.x1-.026,f.y1-.03, lz-.052,lz-.045, M.led, {cast:false});
+        (f.sh || []).forEach(function(q, k){                                                  // prateleiras flutuantes ao lado da TV, com livros e planta
+          box(gMov, f.x0,q[0],f.x0+.22,q[1], q[2]-.03,q[2], M.wood);
+          if (k === 0){ [[.00,.22,M.terra],[.035,.20,M.linen],[.065,.24,M.blanket],[.10,.19,M.linen]].forEach(function(b){ box(gMov, f.x0+.03,q[0]+.03+b[0],f.x0+.19,q[0]+.03+b[0]+.03, q[2],q[2]+b[1], b[2], {cast:false}); }); plant(gMov, f.x0+.11, q[1]-.09, q[2], .045, .18); }
+          else { cyl(gMov, f.x0+.11, q[0]+.10, .05, q[2],q[2]+.16, M.vase, {r2:.035, seg:14}); box(gMov, f.x0+.03,q[1]-.16,f.x0+.05,q[1]-.02, q[2],q[2]+.18, M.dark, {cast:false}); }
+        });
         if (f.cab){                                                                         // gaveteiro com frente ripada, também suspenso
           box(gMov, f.x0,f.cab[0],f.x1-.016,f.cab[1], .16,lz-.045, M.wood);
           box(gMov, f.x1-.017,f.cab[0]+.005,f.x1-.014,f.cab[1]-.005, .17,lz-.055, M.dark, {cast:false});
