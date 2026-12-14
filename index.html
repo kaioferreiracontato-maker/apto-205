@@ -1402,23 +1402,31 @@ function init3d(){
       var n = Math.max(1, Math.round(Math.hypot(q[2]-q[0], q[3]-q[1])/1.6)), i;
       for (i=0;i<n;i++){ var t = (i+.5)/n; ledLight(gNight, q[0]+(q[2]-q[0])*t + q[4]*.25, q[1]+(q[3]-q[1])*t + q[5]*.25, H-.12, .30, 2.6); }
     });
-    G.doors.forEach(function(d){                   // corredor fechado: teto de madeira, fita de LED em volta do teto e nas quatro quinas
+    G.doors.forEach(function(d){                   // corredor fechado: teto de madeira e fitas de LED como linhas de luz (no encontro das paredes com o teto e nas quatro quinas), com brilho curto em volta
       if (!d.hidden) return;
-      var a0 = 2.98+.015, a1 = d.wx-.015, b0 = 4.10+.015, b1 = 4.95-.015, zc = H-.012, e = .02;
+      var a0 = 2.98+.015, a1 = d.wx-.015, b0 = 4.10+.015, b1 = 4.95-.015, zt = H-.012, w = .02, p = .004;
       box(gNightCeil, 2.98,4.10,d.wx,4.95, H-.012,H-.001, M.wood, {cut:false, cast:false});
-      [[a0+e,b0+e,a1-e,b0+e],[a0+e,b1-e,a1-e,b1-e],[a0+e,b0+e,a0+e,b1-e],[a1-e,b0+e,a1-e,b1-e]].forEach(function(q){
-        box(gNightCeil, Math.min(q[0],q[2])-.006,Math.min(q[1],q[3])-.006,Math.max(q[0],q[2])+.006,Math.max(q[1],q[3])+.006, zc-.006,zc, M.ledN, {cut:false, cast:false});
+      // fita no alto das quatro paredes, colada no teto
+      box(gNightCeil, a0,b0,a1,b0+p, zt-w,zt, M.ledN, {cut:false, cast:false}); box(gNightCeil, a0,b1-p,a1,b1, zt-w,zt, M.ledN, {cut:false, cast:false});
+      box(gNightCeil, a0,b0,a0+p,b1, zt-w,zt, M.ledN, {cut:false, cast:false}); box(gNightCeil, a1-p,b0,a1,b1, zt-w,zt, M.ledN, {cut:false, cast:false});
+      var hz = zt-w-.002, hd = .10, hc = .07;
+      wash(gNightCeil, [a0,b0+p+.001,hz], [a1,b0+p+.001,hz], [a0,b0+p+.001,hz-hd], [a1,b0+p+.001,hz-hd], .45);
+      wash(gNightCeil, [a0,b1-p-.001,hz], [a1,b1-p-.001,hz], [a0,b1-p-.001,hz-hd], [a1,b1-p-.001,hz-hd], .45);
+      wash(gNightCeil, [a0+p+.001,b0,hz], [a0+p+.001,b1,hz], [a0+p+.001,b0,hz-hd], [a0+p+.001,b1,hz-hd], .45);
+      wash(gNightCeil, [a1-p-.001,b0,hz], [a1-p-.001,b1,hz], [a1-p-.001,b0,hz-hd], [a1-p-.001,b1,hz-hd], .45);
+      wash(gNightCeil, [a0,b0+p,zt-.001], [a1,b0+p,zt-.001], [a0,b0+p+hc,zt-.001], [a1,b0+p+hc,zt-.001], .35);
+      wash(gNightCeil, [a0,b1-p,zt-.001], [a1,b1-p,zt-.001], [a0,b1-p-hc,zt-.001], [a1,b1-p-hc,zt-.001], .35);
+      wash(gNightCeil, [a0+p,b0,zt-.001], [a0+p,b1,zt-.001], [a0+p+hc,b0,zt-.001], [a0+p+hc,b1,zt-.001], .35);
+      wash(gNightCeil, [a1-p,b0,zt-.001], [a1-p,b1,zt-.001], [a1-p-hc,b0,zt-.001], [a1-p-hc,b1,zt-.001], .35);
+      // fita vertical em cada quina, do chão até a fita do teto
+      [[a0,b0,1,1],[a1,b0,-1,1],[a0,b1,1,-1],[a1,b1,-1,-1]].forEach(function(q){
+        var x0 = Math.min(q[0], q[0]+q[2]*w*.7), x1 = Math.max(q[0], q[0]+q[2]*w*.7), y0 = Math.min(q[1], q[1]+q[3]*w*.7), y1 = Math.max(q[1], q[1]+q[3]*w*.7);
+        box(gNight, x0,y0,x1,y1, .02,zt-w, M.ledN, {cut:false, cast:false});
+        var ex = q[0]+q[2]*w*.7, ey = q[1]+q[3]*w*.7;
+        wash(gNight, [ex,q[1]+q[3]*.001,.03], [ex,q[1]+q[3]*.001,zt-w], [ex+q[2]*.06,q[1]+q[3]*.001,.03], [ex+q[2]*.06,q[1]+q[3]*.001,zt-w], .35);
+        wash(gNight, [q[0]+q[2]*.001,ey,.03], [q[0]+q[2]*.001,ey,zt-w], [q[0]+q[2]*.001,ey+q[3]*.06,.03], [q[0]+q[2]*.001,ey+q[3]*.06,zt-w], .35);
       });
-      wash(gNightCeil, [a0,b0+.002,zc-.01], [a1,b0+.002,zc-.01], [a0,b0+.002,2.05], [a1,b0+.002,2.05], .40);
-      wash(gNightCeil, [a0,b1-.002,zc-.01], [a1,b1-.002,zc-.01], [a0,b1-.002,2.05], [a1,b1-.002,2.05], .40);
-      wash(gNightCeil, [a0+.002,b0,zc-.01], [a0+.002,b1,zc-.01], [a0+.002,b0,2.05], [a0+.002,b1,2.05], .40);
-      wash(gNightCeil, [a1-.002,b0,zc-.01], [a1-.002,b1,zc-.01], [a1-.002,b0,2.05], [a1-.002,b1,2.05], .40);
-      [[a0,b0,1,1],[a1,b0,-1,1],[a0,b1,1,-1],[a1,b1,-1,-1]].forEach(function(q){   // fita vertical em cada quina, do chão ao teto
-        box(gNight, q[0]+q[2]*.004-.006,q[1]+q[3]*.004-.006,q[0]+q[2]*.004+.006,q[1]+q[3]*.004+.006, .02,zc, M.ledN, {cut:false, cast:false});
-        wash(gNight, [q[0]+.002*q[2],q[1],.05], [q[0]+.002*q[2],q[1],zc], [q[0]+.002*q[2],q[1]+q[3]*.10,.05], [q[0]+.002*q[2],q[1]+q[3]*.10,zc], .35);
-        wash(gNight, [q[0],q[1]+.002*q[3],.05], [q[0],q[1]+.002*q[3],zc], [q[0]+q[2]*.10,q[1]+.002*q[3],.05], [q[0]+q[2]*.10,q[1]+.002*q[3],zc], .35);
-      });
-      ledLight(gNight, (a0+a1)/2, (b0+b1)/2, H-.25, .25, 1.8);
+      ledLight(gNight, (a0+a1)/2, (b0+b1)/2, H-.30, .14, 1.6);
     });
     G.mov.forEach(function(f){                     // parede da TV: fita embaixo da prateleira alta e do tampo do aparador, luz lavando a parede
       if (f.k !== 'rack') return;
