@@ -356,7 +356,7 @@ function geometry(id){
   ]; }
   if (!recuo){
     walls.push({x0:1.35,y0:4.95,x1:4.55,y1:5.10, ops:[door(3.66,4.38)]}, {x0:4.40,y0:5.10,x1:4.55,y1:7.65});
-    doors.push({h:[4.38,5.10],c:[3.66,5.10],o:[4.38,5.82],wc:5.025,wood:true});
+    doors.push({h:[4.38,5.10],c:[3.66,5.10],o:[4.38,5.82],wc:5.025,wood:true,slide:{dir:-1}});   // quarto: porta de correr embutida, entra na parede para o lado da suíte
     if (hallOn){                 // corredor fechado: +60 cm na parede do banho social até a linha da TV, e 85 cm com a porta escondida (vão 0,75, abre para dentro do corredor)
       walls.push({x0:3.95,y0:3.95,x1:4.55,y1:4.10}, {x0:4.40,y0:4.10,x1:4.55,y1:4.95, ops:[door(4.15,4.90)]});
       doors.push({h:[4.47,4.15],c:[4.47,4.90],o:[3.72,4.15],wood:true,hidden:true,fx:4.55,wx:4.40,py:[3.93,6.00],ya:4.15,yb:4.90});
@@ -397,10 +397,10 @@ function geometry(id){
       {x0:3.80,y0:5.10,x1:3.95,y1:5.95, ops: A ? [] : [door(5.15,5.87)]},
       {x0:3.80,y0:5.95,x1:4.40,y1:6.10},
       {x0:4.40,y0:5.95,x1:4.55,y1:7.65});
-    doors.push(A ? {h:[3.78,5.10],c:[3.06,5.10],o:[3.78,5.82],wc:5.025,wood:true} : {h:[3.80,5.15],c:[3.80,5.87],o:[3.08,5.15],wood:true});
+    doors.push(A ? {h:[3.78,5.10],c:[3.06,5.10],o:[3.78,5.82],wc:5.025,wood:true,slide:{dir:-1}} : {h:[3.80,5.15],c:[3.80,5.87],o:[3.08,5.15],wood:true});
     if (A){                               // corredor fechado na B: a parede do quarto já está na linha do banho social, só fecha os 85 cm com a porta escondida (abre para a sala, para não tapar a porta do banheiro)
       walls.push({x0:3.80,y0:4.10,x1:3.95,y1:4.95, ops:[door(4.20,4.92)]});   // vão de 0,72 puxado para baixo, para a TV ficar alinhada com o sofá sem bater na porta
-      doors.push({h:[3.93,4.20],c:[3.93,4.92],o:[4.65,4.20],wood:true,hidden:true,fx:3.95,wx:3.80,out:true,py:[4.10,5.95],ya:4.20,yb:4.92});   // painel de madeira só na porta e na parede da estante; a parede da TV segue verde
+      doors.push({h:[3.875,4.20],c:[3.875,4.92],o:[3.875,4.92],wood:true,hidden:true,slide:{dir:1},fx:3.95,wx:3.80,py:[4.10,5.95],ya:4.20,yb:4.92});   // painel de madeira só na porta e na parede da estante; a parede da TV segue verde
     }
     estar = {wood:true,name:['Estar / jantar'],area:13.40,dims:[3.00,4.25],lab:[5.42,4.42],changed:true,
       pts:[[3.95,1.75],[6.95,1.75],[6.95,6.00],[4.55,6.00],[4.55,5.95],[3.95,5.95],[3.95,4.95],[2.98,4.95],[2.98,4.10],[3.95,4.10]]};
@@ -627,6 +627,13 @@ function drawPlan(){
   // guarda-corpo da varanda
   o += L(4.55,7.54,6.86,7.54,'p-thin') + L(4.55,7.58,6.86,7.58,'p-thin');
   G.doors.forEach(function(d){
+    if (d.slide){                                   // de correr embutida: folha recolhida dentro da parede, vão tracejado
+      var sy = d.hidden, p0 = sy ? d.ya : Math.min(d.c[0],d.h[0]), p1 = sy ? d.yb : Math.max(d.c[0],d.h[0]), w = p1-p0, c = sy ? d.h[0] : d.wc;
+      var q0 = d.slide.dir > 0 ? p1-.03 : p0-w+.03, q1 = q0+w;
+      if (sy){ o += L(c-.025,q0,c-.025,q1,'p-door') + L(c+.025,q0,c+.025,q1,'p-door') + L(c-.025,q0,c+.025,q0,'p-thin') + L(c-.025,q1,c+.025,q1,'p-thin') + L(c,p0,c,p1,'p-open'); }
+      else { o += L(q0,c-.025,q1,c-.025,'p-door') + L(q0,c+.025,q1,c+.025,'p-door') + L(q0,c-.025,q0,c+.025,'p-thin') + L(q1,c-.025,q1,c+.025,'p-thin') + L(p0,c,p1,c,'p-open'); }
+      return;
+    }
     var r = Math.hypot(d.c[0]-d.h[0], d.c[1]-d.h[1]) * S;
     var cross = (d.c[0]-d.h[0])*(d.o[1]-d.h[1]) - (d.c[1]-d.h[1])*(d.o[0]-d.h[0]);
     o += '<path class="p-door" d="M'+d.c[0]*S+' '+d.c[1]*S+' A'+r+' '+r+' 0 0 '+(cross>0?1:0)+' '+d.o[0]*S+' '+d.o[1]*S+'"/>';
@@ -1295,20 +1302,24 @@ function init3d(){
         if (!hallDoorOpen){
           box(gShell, fx,d.ya,fx+.021,d.yb, 0,2.10, M.dark, {cast:false});
           box(gShell, fx-.025,d.ya+.004,fx+.022,d.yb-.004, .003,2.096, M.wood);
-          box(gShell, fx+.017,d.yb-.095,fx+.025,d.yb-.07, .60,1.60, M.dark, {cast:false});
-        } else if (d.out) box(gShell, fx+.022,d.ya-.04,fx+.022+(d.yb-d.ya),d.ya, .003,2.096, M.wood);
+          var gy = d.slide ? d.ya+.07 : d.yb-.095;
+          box(gShell, fx+.017,gy,fx+.025,gy+.025, .60,1.60, M.dark, {cast:false});
+        } else if (d.slide){ box(gShell, fx-.012,d.yb-.04,fx,d.yb, .003,2.096, M.wood); }   // aberta: só a pontinha da folha aparece na boca do bolso
+        else if (d.out) box(gShell, fx+.022,d.ya-.04,fx+.022+(d.yb-d.ya),d.ya, .003,2.096, M.wood);
         else box(gShell, fx-.03-(d.yb-d.ya),d.ya+.005,fx-.03,d.ya+.045, .003,2.096, M.wood);
         box(gShell, wx,d.ya,fx,d.ya+.012, 0,2.10, M.wood, {cast:false}); box(gShell, wx,d.yb-.012,fx,d.yb, 0,2.10, M.wood, {cast:false}); box(gShell, wx,d.ya,fx,d.yb, 2.088,2.10, M.wood, {cast:false});   // vão forrado de madeira
         return;
       }
       if (d.wc !== undefined && $('chk-doors').checked){
         var ax = Math.abs(d.c[0]-d.h[0]) > .01, p0 = ax ? Math.min(d.c[0],d.h[0]) : Math.min(d.c[1],d.h[1]), p1 = ax ? Math.max(d.c[0],d.h[0]) : Math.max(d.c[1],d.h[1]);
-        var kn = (ax ? d.c[0] : d.c[1]) > (p0+p1)/2 ? p1-.09 : p0+.05;
+        var kn = d.slide ? (d.slide.dir < 0 ? p1-.09 : p0+.05) : (ax ? d.c[0] : d.c[1]) > (p0+p1)/2 ? p1-.09 : p0+.05;
         var dm = d.wood ? M.wood : M.door;
-        if (ax){ box(gShell, p0,d.wc-.018,p1,d.wc+.018, 0,2.06, dm); box(gShell, kn,d.wc-.05,kn+.04,d.wc+.05, 1.0,1.03, M.chrome, {cast:false}); }
+        if (ax && d.slide){ box(gShell, p0,d.wc-.018,p1,d.wc+.018, 0,2.06, dm); box(gShell, kn+.01,d.wc-.022,kn+.035,d.wc+.022, .85,1.20, M.dark, {cast:false}); }   // de correr: puxador cavado na ponta que abre
+        else if (ax){ box(gShell, p0,d.wc-.018,p1,d.wc+.018, 0,2.06, dm); box(gShell, kn,d.wc-.05,kn+.04,d.wc+.05, 1.0,1.03, M.chrome, {cast:false}); }
         else { box(gShell, d.wc-.018,p0,d.wc+.018,p1, 0,2.06, dm); box(gShell, d.wc-.05,kn,d.wc+.05,kn+.04, 1.0,1.03, M.chrome, {cast:false}); }
         return;
       }
+      if (d.slide && d.wc !== undefined){ var sx = d.slide.dir < 0 ? Math.min(d.c[0],d.h[0]) : Math.max(d.c[0],d.h[0]); box(gShell, sx-.04*(d.slide.dir < 0 ? 0 : 1),d.wc-.018,sx+.04*(d.slide.dir < 0 ? 1 : 0),d.wc+.018, 0,2.06, d.wood ? M.wood : M.door); return; }
       var e = d.closed3d ? d.c : d.o, t = .035;
       var x0 = Math.min(d.h[0],e[0]), x1 = Math.max(d.h[0],e[0]), y0 = Math.min(d.h[1],e[1]), y1 = Math.max(d.h[1],e[1]);
       var alongX = (x1-x0) > .01;
