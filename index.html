@@ -406,8 +406,8 @@ function geometry(id){
     ghost = [{x0:3.95,y0:4.95,x1:4.55,y1:5.10},{x0:4.40,y0:5.10,x1:4.55,y1:5.95}];
     var syB = 2.57;                                     // 14/12/2026: TV na parede do banheiro (verde) alinhada com o sofá na parede do vizinho; estante do computador na parede menor, ao lado da porta escondida; mesa oval e banco perto da varanda; varanda igual à A2
     mov.push({k:'wardrobe',x0:3.86,y0:6.12,x1:4.40,y1:7.50,front:'x0'},
-      {k:'rack',x0:3.95,y0:2.60,x1:4.23,y1:4.10,tvc:3.58},
-      {k:'ott',x0:3.97,y0:3.10,x1:4.33,y1:3.48}, {k:'ott',x0:3.97,y0:3.66,x1:4.33,y1:4.04},
+      {k:'rack',x0:3.95,y0:2.42,x1:4.27,y1:4.10,tvc:3.58,cab:[2.42,3.08]},
+      {k:'ott',x0:3.97,y0:3.17,x1:4.33,y1:3.55}, {k:'ott',x0:3.97,y0:3.66,x1:4.33,y1:4.04},
       {k:'rug',x0:4.50,y0:syB+.18,x1:5.88,y1:syB+1.92},
       {k:'sofa',x0:5.98,y0:syB,x1:6.86,y1:syB+2.10},
       {k:'ac',x0:6.74,y0:syB+.65,x1:6.95,y1:syB+1.45,z:2.12,hh:.29},
@@ -1387,6 +1387,14 @@ function init3d(){
       var n = Math.max(1, Math.round(Math.hypot(q[2]-q[0], q[3]-q[1])/1.6)), i;
       for (i=0;i<n;i++){ var t = (i+.5)/n; ledLight(gNight, q[0]+(q[2]-q[0])*t + q[4]*.25, q[1]+(q[3]-q[1])*t + q[5]*.25, H-.12, .30, 2.6); }
     });
+    G.mov.forEach(function(f){                     // parede da TV: fita embaixo da prateleira alta e do tampo do aparador, luz lavando a parede
+      if (f.k !== 'rack') return;
+      var wx = f.x0+.004;
+      box(gNight, f.x0+.20,f.y0+.03,f.x0+.214,f.y1-.03, 1.888,1.895, M.ledN, {cut:false, cast:false});
+      wash(gNight, [wx,f.y0+.02,1.89], [wx,f.y1-.02,1.89], [wx,f.y0+.02,1.25], [wx,f.y1-.02,1.25], 1.6);
+      wash(gNight, [wx,f.y0+.02,.50], [wx,f.y1-.02,.50], [wx,f.y0+.02,.10], [wx,f.y1-.02,.10], 1.0);
+      ledLight(gNight, f.x0+.30, (f.y0+f.y1)/2, 1.80, .30, 2.0); ledLight(gNight, f.x0+.30, (f.y0+f.y1)/2, .45, .18, 1.4);
+    });
     // cozinha: fita na frente da parte de baixo dos armários altos, luz batendo no revestimento e na pedra
     var kp = kitPos(), f = kp.f, ux0 = kp.g ? f.core+.50 : f.core, ux1 = f.x1, uz = 1.45-.004;
     box(gNight, ux0+.02,.29,ux1-.02,.305, uz-.006,uz, M.ledN, {cut:false, cast:false});
@@ -2147,14 +2155,20 @@ function init3d(){
           cyl(gMov, hx,q1[1]-.42, .04, q1[2],q1[2]+.07, M.white, {seg:14, cast:false}); cyl(gMov, hx,q1[1]-.52, .04, q1[2],q1[2]+.07, M.white, {seg:14, cast:false});
         }
       }
-      else if (f.k==='rack'){                      // parede da TV (lisa, sem ripado): TV, prateleira comprida no alto e aparador suspenso embaixo, ligados por hastes finas
+      else if (f.k==='rack'){                      // parede da TV (14/12/2026, sem hastes de ferro): prateleira comprida presa na parede com LED embaixo, TV, e aparador suspenso com gaveteiro ripado + tampo aberto com os pufes embaixo
         cy = f.tvc === undefined ? (f.y0+f.y1)/2 : f.tvc;
-        var rw = .42, rq = Math.round(rw/.05), sz = 1.94, lz = .62, sx = f.x0+.105;
+        var sz = 1.94, lz = .55, sx = f.x0+.105, sdp = .24;
         box(gMov, f.x0+.04,cy-.555,f.x0+.078,cy+.555, 1.0,1.63, M.screen);
         box(gMov, f.x0+.078,cy-.54,f.x0+.08,cy+.54, 1.015,1.615, M.tvglass, {cast:false});
-        hangUnit(f.x0, 1, .21, [[f.y0,f.y1,sz]], [[f.y0+.04,lz],[f.y1-.05,lz]]);
-        box(gMov, f.x0,f.y0,f.x1,f.y1, lz-.05,lz, M.wood);                                   // aparador: prateleira grossa suspensa, pufes embaixo
-        box(gMov, f.x0+.03,f.y0+.03,f.x0+.044,f.y1-.03, lz-.057,lz-.05, M.led, {cast:false});
+        box(gMov, f.x0,f.y0,f.x0+sdp,f.y1, sz-.045,sz, M.wood);                             // prateleira alta, grossa, presa na parede (mão-francesa escondida)
+        box(gMov, f.x0+sdp-.04,f.y0+.03,f.x0+sdp-.026,f.y1-.03, sz-.052,sz-.045, M.led, {cast:false});
+        box(gMov, f.x0,f.y0,f.x1,f.y1, lz-.045,lz, M.wood);                                 // tampo do aparador, suspenso, pufes embaixo
+        box(gMov, f.x1-.04,f.y0+.03,f.x1-.026,f.y1-.03, lz-.052,lz-.045, M.led, {cast:false});
+        if (f.cab){                                                                         // gaveteiro com frente ripada, também suspenso
+          box(gMov, f.x0,f.cab[0],f.x1-.016,f.cab[1], .16,lz-.045, M.wood);
+          box(gMov, f.x1-.017,f.cab[0]+.005,f.x1-.014,f.cab[1]-.005, .17,lz-.055, M.dark, {cast:false});
+          for (var ry = f.cab[0]+.008; ry+.022 <= f.cab[1]-.006; ry += .034) box(gMov, f.x1-.016,ry,f.x1,ry+.022, .16,lz-.045, M.wood);
+        }
         plant(gMov, sx, f.y0+.42, sz, .05, .20); plant(gMov, sx, f.y0+.57, sz, .05, .20);
         box(gMov, f.x0+.03,cy-.02,f.x0+.05,cy+.16, sz,sz+.23, M.dark, {cast:false}); box(gMov, f.x0+.05,cy,f.x0+.052,cy+.14, sz+.02,sz+.21, M.linen, {cast:false});
         box(gMov, sx-.07,cy+.24,sx+.07,cy+.46, sz,sz+.03, M.linen, {cast:false}); box(gMov, sx-.06,cy+.26,sx+.06,cy+.44, sz+.03,sz+.055, M.blanket, {cast:false});
