@@ -1309,7 +1309,7 @@ function init3d(){
       if (alongX) box(gShell, hx,hy,hx+.04,hy+t+.06, 1.0,1.03, M.chrome, {cast:false});
       else box(gShell, hx,hy,hx+t+.06,hy+.04, 1.0,1.03, M.chrome, {cast:false});
     });
-    G.doors.forEach(function(d){ if (!d.hidden) return;                 // corredor fechado: por dentro, tudo em madeira (paredes aqui, teto e fitas de LED no buildNight)
+    [G.doors.filter(function(d){ return d.hidden; })[0] || {wx:3.95, open:true}].forEach(function(d){   // corredor (aberto ou fechado): por dentro, tudo em madeira (paredes aqui, teto e fitas de LED no buildNight)
       function clad(vert, c, a0, a1, dir){
         var t = .015, holes = G.ops.filter(function(op){ return op.type === 'door' && (vert ? (!op.horiz && op.x0 <= c+.001 && op.x1 >= c-.001) : (op.horiz && op.y0 <= c+.001 && op.y1 >= c-.001)); })
           .map(function(op){ return vert ? [op.y0,op.y1] : [op.x0,op.x1]; }).filter(function(h){ return h[1] > a0 && h[0] < a1; }).sort(function(p,q){ return p[0]-q[0]; });
@@ -1319,12 +1319,12 @@ function init3d(){
         holes.forEach(function(h){ pc(cur, Math.max(cur,h[0]), 0, H-.001); pc(Math.max(a0,h[0]), Math.min(a1,h[1]), 2.10, H-.001); cur = Math.max(cur, h[1]); });
         pc(cur, a1, 0, H-.001);
       }
-      clad(true, 2.98, 4.10, 4.95, 1); clad(true, d.wx, 4.10, 4.95, -1); clad(false, 4.10, 2.98, d.wx, 1); clad(false, 4.95, 2.98, d.wx, -1);
+      clad(true, 2.98, 4.10, 4.95, 1); if (!d.open) clad(true, d.wx, 4.10, 4.95, -1); clad(false, 4.10, 2.98, d.wx, 1); clad(false, 4.95, 2.98, d.wx, -1);
     });
     G.doors.forEach(function(d){ if (!d.hidden) return;                 // painel de madeira do chão ao teto na parede da porta escondida e da TV
       box(gShell, d.fx,d.py[0],d.fx+.022,d.ya, 0,H-.002, M.wood); box(gShell, d.fx,d.yb,d.fx+.022,d.py[1], 0,H-.002, M.wood); box(gShell, d.fx,d.ya,d.fx+.022,d.yb, 2.10,H-.002, M.wood);
     });
-    if (ceilGreen2){ ceilGreen2.visible = false; if (G.doors.some(function(d){ return d.hidden; })) ceilGreen.visible = false; }
+    if (ceilGreen2){ ceilGreen2.visible = false; ceilGreen.visible = false; }
     gShell.children.concat(gPaint.children).forEach(function(c){ if (c.material) c.material = clipMat(c.material); });
     buildFixtures(); buildFurniture(); buildNight(); buildLabels(); buildDims(); buildGaps();
     applyCut();
@@ -1402,9 +1402,8 @@ function init3d(){
       var n = Math.max(1, Math.round(Math.hypot(q[2]-q[0], q[3]-q[1])/1.6)), i;
       for (i=0;i<n;i++){ var t = (i+.5)/n; ledLight(gNight, q[0]+(q[2]-q[0])*t + q[4]*.25, q[1]+(q[3]-q[1])*t + q[5]*.25, H-.12, .30, 2.6); }
     });
-    G.doors.forEach(function(d){                   // corredor fechado: teto de madeira e fitas de LED como linhas de luz (no encontro das paredes com o teto e nas quatro quinas), com brilho curto em volta
-      if (!d.hidden) return;
-      var a0 = 2.98+.015, a1 = d.wx-.015, b0 = 4.10+.015, b1 = 4.95-.015, zt = H-.012, w = .02, p = .004;
+    [G.doors.filter(function(d){ return d.hidden; })[0] || {wx:3.95, open:true}].forEach(function(d){   // corredor: teto de madeira e fitas de LED como linhas de luz (no encontro das paredes com o teto e nas quatro quinas), com brilho curto em volta
+      var a0 = 2.98+.015, a1 = d.open ? 3.95 : d.wx-.015, b0 = 4.10+.015, b1 = 4.95-.015, zt = H-.012, w = .02, p = .004;
       box(gNightCeil, 2.98,4.10,d.wx,4.95, H-.012,H-.001, M.wood, {cut:false, cast:false});
       // fita no alto das quatro paredes, colada no teto
       box(gNightCeil, a0,b0,a1,b0+p, zt-w,zt, M.ledN, {cut:false, cast:false}); box(gNightCeil, a0,b1-p,a1,b1, zt-w,zt, M.ledN, {cut:false, cast:false});
@@ -1413,18 +1412,18 @@ function init3d(){
       wash(gNightCeil, [a0,b0+p+.001,hz], [a1,b0+p+.001,hz], [a0,b0+p+.001,hz-hd], [a1,b0+p+.001,hz-hd], .45);
       wash(gNightCeil, [a0,b1-p-.001,hz], [a1,b1-p-.001,hz], [a0,b1-p-.001,hz-hd], [a1,b1-p-.001,hz-hd], .45);
       wash(gNightCeil, [a0+p+.001,b0,hz], [a0+p+.001,b1,hz], [a0+p+.001,b0,hz-hd], [a0+p+.001,b1,hz-hd], .45);
-      wash(gNightCeil, [a1-p-.001,b0,hz], [a1-p-.001,b1,hz], [a1-p-.001,b0,hz-hd], [a1-p-.001,b1,hz-hd], .45);
+      if (!d.open) wash(gNightCeil, [a1-p-.001,b0,hz], [a1-p-.001,b1,hz], [a1-p-.001,b0,hz-hd], [a1-p-.001,b1,hz-hd], .45);   // corredor aberto: na boca só a linha no teto
       wash(gNightCeil, [a0,b0+p,zt-.001], [a1,b0+p,zt-.001], [a0,b0+p+hc,zt-.001], [a1,b0+p+hc,zt-.001], .35);
       wash(gNightCeil, [a0,b1-p,zt-.001], [a1,b1-p,zt-.001], [a0,b1-p-hc,zt-.001], [a1,b1-p-hc,zt-.001], .35);
       wash(gNightCeil, [a0+p,b0,zt-.001], [a0+p,b1,zt-.001], [a0+p+hc,b0,zt-.001], [a0+p+hc,b1,zt-.001], .35);
       wash(gNightCeil, [a1-p,b0,zt-.001], [a1-p,b1,zt-.001], [a1-p-hc,b0,zt-.001], [a1-p-hc,b1,zt-.001], .35);
       // fita vertical em cada quina, do chão até a fita do teto
-      [[a0,b0,1,1],[a1,b0,-1,1],[a0,b1,1,-1],[a1,b1,-1,-1]].forEach(function(q){
+      (d.open ? [[a0,b0,1,1],[a0,b1,1,-1],[a1,b0,-1,1,1]] : [[a0,b0,1,1],[a1,b0,-1,1],[a0,b1,1,-1],[a1,b1,-1,-1]]).forEach(function(q){   // aberto: as duas quinas do fundo e a quina da boca, na ponta da parede do banheiro
         var x0 = Math.min(q[0], q[0]+q[2]*w*.7), x1 = Math.max(q[0], q[0]+q[2]*w*.7), y0 = Math.min(q[1], q[1]+q[3]*w*.7), y1 = Math.max(q[1], q[1]+q[3]*w*.7);
         box(gNight, x0,y0,x1,y1, .02,zt-w, M.ledN, {cut:false, cast:false});
         var ex = q[0]+q[2]*w*.7, ey = q[1]+q[3]*w*.7;
         wash(gNight, [ex,q[1]+q[3]*.001,.03], [ex,q[1]+q[3]*.001,zt-w], [ex+q[2]*.06,q[1]+q[3]*.001,.03], [ex+q[2]*.06,q[1]+q[3]*.001,zt-w], .35);
-        wash(gNight, [q[0]+q[2]*.001,ey,.03], [q[0]+q[2]*.001,ey,zt-w], [q[0]+q[2]*.001,ey+q[3]*.06,.03], [q[0]+q[2]*.001,ey+q[3]*.06,zt-w], .35);
+        if (!q[4]) wash(gNight, [q[0]+q[2]*.001,ey,.03], [q[0]+q[2]*.001,ey,zt-w], [q[0]+q[2]*.001,ey+q[3]*.06,.03], [q[0]+q[2]*.001,ey+q[3]*.06,zt-w], .35);
       });
       ledLight(gNight, (a0+a1)/2, (b0+b1)/2, H-.30, .14, 1.6);
     });
@@ -2400,7 +2399,7 @@ function init3d(){
   function applyRoof(){
     var roof = mode === 'walk' || $('chk-roof').checked;
     if (ceilBand) ceilBand.visible = ceilGreen.visible = mode === 'walk' && $('chk-paint').checked;
-    if (ceilGreen2){ ceilGreen2.visible = false; if (G.doors.some(function(d){ return d.hidden; })) ceilGreen.visible = false; }
+    if (ceilGreen2){ ceilGreen2.visible = false; ceilGreen.visible = false; }
     gCeil.visible = roof; gCtx.visible = roof; renderer.shadowMap.needsUpdate = true;
     ceilMeshes.forEach(function(m){ m.material = mode === 'walk' ? M.ceil : M.ghost; m.receiveShadow = mode === 'walk'; });
   }
