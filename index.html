@@ -413,6 +413,7 @@ function geometry(id){
       {k:'rack',x0:3.95,y0:2.62,x1:4.27,y1:4.10,tvc:3.60,cab:[2.62,3.12],sh:[[2.64,3.00,1.08],[2.64,3.00,1.48]]},
       {k:'ott',x0:3.97,y0:3.19,x1:4.33,y1:3.57}, {k:'ott',x0:3.97,y0:3.68,x1:4.33,y1:4.06},
       {k:'rug',x0:4.50,y0:syB+.18,x1:5.88,y1:syB+1.92},
+      {k:'coffee',x0:5.05,y0:3.25,x1:5.50,y1:4.05,h:.32,nm:'Mesa de centro de madeira, 80 × 45 × 32, aberta dos lados'},
       {k:'sofa',x0:5.98,y0:syB,x1:6.86,y1:syB+2.10},
       {k:'ac',x0:6.74,y0:syB+.65,x1:6.95,y1:syB+1.45,z:2.12,hh:.29},
       {k:'panels',xw:6.95,ya:syB+.17,yb:syB+1.07},
@@ -528,7 +529,7 @@ var G = geometry('origC');
 /* ---------- medidas dos móveis: [nome, altura, altura do rótulo no 3D] ---------- */
 var KIND = {sofa:['Sofá-cama (assento a 0,46)',.66], bench:['Banco (assento a 0,47)',null], oval:['Mesa oval',null], table:['Mesa',.76], chair:['Cadeira (assento a 0,50)',.85],
   stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], luna:['Poltrona Luna (assento a 0,42)',.75], lunapuff:['Puff Luna',.515], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
-  rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], sidet:['Mesinha de apoio',.50], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
+  rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], coffee:['Mesa de centro',.32], sidet:['Mesinha de apoio',.50], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
   bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], tank:['Tanque',null,1.15], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
 var dimAll = false, dimOn = {};
 function dimItems(){ return G.mov.concat(FIX).filter(function(f){ return KIND[f.k]; }); }
@@ -1072,6 +1073,7 @@ function init3d(){
   M.glassC = std({color:0xf2f6f5, transparent:true, opacity:.3, roughness:.05, depthWrite:false, env:1.3});
   M.floor.polygonOffset = true; M.floor.polygonOffsetFactor = -1; M.floor.polygonOffsetUnits = -1;
   M.woodFloor.polygonOffset = true; M.woodFloor.polygonOffsetFactor = -2; M.woodFloor.polygonOffsetUnits = -2;
+  M.rug.polygonOffset = true; M.rug.polygonOffsetFactor = -6; M.rug.polygonOffsetUnits = -6;   // tapete nunca some atrás do piso, de qualquer ângulo
   var wallMats = [M.wallG, M.wallG, M.wallTop, M.wall, M.wallG, M.wallG];
 
   var boxes = [], blockers = [], ceilMeshes = [], lamps = [], WOODM = [2.6, .65];
@@ -2194,8 +2196,22 @@ function init3d(){
         cyl(gMov, f.cx,f.cy, 1, f.h-.045,f.h, M.stone, {r2:.96, sx:f.rx, sz:f.ry, seg:44});
         cyl(gMov, f.cx,f.cy, .15, 0,f.h-.045, M.stone, f.ry > f.rx ? {r2:.25, sz:1.5, seg:32} : {r2:.25, sx:1.5, seg:32});
       }
+      else if (f.k==='coffee'){                   // mesa de centro de madeira em "laço": tampo, base e laterais com cantos bem arredondados, vazada nos lados compridos
+        var ct = .035, cr = .07, ch = f.h, cl = Math.abs(f.y1-f.y0) > Math.abs(f.x1-f.x0);
+        blob(gMov, f.x0-.04,f.y0-.04,f.x1+.04,f.y1+.04, .25);
+        function CB(a0,b0,a1,b1,z0,z1,m,o){ if (cl) box(gMov, a0,b0,a1,b1, z0,z1, m, o); else box(gMov, b0,a0,b1,a1, z0,z1, m, o); }
+        var A0 = cl ? f.x0 : f.y0, A1 = cl ? f.x1 : f.y1, B0 = cl ? f.y0 : f.x0, B1 = cl ? f.y1 : f.x1;
+        CB(A0,B0+cr,A1,B1-cr, ch-ct,ch, M.woodDark); CB(A0,B0+cr,A1,B1-cr, 0,ct, M.woodDark);
+        CB(A0,B0,A1,B0+ct, cr,ch-cr, M.woodDark); CB(A0,B1-ct,A1,B1, cr,ch-cr, M.woodDark);
+        [[B0+cr,cr],[B1-cr,cr],[B0+cr,ch-cr],[B1-cr,ch-cr]].forEach(function(q){
+          if (cl) rod(gMov, A0,q[0],q[1], A1,q[0],q[1], cr, M.woodDark, {seg:22}); else rod(gMov, q[0],A0,q[1], q[0],A1,q[1], cr, M.woodDark, {seg:22});
+        });
+        var mx = (f.x0+f.x1)/2, my = (f.y0+f.y1)/2;
+        cyl(gMov, mx+.02, my+.14, .055, ch, ch+.15, M.dark, {r2:.035, seg:18});                       // vaso preto
+        box(gMov, mx-.12,my-.22,mx+.08,my-.04, ch,ch+.022, M.linen, {cast:false}); box(gMov, mx-.11,my-.21,mx+.07,my-.05, ch+.022,ch+.040, M.terra, {cast:false});   // dois livros
+      }
       else if (f.k==='rug'){
-        box(gMov, f.x0,f.y0,f.x1,f.y1, .006,.016, M.rug, {cast:false});
+        box(gMov, f.x0,f.y0,f.x1,f.y1, .008,.020, M.rug, {cast:false});
       }
       else if (f.k==='pendant'){
         if (f.type === 'globe'){
