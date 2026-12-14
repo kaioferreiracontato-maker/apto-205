@@ -460,7 +460,9 @@ function geometry(id){
     else if (hc && ov){ var hdy = (hc.cy-ov.cy)/ov.ry, hxe = ov.cx - ov.rx*Math.sqrt(Math.max(0, 1-hdy*hdy)); gap(hc.cx+.23,hc.cy, hxe,hc.cy); }   // encosto da cadeira do computador ↔ mesa de jantar
     if (ov && sf && sf.y0 > ov.cy) gap(ov.cx,ov.cy+ov.ry, ov.cx,sf.y0); // mesa ↔ sofá
     var tp = mov.filter(function(f){ return f.k === 'ott'; })[0];
-    if (tp && sf && sf.x0 > tp.x1){ var ym = Math.min(Math.max((tp.y0+tp.y1)/2, sf.y0+.25), sf.y1-.25); gap(tp.x1,ym, sf.x0,ym); }   // pufes da TV ↔ sofá
+    var cf = first('coffee');
+    if (cf && tp && sf){ var cym = (cf.y0+cf.y1)/2; gap(tp.x1,cym, cf.x0,cym); gap(cf.x1,cym, sf.x0,cym); }   // mesa de centro: passagem até os pufes e distância até o sofá
+    else if (tp && sf && sf.x0 > tp.x1){ var ym = Math.min(Math.max((tp.y0+tp.y1)/2, sf.y0+.25), sf.y1-.25); gap(tp.x1,ym, sf.x0,ym); }   // pufes da TV ↔ sofá
     gap(3.47,4.10, 3.47,4.95);                                          // corredor dos quartos
     gap(3.95,3.30, 6.95,3.30, true);                                    // largura da sala no jantar (parede a parede)
     if (!recuo) gap(4.55,5.80, 6.95,5.80, true);                        // largura da sala na TV (parede a parede)
