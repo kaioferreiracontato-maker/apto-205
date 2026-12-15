@@ -1302,15 +1302,26 @@ function init3d(){
     box(gShell, 4.565,7.547,6.845,7.563, .12,1.08, M.glass, {cast:false});
     box(gShell, 4.565,7.53,6.845,7.58, 1.08,1.12, M.frame, {cast:false});
     [4.565, 5.68, 6.805].forEach(function(xx){ box(gShell, xx,7.535,xx+.04,7.575, .12,1.08, M.frame, {cast:false}); });
+    function ripSlats(d, a0, a1, leaf){                                // ripas de 3 cm a cada 4,5 cm, saltadas 1,8 cm; a grade parte da beira da porta, então as frestas da folha caem nas frestas do ripado
+      var pt = .045, k0 = Math.floor((a0-d.ya)/pt)-1, k1 = Math.ceil((a1-d.ya)/pt)+1, k;
+      for (k=k0;k<=k1;k++){
+        var s0 = Math.max(a0, d.ya+k*pt+.0075), s1 = Math.min(a1, d.ya+k*pt+.0375); if (s1-s0 < .012) continue;
+        var onLeaf = s0 >= d.ya-.001 && s1 <= d.yb+.001;
+        if (leaf){ if (onLeaf) box(gShell, d.fx+.022,s0,d.fx+.040,s1, .006,2.092, M.wood, {cast:false}); }
+        else box(gShell, d.fx+.022,s0,d.fx+.040,s1, onLeaf ? 2.104 : 0, H-.002, M.wood, {cast:false});
+      }
+    }
     // portas com maçaneta
     G.doors.forEach(function(d){
       if (d.hidden){                                                      // folha rente ao painel, fresta escura em volta e puxador cavado na vertical
         var fx = d.fx, wx = d.wx;
         if (!hallDoorOpen){
           box(gShell, fx,d.ya,fx+.021,d.yb, 0,2.10, M.dark, {cast:false});
-          box(gShell, fx-.025,d.ya+.004,fx+.022,d.yb-.004, .003,2.096, M.wood);
+          var ripD = G.id === 'recuoA';
+          box(gShell, fx-.025,d.ya+.004,fx+.022,d.yb-.004, .003,2.096, ripD ? M.woodDark : M.wood);
           var gy = d.slide ? d.ya+.07 : d.yb-.095;
-          box(gShell, fx+.017,gy,fx+.025,gy+.025, .60,1.60, M.dark, {cast:false});
+          if (ripD) ripSlats(d, d.ya, d.yb, true);                     // folha ripada, contínua com a parede (puxa-se pela fresta entre as ripas)
+          else box(gShell, fx+.017,gy,fx+.025,gy+.025, .60,1.60, M.dark, {cast:false});
         } else if (d.slide){ box(gShell, fx-.012,d.yb-.04,fx,d.yb, .003,2.096, M.wood); }   // aberta: só a pontinha da folha aparece na boca do bolso
         else if (d.out) box(gShell, fx+.022,d.ya-.04,fx+.022+(d.yb-d.ya),d.ya, .003,2.096, M.wood);
         else box(gShell, fx-.03-(d.yb-d.ya),d.ya+.005,fx-.03,d.ya+.045, .003,2.096, M.wood);
@@ -1351,6 +1362,13 @@ function init3d(){
       clad(true, 2.98, 4.10, 4.95, 1); if (!d.open) clad(true, d.wx, 4.10, 4.95, -1); clad(false, 4.10, 2.98, d.wx, 1); clad(false, 4.95, 2.98, d.wx, -1);
     });
     G.doors.forEach(function(d){ if (!d.hidden) return;                 // painel de madeira do chão ao teto na parede da porta escondida e da TV
+      if (G.id === 'recuoA'){                                           // B: ripado do canto da parede da TV até o fim da porta (porta + parte de cima); dali para a estante, painel liso
+        var re = 4.95, bk = M.woodDark;
+        box(gShell, d.fx,d.py[0],d.fx+.022,d.ya, 0,H-.002, bk); box(gShell, d.fx,d.yb,d.fx+.022,re, 0,H-.002, bk); box(gShell, d.fx,d.ya,d.fx+.022,d.yb, 2.10,H-.002, bk);
+        box(gShell, d.fx,re,d.fx+.022,d.py[1], 0,H-.002, M.wood);
+        ripSlats(d, d.py[0], re, false);
+        return;
+      }
       box(gShell, d.fx,d.py[0],d.fx+.022,d.ya, 0,H-.002, M.wood); box(gShell, d.fx,d.yb,d.fx+.022,d.py[1], 0,H-.002, M.wood); box(gShell, d.fx,d.ya,d.fx+.022,d.yb, 2.10,H-.002, M.wood);
     });
     if (ceilGreen2){ ceilGreen2.visible = false; ceilGreen.visible = false; }
