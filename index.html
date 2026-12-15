@@ -418,18 +418,17 @@ function geometry(id){
       {k:'sofa',x0:5.98,y0:syB,x1:6.86,y1:syB+2.10},
       {k:'ac',x0:6.74,y0:syB+.65,x1:6.95,y1:syB+1.45,z:2.12,hh:.29},
       {k:'panels',xw:6.95,ya:syB+.17,yb:syB+1.07},
-      {k:'bench',x0:6.50,y0:4.86,x1:6.95,y1:6.35,back:'x1',bh:.66,pillows:true,pet:[5.72,6.35],nm:'Banco da mesa, 1,49 m até a varanda (assento a 0,47, caminha na ponta)'},
+      {k:'bench',x0:6.50,y0:4.86,x1:6.95,y1:7.45,back:'x1',bh:.66,pillows:true,pet:[6.85,7.45],nm:'Banco corrido de 2,59 m, da mesa até o fim da varanda (assento a 0,47, caminha na ponta do guarda-corpo)'},
       {k:'oval',cx:6.12,cy:5.55,rx:.38,ry:.60,h:.75,tulip:true,nm:'Mesa oval tulipa'},
       {k:'green',xw:6.95,y0:4.86,y1:5.70},
       {k:'pendant',type:'bar',cx:6.12,cy:5.55,len:.90,z:1.52,dir:'y'},
       {k:'desk',x0:3.95,y0:4.95,x1:4.30,y1:5.885,nicho:true,nm:'Home office: mesa 0,93 × 0,35 com gaveta fina, armário em cima e prateleira com LED'},   // 15/12: estante de hastes trocada por nicho como na referência; o robô saiu da sala
       {k:'green',yw:5.95,x0:3.95,x1:4.55,z0:.03,nm:'Muro inglês na parede de 0,60 entre a estante e a varanda'},
       {k:'achair',x0:4.99,y0:4.50,x1:5.55,y1:5.03,endsala:true,nm:'Poltrona de braço em A, 56 × 53 (assento a 0,47): fecha a sala virada para o sofá e vai para a mesa do computador'},
-      {k:'rug',x0:5.18,y0:6.62,x1:6.90,y1:7.46,nm:'Tapete da varanda 1,70 × 0,85'},          // 15/12: varanda com cara de café: as duas Lunas viradas uma para a outra e para a vista, mesinha no meio, tapete e luminária em cima
-      {k:'luna',x0:5.23,y0:6.73,x1:5.87,y1:7.37,face:[.8,.55],nm:'Poltrona Luna 64 × 60 × 75, de lado para a vista'},
-      {k:'luna',x0:6.23,y0:6.73,x1:6.87,y1:7.37,face:[-.8,.55],nm:'Poltrona Luna 64 × 60 × 75, de lado para a vista'},
-      {k:'sidet',cx:6.05,cy:7.12,r:.21,h:.52,cafe:true,nm:'Mesinha do café Ø 0,42'},
-      {k:'pendant',type:'globe',cx:6.05,cy:7.10,z:1.75});
+      {k:'rug',x0:5.22,y0:6.62,x1:6.50,y1:7.46,nm:'Tapete da varanda 1,28 × 0,85'},   // 15/12 (2): o banco da mesa segue até o fim da varanda; fica uma Luna de frente para ele, com a mesinha no meio          // 15/12: varanda com cara de café: as duas Lunas viradas uma para a outra e para a vista, mesinha no meio, tapete e luminária em cima
+      {k:'luna',x0:5.36,y0:6.76,x1:6.00,y1:7.40,face:[1,.25],nm:'Poltrona Luna 64 × 60 × 75, de frente para o banco'},
+      {k:'sidet',cx:6.24,cy:7.08,r:.21,h:.52,cafe:true,nm:'Mesinha do café Ø 0,42'},
+      {k:'pendant',type:'globe',cx:6.24,cy:7.06,z:1.75});
     mov.push.apply(mov, livingC(syB).filter(function(f){           // da A2 só vem o móvel do café, a arandela e as plantinhas
       return ['gourmet','plant'].indexOf(f.k) >= 0 || (f.k === 'pendant' && f.type === 'sconce');
     }));
