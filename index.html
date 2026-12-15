@@ -422,7 +422,7 @@ function geometry(id){
       {k:'oval',cx:6.12,cy:5.55,rx:.38,ry:.60,h:.75,tulip:true,nm:'Mesa oval tulipa'},
       {k:'green',xw:6.95,y0:4.86,y1:5.70},
       {k:'pendant',type:'bar',cx:6.12,cy:5.55,len:.90,z:1.52,dir:'y'},
-      {k:'desk',x0:3.95,y0:4.95,x1:4.38,y1:5.885,nicho:true,nm:'Home office: mesa 0,93 × 0,43 com gaveta, armário em cima e prateleira com LED'},   // 15/12: estante de hastes trocada por nicho como na referência; o robô saiu da sala
+      {k:'desk',x0:3.95,y0:4.95,x1:4.30,y1:5.885,nicho:true,nm:'Home office: mesa 0,93 × 0,35 com gaveta fina, armário em cima e prateleira com LED'},   // 15/12: estante de hastes trocada por nicho como na referência; o robô saiu da sala
       {k:'green',yw:5.95,x0:3.95,x1:4.55,z0:.03,nm:'Muro inglês na parede de 0,60 entre a estante e a varanda'},
       {k:'achair',x0:4.99,y0:4.50,x1:5.55,y1:5.03,endsala:true,nm:'Poltrona de braço em A, 56 × 53 (assento a 0,47): fecha a sala virada para o sofá e vai para a mesa do computador'},
       {k:'rug',x0:5.18,y0:6.62,x1:6.90,y1:7.46,nm:'Tapete da varanda 1,70 × 0,85'},          // 15/12: varanda com cara de café: as duas Lunas viradas uma para a outra e para a vista, mesinha no meio, tapete e luminária em cima
@@ -1940,9 +1940,9 @@ function init3d(){
         if (!M.cream) M.cream = std({color:0xd9cfbd, roughness:.55});
         if (!M.taupe) M.taupe = std({color:0xb3a184, roughness:.6});
         var n0 = f.x0, n1 = f.x1, m0 = f.y0, m1 = f.y1, mc = (m0+m1)/2, dz = .75, cz0 = 1.92, cz1 = H-.08, sz = 1.46;
-        box(gMov, n0,m0,n1,m1, dz-.03,dz, M.cream);                                   // tampo
-        box(gMov, n0+.02,m0,n1,m1, dz-.16,dz-.03, M.cream);                            // gaveta
-        box(gMov, n1-.002,m0+.02,n1+.002,m1-.02, dz-.104,dz-.098, M.drawerGap, {cast:false});   // fresta da gaveta (puxador cavado)
+        box(gMov, n0,m0,n1,m1, dz-.025,dz, M.cream);                                  // tampo
+        box(gMov, n0+.02,m0,n1,m1, dz-.09,dz-.025, M.cream);                           // gaveta fina (9 cm no total)
+        box(gMov, n1-.002,m0+.02,n1+.002,m1-.02, dz-.058,dz-.054, M.drawerGap, {cast:false});   // fresta da gaveta (puxador cavado)
         box(gMov, n0,m0,n0+.38,m1, cz0,cz1, M.taupe);                                 // armário de cima, até o rebaixo
         box(gMov, n0+.378,mc-.003,n0+.383,mc+.003, cz0+.01,cz1-.01, M.cabGap, {cast:false});   // divisão das duas portas
         box(gMov, n0+.30,m0+.01,n0+.33,m1-.01, cz0-.012,cz0, M.led, {cast:false});     // fita de LED embaixo do armário
@@ -1953,8 +1953,7 @@ function init3d(){
         for (i=0;i<6;i++){ w = .025+rnd()*.02; box(gMov, n0+.03,ny,n0+.20,ny+w, sz,sz+.19+rnd()*.06, nb[i%5], {cast:false}); ny += w+.003; }
         box(gMov, n0+.03,ny+.02,n0+.18,ny+.14, sz,sz+.10, M.linen, {cast:false});
         cyl(gMov, n0+.12,m1-.22, .07, sz,sz+.09, M.pot, {r2:.06, seg:16, cast:false});   // samambaia caindo da prateleira
-        plant(gMov, n0+.12, m1-.22, sz+.06, .11, .22);
-        vine(gMov, n0+.13, m1-.30, sz, n0+.262); vine(gMov, n0+.13, m1-.14, sz, n0+.262);
+        plant(gMov, n0+.12, m1-.22, sz+.06, .06, .15);                                // vasinho baixo, sem nada caindo sobre a mesa
         box(gMov, n0+.08,mc-.16,n0+.30,mc+.16, dz,dz+.014, M.steel, {cast:false});     // notebook
         box(gMov, n0+.07,mc-.16,n0+.085,mc+.16, dz,dz+.21, M.dark, {cast:false});
         box(gMov, n0+.085,mc-.15,n0+.087,mc+.15, dz+.014,dz+.20, M.screen, {cast:false});
