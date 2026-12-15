@@ -422,7 +422,7 @@ function geometry(id){
       {k:'green',xw:6.95,y0:4.86,y1:5.70},
       {k:'pendant',type:'bar',cx:6.12,cy:5.55,len:.90,z:1.52,dir:'y'},
       {k:'desk',x0:3.95,y0:4.95,x1:4.23,y1:5.95},
-      {k:'chair2',cx:4.36,cy:5.42,r:.22,ang:Math.PI},
+      {k:'achair',x0:4.99,y0:4.50,x1:5.55,y1:5.03,endsala:true,nm:'Poltrona de braço em A, 56 × 53 (assento a 0,47): fecha a sala virada para o sofá e vai para a mesa do computador'},
       {k:'robot',x0:3.95,y0:5.60,x1:4.42,y1:5.92},
       {k:'luna',x0:5.10,y0:6.85,x1:5.74,y1:7.45,nm:'Poltrona Luna 64 × 60 × 75, virada para a sala'},
       {k:'luna',x0:6.16,y0:6.85,x1:6.80,y1:7.45,nm:'Poltrona Luna 64 × 60 × 75, virada para a sala'},
@@ -463,6 +463,9 @@ function geometry(id){
     var cf = first('coffee');
     if (cf && tp && sf){ var cym = (cf.y0+cf.y1)/2; gap(tp.x1,cym, cf.x0,cym); gap(cf.x1,cym, sf.x0,cym); }   // mesa de centro: passagem até os pufes e distância até o sofá
     else if (tp && sf && sf.x0 > tp.x1){ var ym = Math.min(Math.max((tp.y0+tp.y1)/2, sf.y0+.25), sf.y1-.25); gap(tp.x1,ym, sf.x0,ym); }   // pufes da TV ↔ sofá
+    var es = mov.filter(function(f){ return f.endsala; })[0];
+    if (es && dk) gap(dk.x1,5.00, es.x0,5.00);                          // poltrona do fim da sala ↔ mesa do computador (caminho da varanda)
+    if (es && cf) gap((es.x0+es.x1)/2,cf.y1, (es.x0+es.x1)/2,es.y0);    // mesa de centro ↔ frente da poltrona
     gap(3.47,4.10, 3.47,4.95);                                          // corredor dos quartos
     gap(3.95,3.30, 6.95,3.30, true);                                    // largura da sala no jantar (parede a parede)
     if (!recuo) gap(4.55,5.80, 6.95,5.80, true);                        // largura da sala na TV (parede a parede)
