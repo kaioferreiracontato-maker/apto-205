@@ -427,7 +427,7 @@ function geometry(id){
       {k:'achair',x0:4.99,y0:4.50,x1:5.55,y1:5.03,endsala:true,nm:'Poltrona de braço em A, 56 × 53 (assento a 0,47): fecha a sala virada para o sofá e vai para a mesa do computador'},
       {k:'rug',x0:5.26,y0:6.68,x1:6.46,y1:7.46,nm:'Tapete da varanda 1,20 × 0,78'},
       {k:'cafebar',x0:4.556,y0:6.08,x1:4.92,y1:7.42,h:.95,nm:'Bancada do café de madeira maciça, 1,34 × 0,36 a 0,95, prateleiras com LED e canecas penduradas'},   // 15/12 (3): referência da parede grafite com bancada, prateleiras e banquetas
-      {k:'bstool',cx:5.05,cy:6.40,r:.19,h:.66,nm:'Banqueta de assento de madeira e pé preto (assento a 0,66)'}, {k:'bstool',cx:5.05,cy:6.88,r:.19,h:.66,nm:'Banqueta de assento de madeira e pé preto (assento a 0,66)'},   // 15/12 (2): o banco da mesa segue até o fim da varanda; fica uma Luna de frente para ele, com a mesinha no meio          // 15/12: varanda com cara de café: as duas Lunas viradas uma para a outra e para a vista, mesinha no meio, tapete e luminária em cima
+      {k:'bstool',cx:4.74,cy:6.42,r:.15,h:.62,small:true,nm:'Banqueta estreita 0,28 × 0,24 (assento a 0,62), guardada embaixo da bancada'}, {k:'bstool',cx:4.74,cy:6.86,r:.15,h:.62,small:true,nm:'Banqueta estreita 0,28 × 0,24 (assento a 0,62), guardada embaixo da bancada'},   // 15/12 (2): o banco da mesa segue até o fim da varanda; fica uma Luna de frente para ele, com a mesinha no meio          // 15/12: varanda com cara de café: as duas Lunas viradas uma para a outra e para a vista, mesinha no meio, tapete e luminária em cima
       {k:'luna',x0:5.66,y0:6.80,x1:6.30,y1:7.44,face:[0,-1],nm:'Poltrona Luna 64 × 60 × 75, virada para a sala'},
       {k:'sidet',cx:5.44,cy:7.24,r:.17,h:.50,cafe:true,nm:'Mesinha do café Ø 0,34'},
       {k:'pendant',type:'globe',cx:5.44,cy:7.22,z:1.75});
@@ -2327,9 +2327,9 @@ function init3d(){
         });
       }
       else if (f.k==='bstool'){                   // banqueta alta: assento de madeira em sela, pés finos de aço preto abertos e apoio de pés
-        var qh = f.h || .66, qw = .17, qd = .15;
+        var qh = f.h || .66, qw = f.small ? .14 : .17, qd = f.small ? .12 : .15, qs = f.small ? .01 : .02;
         blob(gMov, f.cx-.2,f.cy-.2,f.cx+.2,f.cy+.2, .06);
-        [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(q){ rod(gMov, f.cx+q[0]*(qw-.04),f.cy+q[1]*(qd-.04),qh-.01, f.cx+q[0]*(qw+.02),f.cy+q[1]*(qd+.03),0, .009, M.dark, {seg:6}); });
+        [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(q){ rod(gMov, f.cx+q[0]*(qw-.04),f.cy+q[1]*(qd-.04),qh-.01, f.cx+q[0]*(qw+qs),f.cy+q[1]*(qd+qs*1.5),0, .009, M.dark, {seg:6}); });
         [[1,1,1,-1],[-1,1,-1,-1],[1,1,-1,1],[1,-1,-1,-1]].forEach(function(q){ rod(gMov, f.cx+q[0]*(qw-.005),f.cy+q[1]*(qd),.26, f.cx+q[2]*(qw-.005),f.cy+q[3]*(qd),.26, .007, M.dark, {seg:6, cast:false}); });
         box(gMov, f.cx-qw,f.cy-qd,f.cx+qw,f.cy+qd, qh,qh+.035, M.honey);
         box(gMov, f.cx-qw,f.cy-qd,f.cx+qw,f.cy-qd+.045, qh+.035,qh+.055, M.honey, {cast:false}); box(gMov, f.cx-qw,f.cy+qd-.045,f.cx+qw,f.cy+qd, qh+.035,qh+.055, M.honey, {cast:false});
