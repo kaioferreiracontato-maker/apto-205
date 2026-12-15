@@ -1437,7 +1437,7 @@ function init3d(){
   function buildNight(){
     clear(gNight); clear(gNightCeil);
     // sala: rebaixo de gesso de 8 cm no contorno (z 2,42), com fita de LED na borda de dentro clareando o teto do meio
-    var z0 = H-.08, o = {x0:4.35, y0:2.10, x1:6.55, y1:5.60}, wy = G.recuo ? 5.60 : 4.95;
+    var z0 = H-.08, o = {x0:4.35, y0:2.10, x1:6.55, y1:5.60}, wy = G.id === 'recuoA' ? 5.95 : G.recuo ? 5.60 : 4.95;   // B: o rebaixo da parede da TV vai até o fim do painel de madeira
     [[3.95,1.75,6.95,o.y0], [o.x1,o.y0,6.95,o.y1], [4.55,o.y1,6.95,6.00], [3.95,o.y0,o.x0,wy]].forEach(function(r){
       var b = box(gNightCeil, r[0],r[1],r[2],r[3], z0,H, M.ceil, {cut:false, cast:false}); b.userData.band = true;
     });
@@ -1448,6 +1448,16 @@ function init3d(){
       wash(gNightCeil, [q[0],q[1],H-.002], [q[2],q[3],H-.002], [q[0]+q[4]*ww,q[1]+q[5]*ww,H-.002], [q[2]+q[4]*ww,q[3]+q[5]*ww,H-.002]);
       var n = Math.max(1, Math.round(Math.hypot(q[2]-q[0], q[3]-q[1])/1.6)), i;
       for (i=0;i<n;i++){ var t = (i+.5)/n; ledLight(gNight, q[0]+(q[2]-q[0])*t + q[4]*.25, q[1]+(q[3]-q[1])*t + q[5]*.25, H-.12, .30, 2.6); }
+    });
+    if (G.id === 'recuoA') G.doors.forEach(function(d){ if (!d.hidden) return;   // B: a madeira da parede dobra para o rebaixo do teto (0,40 m), ripada em cima do ripado e lisa em cima do painel da estante
+      var cx1 = o.x0, zr = z0, pt = .045, k;
+      box(gNightCeil, d.fx,d.py[0],cx1,4.95, zr-.022,zr-.001, M.woodDark, {cut:false, cast:false});
+      box(gNightCeil, d.fx,4.95,cx1,d.py[1], zr-.022,zr-.001, M.wood, {cut:false, cast:false});
+      for (k=-4;k<=17;k++){
+        var s0 = Math.max(d.py[0], d.ya+k*pt+.0075), s1 = Math.min(4.95, d.ya+k*pt+.0375); if (s1-s0 < .012) continue;
+        box(gNightCeil, d.fx+.022,s0,cx1,s1, zr-.040,zr-.022, M.wood, {cut:false, cast:false});
+      }
+      box(gNightCeil, cx1-.001,d.py[0],cx1+.001,d.py[1], zr-.040,zr, M.wood, {cut:false, cast:false});   // borda do rebaixo encabeçada em madeira
     });
     [G.doors.filter(function(d){ return d.hidden; })[0] || {wx:3.95, open:true}].forEach(function(d){   // corredor: teto de madeira e fitas de LED como linhas de luz (no encontro das paredes com o teto e nas quatro quinas), com brilho curto em volta
       var a0 = 2.98+.015, a1 = d.open ? 3.95 : d.wx-.015, b0 = 4.10+.015, b1 = 4.95-.015, zt = H-.012, w = .02, p = .004;
