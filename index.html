@@ -1937,8 +1937,8 @@ function init3d(){
         box(gMov, f.cx+.18,f.cy-.21,f.cx+.23,f.cy+.21, .50,.98, M.fabric);
       }
       else if (f.k==='desk' && f.nicho){           // home office em nicho (referência de 15/12): fundo de madeira (painel da parede), armário de duas portas em cima com LED embaixo, prateleira com LED, mesa creme com gaveta
-        if (!M.cream) M.cream = std({color:0xd9cfbd, roughness:.55});
-        if (!M.taupe) M.taupe = std({color:0xb3a184, roughness:.6});
+        if (!M.cream) M.cream = M.woodDark;          // 15/12: o creme ficou ruim; mesa e armário na mesma madeira mais escura da mesa de centro
+        if (!M.taupe) M.taupe = M.woodDark;
         var n0 = f.x0, n1 = f.x1, m0 = f.y0, m1 = f.y1, mc = (m0+m1)/2, dz = .75, cz0 = 1.92, cz1 = H-.08, sz = 1.46;
         box(gMov, n0,m0,n1,m1, dz-.025,dz, M.cream);                                  // tampo
         box(gMov, n0+.02,m0,n1,m1, dz-.09,dz-.025, M.cream);                           // gaveta fina (9 cm no total)
