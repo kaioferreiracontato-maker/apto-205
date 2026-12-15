@@ -422,9 +422,9 @@ function geometry(id){
       {k:'oval',cx:6.12,cy:5.55,rx:.38,ry:.60,h:.75,tulip:true,nm:'Mesa oval tulipa'},
       {k:'green',xw:6.95,y0:4.86,y1:5.70},
       {k:'pendant',type:'bar',cx:6.12,cy:5.55,len:.90,z:1.52,dir:'y'},
-      {k:'desk',x0:3.95,y0:4.95,x1:4.23,y1:5.95},
+      {k:'desk',x0:3.95,y0:4.95,x1:4.38,y1:5.885,nicho:true,nm:'Home office: mesa 0,93 × 0,43 com gaveta, armário em cima e prateleira com LED'},   // 15/12: estante de hastes trocada por nicho como na referência; o robô saiu da sala
+      {k:'green',yw:5.95,x0:3.95,x1:4.55,z0:.03,nm:'Muro inglês na parede de 0,60 entre a estante e a varanda'},
       {k:'achair',x0:4.99,y0:4.50,x1:5.55,y1:5.03,endsala:true,nm:'Poltrona de braço em A, 56 × 53 (assento a 0,47): fecha a sala virada para o sofá e vai para a mesa do computador'},
-      {k:'robot',x0:3.95,y0:5.60,x1:4.42,y1:5.92},
       {k:'rug',x0:5.18,y0:6.62,x1:6.90,y1:7.46,nm:'Tapete da varanda 1,70 × 0,85'},          // 15/12: varanda com cara de café: as duas Lunas viradas uma para a outra e para a vista, mesinha no meio, tapete e luminária em cima
       {k:'luna',x0:5.23,y0:6.73,x1:5.87,y1:7.37,face:[.8,.55],nm:'Poltrona Luna 64 × 60 × 75, de lado para a vista'},
       {k:'luna',x0:6.23,y0:6.73,x1:6.87,y1:7.37,face:[-.8,.55],nm:'Poltrona Luna 64 × 60 × 75, de lado para a vista'},
@@ -1693,7 +1693,7 @@ function init3d(){
   function buildFurniture(){
     G.mov.forEach(function(f){
       var i, n, w, cx, cy;
-      if (f.x0 !== undefined && f.k !== 'rug' && f.k !== 'hang' && f.k !== 'tv' && f.k !== 'rack' && f.k !== 'ac') blob(gMov, f.x0,f.y0,f.x1,f.y1);
+      if (f.x0 !== undefined && f.y0 !== undefined && f.k !== 'rug' && f.k !== 'hang' && f.k !== 'tv' && f.k !== 'rack' && f.k !== 'ac') blob(gMov, f.x0,f.y0,f.x1,f.y1);
       if (f.k==='fridge'){
         box(gMov, f.x0,f.y0,f.x1,f.y1, .03,1.86, M.steel);
         box(gMov, f.x0,f.y1,f.x1,f.y1+.004, .735,.75, M.dark, {cast:false});
@@ -1936,6 +1936,30 @@ function init3d(){
         box(gMov, f.cx-.22,f.cy-.22,f.cx+.22,f.cy+.22, .42,.50, M.fabric);
         box(gMov, f.cx+.18,f.cy-.21,f.cx+.23,f.cy+.21, .50,.98, M.fabric);
       }
+      else if (f.k==='desk' && f.nicho){           // home office em nicho (referência de 15/12): fundo de madeira (painel da parede), armário de duas portas em cima com LED embaixo, prateleira com LED, mesa creme com gaveta
+        if (!M.cream) M.cream = std({color:0xd9cfbd, roughness:.55});
+        if (!M.taupe) M.taupe = std({color:0xb3a184, roughness:.6});
+        var n0 = f.x0, n1 = f.x1, m0 = f.y0, m1 = f.y1, mc = (m0+m1)/2, dz = .75, cz0 = 1.92, cz1 = H-.08, sz = 1.46;
+        box(gMov, n0,m0,n1,m1, dz-.03,dz, M.cream);                                   // tampo
+        box(gMov, n0+.02,m0,n1,m1, dz-.16,dz-.03, M.cream);                            // gaveta
+        box(gMov, n1-.002,m0+.02,n1+.002,m1-.02, dz-.104,dz-.098, M.drawerGap, {cast:false});   // fresta da gaveta (puxador cavado)
+        box(gMov, n0,m0,n0+.38,m1, cz0,cz1, M.taupe);                                 // armário de cima, até o rebaixo
+        box(gMov, n0+.378,mc-.003,n0+.383,mc+.003, cz0+.01,cz1-.01, M.cabGap, {cast:false});   // divisão das duas portas
+        box(gMov, n0+.30,m0+.01,n0+.33,m1-.01, cz0-.012,cz0, M.led, {cast:false});     // fita de LED embaixo do armário
+        box(gMov, n0,m0,n0+.25,m1, sz-.03,sz, M.wood);                                 // prateleira
+        box(gMov, n0+.20,m0+.01,n0+.23,m1-.01, sz-.042,sz-.03, M.led, {cast:false});    // LED embaixo da prateleira
+        glow(n0+.30, mc, cz0-.05, .22, 2.2); glow(n0+.22, mc, sz-.06, .18, 2);
+        var nb = [M.linen, M.blanket, M.drawer, M.woodDark, M.terra || M.vase], ny = m0+.10;   // livros em pé e caixinhas na prateleira
+        for (i=0;i<6;i++){ w = .025+rnd()*.02; box(gMov, n0+.03,ny,n0+.20,ny+w, sz,sz+.19+rnd()*.06, nb[i%5], {cast:false}); ny += w+.003; }
+        box(gMov, n0+.03,ny+.02,n0+.18,ny+.14, sz,sz+.10, M.linen, {cast:false});
+        cyl(gMov, n0+.12,m1-.22, .07, sz,sz+.09, M.pot, {r2:.06, seg:16, cast:false});   // samambaia caindo da prateleira
+        plant(gMov, n0+.12, m1-.22, sz+.06, .11, .22);
+        vine(gMov, n0+.13, m1-.30, sz, n0+.262); vine(gMov, n0+.13, m1-.14, sz, n0+.262);
+        box(gMov, n0+.08,mc-.16,n0+.30,mc+.16, dz,dz+.014, M.steel, {cast:false});     // notebook
+        box(gMov, n0+.07,mc-.16,n0+.085,mc+.16, dz,dz+.21, M.dark, {cast:false});
+        box(gMov, n0+.085,mc-.15,n0+.087,mc+.15, dz+.014,dz+.20, M.screen, {cast:false});
+        [m0+.10, m0+.24].forEach(function(yy){ cyl(gMov, n0+.10,yy, .045, dz,dz+.08, M.dark, {r2:.04, seg:14, cast:false}); plant(gMov, n0+.10, yy, dz+.06, .045, .12); });   // dois vasinhos de suculenta
+      }
       else if (f.k==='desk'){                      // home office: mesa suspensa a 75 cm e prateleiras penduradas do teto em hastes finas
         var d0 = f.x0, d1 = f.x1, px = (d0+d1)/2, e0 = f.y0, e1 = f.y1, dt = .75, s1 = 1.22, s2 = 1.60, s3 = 1.98, ec = (e0+e1)/2;
         box(gMov, d0,e0,d1,e1, dt-.04,dt, M.wood);
@@ -2053,6 +2077,11 @@ function init3d(){
         [[.15,.15],[.15,-.15],[-.15,.15],[-.15,-.15]].forEach(function(q){ rod(cg, q[0]*1.25,q[1]*1.25,0, q[0],q[1],.41, .008, M.dark, {seg:6}); });
         [-.13,.13].forEach(function(v){ rod(cg, -.16,v,.41, -.225,v*1.05,.80, .008, M.dark, {seg:6}); });
         var cb = new T.Mesh(new T.CylinderGeometry(.30, .30, .17, 16, 1, true, Math.PI*1.5-.6, 1.2), M.honeyD); cb.position.set(.068, .71, 0); cb.castShadow = true; cg.add(cb);
+      }
+      else if (f.k==='green' && f.yw !== undefined){   // muro inglês numa parede virada para -y (paredinha entre a estante e a varanda), do chão ao teto
+        var gz0 = f.z0 || .95, gn = Math.round(400*(f.x1-f.x0)*(H-gz0));
+        box(gMov, f.x0,f.yw-.035,f.x1,f.yw, 0,H, M.hedge, {cast:false});
+        for (i=0;i<gn;i++) leaf(gMov, f.x0+.03+rnd()*(f.x1-f.x0-.06), f.yw-.035-rnd()*.03, gz0+rnd()*(H-gz0-.05), .018+rnd()*.022, i%3 === 0 ? M.leafM : M.leafD);
       }
       else if (f.k==='green'){                     // muro inglês: parede de folhagem do piso ao teto no canto da mesa
         box(gMov, f.xw-.035,f.y0,f.xw,f.y1, 0,H, M.hedge, {cast:false});
