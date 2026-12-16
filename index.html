@@ -423,10 +423,10 @@ function geometry(id){
       {k:'panels',xw:6.95,ya:syB+.17,yb:syB+1.07},
       {k:'bench',x0:6.50,y0:4.78,x1:6.95,y1:7.45,back:'x1',back2:'y0',bh:.66,pillows:true,pet:[6.85,7.45],nm:'Canto alemão: banco corrido de 2,67 m na parede, do sofá até o fim da varanda (assento a 0,47, caminha na ponta)'},   // 16/12: canto alemão em L (pedido da Ray)
       {k:'bench',x0:5.98,y0:4.78,x1:6.50,y1:5.23,back:'y0',bh:.66,nm:'Canto alemão: perna do L encostada no fim do sofá, na profundidade dele (0,52 + o canto)'},
-      {k:'rtable',x0:5.88,y0:4.92,x1:6.68,y1:6.27,h:.75,rr:.03,top:'woodDark',nm:'Mesa retangular 1,35 × 0,80, pé de madeira, tampo adesivado em madeira (nogueira), empurrada para dentro do L'},   // 16/12: o máximo para dentro do canto alemão: o tampo passa por cima dos assentos até 5 cm dos encostos; quem limita é o pé, que encosta na frente do banco
-      {k:'chair2',cx:5.80,cy:5.30,r:.22,ang:0,nm:'Cadeira (assento a 0,47), guardada sob a mesa'}, {k:'chair2',cx:5.80,cy:5.90,r:.22,ang:0,nm:'Cadeira (assento a 0,47), guardada sob a mesa'},
+      {k:'rtable',x0:5.70,y0:5.23,x1:6.50,y1:6.58,h:.75,rr:.03,top:'woodDark',legs4:true,nm:'Mesa retangular 1,35 × 0,80, quatro pés de madeira nas pontas, tampo adesivado em madeira (nogueira), encostada na frente dos dois bancos do canto alemão'},   // 16/12 (3): a mesa real tem 4 pés nas pontas e os bancos são fechados: ela só chega até a frente dos bancos
+      {k:'chair2',cx:5.62,cy:5.60,r:.22,ang:0,nm:'Cadeira (assento a 0,47), guardada sob a mesa'}, {k:'chair2',cx:5.62,cy:6.21,r:.22,ang:0,nm:'Cadeira (assento a 0,47), guardada sob a mesa'},
       {k:'green',xw:6.95,y0:4.86,y1:5.70},
-      {k:'pendant',type:'bar',cx:6.28,cy:5.60,len:.90,z:1.52,dir:'y'},
+      {k:'pendant',type:'bar',cx:6.10,cy:5.90,len:.90,z:1.52,dir:'y'},
       {k:'desk',x0:3.95,y0:4.95,x1:4.30,y1:5.885,nicho:true,nm:'Home office: mesa 0,93 × 0,35 com gaveta fina, armário em cima e prateleira com LED'},   // 15/12: estante de hastes trocada por nicho como na referência; o robô saiu da sala
       {k:'green',yw:5.95,x0:3.95,x1:4.55,z0:.03,nm:'Muro inglês na parede de 0,60 entre a estante e a varanda'},
       {k:'achair',x0:4.99,y0:4.50,x1:5.55,y1:5.03,endsala:true,nm:'Poltrona de braço em A, 56 × 53 (assento a 0,47): fecha a sala virada para o sofá e vai para a mesa do computador'},
@@ -487,7 +487,7 @@ function geometry(id){
     if (recuo && gm && lc) gap(gm.x1,(lc.y0+lc.y1)/2, lc.x0,(lc.y0+lc.y1)/2);   // varanda: móvel do café ↔ primeira Luna
     var cb = first('cafebar'); if (cb && lc) gap(cb.x1,7.10, lc.x0,7.10);              // varanda: bancada do café ↔ Luna
     var rt = first('rtable');
-    if (recuo && rt && cb){ gap(cb.x1,6.10, 5.58,6.10); if (dk) gap(dk.x1,5.30, 5.58,5.30); }   // canto alemão: encosto das cadeiras ↔ bancada do café e ↔ mesa do computador
+    if (recuo && rt && cb){ gap(cb.x1,6.21, 5.40,6.21); if (dk) gap(dk.x1,5.60, 5.40,5.60); var lu2 = first('luna'); if (lu2 && lu2.y0 > rt.y1) gap(5.80,rt.y1, 5.80,lu2.y0); }   // canto alemão: encosto das cadeiras ↔ bancada do café e ↔ mesa do computador
     if (rt && jantarVar){ var lu = first('luna'); if (es && lu) gap(es.x1,5.00, lu.x0,5.00);                 // poltrona do fim da sala ↔ Luna do lado do sofá
       gap(4.556,6.74, 5.38,6.74); }                                    // varanda: encosto das cadeiras ↔ parede do quarto                          // poltrona do fim da sala ↔ mesa do computador (caminho da varanda)
     if (es && cf) gap((es.x0+es.x1)/2,cf.y1, (es.x0+es.x1)/2,es.y0);    // mesa de centro ↔ frente da poltrona
@@ -2299,7 +2299,11 @@ function init3d(){
         blob(gMov, f.x0,f.y0,f.x1,f.y1, .1);
         box(gMov, f.x0+rr,f.y0,f.x1-rr,f.y1, tz-.035,tz, tm); box(gMov, f.x0,f.y0+rr,f.x1,f.y1-rr, tz-.035,tz, tm);
         [[f.x0+rr,f.y0+rr],[f.x1-rr,f.y0+rr],[f.x0+rr,f.y1-rr],[f.x1-rr,f.y1-rr]].forEach(function(q){ cyl(gMov, q[0],q[1], rr, tz-.035,tz, tm, {seg:24}); });
-        [f.y0+.36, f.y1-.36].forEach(function(yy){ cyl(gMov, cxm,yy, 1, 0,tz-.035, M.wood, {sx:.22, sz:.065, seg:28}); });
+        if (f.legs4){                                                                        // quatro pés quadrados nas pontas, com saia fina
+          [[f.x0+.03,f.y0+.03],[f.x1-.08,f.y0+.03],[f.x0+.03,f.y1-.08],[f.x1-.08,f.y1-.08]].forEach(function(q){ box(gMov, q[0],q[1],q[0]+.05,q[1]+.05, 0,tz-.035, M.wood); });
+          box(gMov, f.x0+.05,f.y0+.04,f.x1-.05,f.y0+.06, tz-.11,tz-.035, M.wood, {cast:false}); box(gMov, f.x0+.05,f.y1-.06,f.x1-.05,f.y1-.04, tz-.11,tz-.035, M.wood, {cast:false});
+          box(gMov, f.x0+.04,f.y0+.05,f.x0+.06,f.y1-.05, tz-.11,tz-.035, M.wood, {cast:false}); box(gMov, f.x1-.06,f.y0+.05,f.x1-.04,f.y1-.05, tz-.11,tz-.035, M.wood, {cast:false});
+        } else [f.y0+.36, f.y1-.36].forEach(function(yy){ cyl(gMov, cxm,yy, 1, 0,tz-.035, M.wood, {sx:.22, sz:.065, seg:28}); });
         cyl(gMov, cxm-.05,(f.y0+f.y1)/2, .06, tz,tz+.22, M.vase, {r2:.035, seg:14, cast:false});
       }
       else if (f.k==='cafebar'){                  // bancada do café: tampo maciço suspenso, duas prateleiras com LED, varão de canecas, máquina, chaleira, potes na bandeja e dois quadros
