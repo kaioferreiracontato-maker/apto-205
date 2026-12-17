@@ -2057,6 +2057,14 @@ function init3d(){
           box(gMov, gx+.035,gy0+.02,fx-.04,gy0+.04, z,z+.02, M.iron, {cast:false}); box(gMov, gx+.035,gy1-.04,fx-.04,gy1-.02, z,z+.02, M.iron, {cast:false});
         });
         if (!f.ott) for (i=0;i<4;i++) box(gMov, gx+.033+i*.068,gy0+.02,gx+.083+i*.068,gy1-.02, .255,.273, M.wood);   // prateleira de baixo ripada
+        if (f.ott){                                  // 17/12 (pela referência dele): armário fechado de madeira do tampo até a altura dos pufes, portas lisas e LED embaixo iluminando o vão dos pufes
+          var gb = .50, gt = tz-.035, gn = 3;
+          box(gMov, gx,gy0,fx,gy1, gb,gt, M.wood);
+          for (i=1;i<gn;i++){ var gyd = gy0+(gy1-gy0)*i/gn; box(gMov, fx-.001,gyd-.0025,fx+.002,gyd+.0025, gb+.01,gt-.005, M.dark, {cast:false, cut:false}); }   // frestas entre as portas
+          box(gMov, fx-.001,gy0+.01,fx+.002,gy1-.01, gt-.008,gt-.004, M.dark, {cast:false, cut:false});   // fresta sob o tampo
+          box(gMov, gx+.04,gy0+.04,fx-.04,gy1-.04, gb-.006,gb, M.led, {cast:false, cut:false});            // fita de LED embaixo
+          glow(fx-.10, gm, gb-.03, .10, 1.4);
+        }
         (f.ott ? [] : [[gy0+.12,gy0+.54],[gy0+.66,gy0+1.08]]).forEach(function(q){                         // dois cestos de palha com forro de linho
           box(gMov, gx+.05,q[0],fx-.05,q[1], .273,.47, M.wicker);
           box(gMov, gx+.044,q[0]-.006,fx-.044,q[1]+.006, .47,.488, M.wicker, {cast:false});
