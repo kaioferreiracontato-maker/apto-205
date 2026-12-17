@@ -1469,7 +1469,7 @@ function init3d(){
         holes.forEach(function(h){ pc(cur, Math.max(cur,h[0]), 0, H-.001); pc(Math.max(a0,h[0]), Math.min(a1,h[1]), 2.10, H-.001); cur = Math.max(cur, h[1]); });
         pc(cur, a1, 0, H-.001);
       }
-      clad(true, 2.98, 4.10, 4.95, 1); if (!d.open) clad(true, d.wx, 4.10, 4.95, -1); clad(false, 4.10, 2.98, d.wx, 1); clad(false, 4.95, 2.98, d.wx, -1);
+      clad(true, 2.98, 4.10, 4.95, 1); if (!d.open) clad(true, d.wx, 4.10, 4.95, -1); clad(false, 4.10, 2.98, d.wx, 1); clad(false, 4.95, 2.98, d.open ? 4.40 : d.wx, -1);   // 17/12: corredor aberto: a parede do quarto fica de madeira até a parede da TV (em volta e em cima da porta do quarto)
     });
     G.doors.forEach(function(d){ if (!d.hidden) return;                 // painel de madeira do chão ao teto na parede da porta escondida e da TV
       if (G.id === 'recuoA'){                                           // B: ripado do canto da parede da TV até o fim da porta (porta + parte de cima); dali para a estante, painel liso
@@ -1571,7 +1571,7 @@ function init3d(){
     });
     [G.doors.filter(function(d){ return d.hidden; })[0] || {wx:3.95, open:true}].forEach(function(d){   // corredor: teto de madeira e fitas de LED como linhas de luz (no encontro das paredes com o teto e nas quatro quinas), com brilho curto em volta
       var a0 = 2.98+.015, a1 = d.open ? 3.95 : d.wx-.015, b0 = 4.10+.015, b1 = 4.95-.015, zt = H-.012, w = .02, p = .004;
-      box(gNightCeil, 2.98,4.10,d.wx,4.95, H-.012,H-.001, M.wood, {cut:false, cast:false});
+      box(gNightCeil, 2.98,4.10,d.open ? 4.40 : d.wx,4.95, H-.012,H-.001, M.wood, {cut:false, cast:false});
       // fita no alto das quatro paredes, colada no teto
       box(gNightCeil, a0,b0,a1,b0+p, zt-w,zt, M.ledN, {cut:false, cast:false}); box(gNightCeil, a0,b1-p,a1,b1, zt-w,zt, M.ledN, {cut:false, cast:false});
       box(gNightCeil, a0,b0,a0+p,b1, zt-w,zt, M.ledN, {cut:false, cast:false}); box(gNightCeil, a1-p,b0,a1,b1, zt-w,zt, M.ledN, {cut:false, cast:false});
