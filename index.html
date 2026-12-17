@@ -141,6 +141,7 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
           <option value="orig">A · parede original, TV perto da varanda</option>
           <option value="origC" selected>A2 · sapateira, home office e varanda gourmet</option>
           <option value="origCH">A3 · A2 com corredor fechado e porta escondida</option>
+          <option value="origCJ">A4 · teste: jantar na parede do banheiro e canto de leitura</option>
           <option value="recuoA">B · parede recuada, TV na parede do banheiro</option>
         </select>
         <label class="chk" id="lbl-hdoor" hidden><input type="checkbox" id="chk-hdoor"> Abrir a porta escondida do corredor</label>
@@ -258,6 +259,7 @@ function door(a,b){ return {a:a,b:b,sill:0,head:2.1,type:'door'}; }
 var DESC = {
   orig: 'Opção A. Parede como a construtora entrega. A TV de 50" fica na parede do quarto, deslocada para o lado da varanda, com o sofá-cama Marad de 2,10 m em frente. Mesa de 4 lugares junto ao banheiro e bancada com 2 banquetas no vão da cozinha, que deixa 0,60 m de passagem.',
   origC: 'Opção A2. Mesma parede da A, com a sala reorganizada. Logo depois da porta, banco sem encosto que serve de sapateira; o banco segue em L pela parede até perto do sofá, com mesa oval de 1,20 × 0,76 m no sentido do sofá e uma cadeira estofada do lado livre. Sofá-cama de 2,10 m na mesma parede e, na varanda, o banco na cor do sofá com o arco pintado atrás. Na parede do banheiro, estante aberta de tubos pretos com prateleiras de madeira de 28 cm; a prateleira a 0,75 m serve de mesa e os bancos cabem embaixo. Bancada da cozinha a 0,75 m, com dois bancos na altura de cadeira (assento a 47 cm), que também servem na mesa e na varanda. Móvel gourmet com cafeteira na parede do quarto. Pintura proposta: Castelo do Deserto nas paredes, Chocolate Quente na parede do sofá, na faixa do teto e no arco, Pomar Verde na parede da TV e no corredor inteiro. Na cozinha, ripado entre a bancada e a lava-roupas e Chocolate Quente na parede da bancada.',
+  origCJ: 'Opção A4 (teste de 17/12). A2 com o jantar mudado de lugar: sai a península com o forno, e um ripado de 0,75 m fecha a cozinha até a parede do banho social, deixando 0,75 m de passagem para a cozinha. Na parede do banheiro entra o canto alemão em L (banco de 1,61 m na parede e retorno no ripado) com a mesma mesa oval tulipa de 1,20 × 0,76 e duas cadeiras London do lado livre. Onde era o canto alemão, perto da porta, vira um canto de leitura com a poltrona Luna, mesinha e arandela, com o muro inglês atrás; o ripado da entrada sai para abrir o caminho da porta até a sala. O home office sai.',
   origCH: 'Opção A3. Igual à A2, mas com o corredor fechado: a parede do banho social estica 60 cm até a linha da TV e o trecho de 85 cm ganha uma porta escondida no painel de madeira, que vai do chão ao teto e pega a TV. A sala perde 60 × 100 cm (uns 0,6 m²) e o corredor fica com 1,42 × 0,85 m.',
   recuoA: 'Opção B. A parede entre o quarto e a sala recua 60 cm, alinhada com a parede do banheiro, até a linha da varanda. A TV de 50" vai para a parede do banheiro, que segue verde, com os pufes embaixo, de frente para o sofá-cama Marad na parede do vizinho. A estante do computador vai para a parede menor, ao lado da porta escondida, no painel de madeira. Mesa oval e banco ficam perto da varanda, que é igual à da A2. A sala ganha 0,60 m² e o quarto perde o mesmo.',
 };
@@ -288,7 +290,7 @@ function stoneMeas(){                              // medidas da pedra livre ent
   return r;
 }
 function geometry(id){
-  var hallOn = id === 'origCH', base = hallOn ? 'origC' : id;   // A3 é a A2 com o corredor fechado
+  var hallOn = id === 'origCH', jb = id === 'origCJ', base = (hallOn || jb) ? 'origC' : id;   // A3 é a A2 com o corredor fechado; A4 é a A2 com o jantar na parede do banheiro
   var recuo = id === 'recuoA', seats = null, route = null;
   var walls = [
     {x0:-.15,y0:-.15,x1:5.45,y1:0, ops:[win(2.18,3.30,1.5)]},
@@ -406,6 +408,29 @@ function geometry(id){
     if (base === 'origC' && showExtras && !showMeet) mov = mov.filter(function(f){ return f.k !== 'london'; });   // as duas London (computador e sala) vão para a mesa
     if (base === 'origC' && showExtras && !showMeet) mov.push(          // cadeiras extras no lado vazio da mesa, a 60 cm uma da outra
       {k:'london',x0:5.34,y0:3.125,x1:5.86,y1:3.575,ang:0,extra:true,nm:'Cadeira London na mesa'}, {k:'london',x0:5.34,y0:3.725,x1:5.86,y1:4.175,ang:0,extra:true,nm:'Cadeira London na mesa'});
+    if (jb){                                         // A4 (teste 17/12): canto alemão na parede do banho social, ripado separando a cozinha, canto de leitura perto da porta
+      seats = null; route = null;
+      mov = mov.filter(function(f){
+        if (['bar','afryer','stool','desk','bench','oval','london','chair2'].indexOf(f.k) >= 0) return false;   // sai a península com forno + airfryer, a banqueta, o home office e o canto alemão antigo
+        if (f.k === 'pendant' && f.type === 'bar') return false;
+        if (f.k === 'ripado' && f.x0 > 5.5) return false;                                  // ripado da entrada sai: abre o caminho da porta para a sala
+        if (f.k === 'plant' && f.cx === 4.44) return false;                                // plantinha que ficava na península
+        return true;
+      });
+      mov.forEach(function(f){ if (f.k === 'robot'){ f.x0 = 3.95; f.x1 = 4.42; f.y0 = 3.46; f.y1 = 3.78; } });   // robô na ponta do banco
+      mov.push(
+        {k:'ripado',x0:3.95,y0:1.71,x1:4.70,y1:1.75,nm:'Ripado da cozinha até a parede do banheiro (0,75 m); sobra 0,75 m de passagem para a cozinha'},
+        {k:'bench',x0:3.95,y0:1.79,x1:4.40,y1:3.40,back:'x0',back2:'y0',mat:'boucle',nm:'Canto alemão: banco na parede do banheiro, 1,61 m (assento a 0,47)'},
+        {k:'bench',x0:4.40,y0:1.79,x1:4.70,y1:2.24,back:'y0',mat:'boucle',nm:'Retorno do canto alemão no ripado'},
+        {k:'oval',cx:4.68,cy:2.78,rx:.38,ry:.60,h:.75,tulip:true,nm:'Mesa oval tulipa 1,20 × 0,76 (a mesma), o tampo passa por cima do banco'},
+        {k:'london',x0:5.00,y0:2.30,x1:5.52,y1:2.75,ang:Math.PI,nm:'Cadeira London na mesa'},
+        {k:'london',x0:5.00,y0:2.85,x1:5.52,y1:3.30,ang:Math.PI,nm:'Cadeira London na mesa'},
+        {k:'pendant',type:'bar',cx:4.68,cy:2.78,len:.90,z:1.52,dir:'y'},
+        {k:'luna',x0:6.22,y0:2.86,x1:6.86,y1:3.46,face:[-1,.35],nm:'Canto de leitura: poltrona Luna 64 × 60 × 75'},
+        {k:'sidet',cx:6.74,cy:3.70,r:.17,h:.50,nm:'Mesinha de apoio do canto de leitura'},
+        {k:'pendant',type:'sconce',cx:6.95,cy:2.95,z:1.45}
+      );
+    }
   } else {
     var A = id === 'recuoA';
     walls.push(
