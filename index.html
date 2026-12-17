@@ -259,7 +259,7 @@ function door(a,b){ return {a:a,b:b,sill:0,head:2.1,type:'door'}; }
 var DESC = {
   orig: 'Opção A. Parede como a construtora entrega. A TV de 50" fica na parede do quarto, deslocada para o lado da varanda, com o sofá-cama Marad de 2,10 m em frente. Mesa de 4 lugares junto ao banheiro e bancada com 2 banquetas no vão da cozinha, que deixa 0,60 m de passagem.',
   origC: 'Opção A2. Mesma parede da A, com a sala reorganizada. Logo depois da porta, banco sem encosto que serve de sapateira; o banco segue em L pela parede até perto do sofá, com mesa oval de 1,20 × 0,76 m no sentido do sofá e uma cadeira estofada do lado livre. Sofá-cama de 2,10 m na mesma parede e, na varanda, o banco na cor do sofá com o arco pintado atrás. Na parede do banheiro, estante aberta de tubos pretos com prateleiras de madeira de 28 cm; a prateleira a 0,75 m serve de mesa e os bancos cabem embaixo. Bancada da cozinha a 0,75 m, com dois bancos na altura de cadeira (assento a 47 cm), que também servem na mesa e na varanda. Móvel gourmet com cafeteira na parede do quarto. Pintura proposta: Castelo do Deserto nas paredes, Chocolate Quente na parede do sofá, na faixa do teto e no arco, Pomar Verde na parede da TV e no corredor inteiro. Na cozinha, ripado entre a bancada e a lava-roupas e Chocolate Quente na parede da bancada.',
-  origCJ: 'Opção A4 (teste de 17/12). A2 com o jantar mudado de lugar: sai a península com o forno, e no lugar dela um armário baixo e raso (0,75 × 0,39, na altura de bancada, 1,05) continua o armário da cozinha até encostar no banco, separando a cozinha do jantar e deixando 0,75 m de passagem. Na parede do banheiro, canto alemão em L com banco de 2,06 m até perto da planta e retorno no armário; a mesma mesa oval tulipa de 1,20 × 0,76 e duas cadeiras de assento redondo guardadas embaixo da mesa. Na parede do vizinho, no lugar do muro inglês, uma estante de madeira de 1,30 m presa direto na parede, sem tirantes, com LED embaixo de cada tábua: três tábuas de 28 cm, e a de baixo, a 0,75, é retrátil e puxa para virar a mesa do computador. Na ponta virada para a porta, um ripado vazado da primeira tábua até o teto e, embaixo dele, uma sapateira com assento acolchoado. Uma terceira cadeira de mesa fica guardada embaixo dela, no canto perto do sofá, e uma oliveira fecha o espaço até o sofá. Saem o robô, o home office antigo, a Luna e o ripado da entrada.',
+  origCJ: 'Opção A4 (teste de 17/12). A2 com o jantar mudado de lugar: sai a península com o forno, e no lugar dela um armário baixo e raso (0,75 × 0,39, na altura de bancada, 1,05) continua o armário da cozinha até encostar no banco, separando a cozinha do jantar e deixando 0,75 m de passagem. Na parede do banheiro, canto alemão em L com banco de 2,06 m até perto da planta e retorno no armário; a mesma mesa oval tulipa de 1,20 × 0,76 e duas cadeiras de assento redondo guardadas embaixo da mesa. Na parede do vizinho, no lugar do muro inglês, uma estante de madeira de 1,30 m presa direto na parede, sem tirantes, com LED embaixo de cada tábua: três tábuas de 28 cm, e a de baixo, a 0,75, é retrátil e puxa para virar a mesa do computador. Na ponta virada para a porta, uma sapateira de 0,80 com frente ripada e assento acolchoado sai da parede virada para a entrada, e em cima dela um ripado vazado sobe até o teto, separando a entrada da estante. Uma terceira cadeira de mesa fica guardada embaixo dela, no canto perto do sofá, e uma oliveira fecha o espaço até o sofá. Saem o robô, o home office antigo, a Luna e o ripado da entrada.',
   origCH: 'Opção A3. Igual à A2, mas com o corredor fechado: a parede do banho social estica 60 cm até a linha da TV e o trecho de 85 cm ganha uma porta escondida no painel de madeira, que vai do chão ao teto e pega a TV. A sala perde 60 × 100 cm (uns 0,6 m²) e o corredor fica com 1,42 × 0,85 m.',
   recuoA: 'Opção B. A parede entre o quarto e a sala recua 60 cm, alinhada com a parede do banheiro, até a linha da varanda. A TV de 50" vai para a parede do banheiro, que segue verde, com os pufes embaixo, de frente para o sofá-cama Marad na parede do vizinho. A estante do computador vai para a parede menor, ao lado da porta escondida, no painel de madeira. Mesa oval e banco ficam perto da varanda, que é igual à da A2. A sala ganha 0,60 m² e o quarto perde o mesmo.',
 };
@@ -429,8 +429,9 @@ function geometry(id){
         // 17/12 (c): muro inglês, Luna e mesinha saíram; na parede do vizinho entra a estante de madeira com tirantes dourados e LED (foto dele), a de baixo vira a mesa do computador
         // 17/12 (d): sem tirantes (presa direto na parede, mão-francesa escondida); a de baixo é retrátil: fica no tamanho das outras e puxa para virar mesa do computador; a poltroninha saiu, entra mais uma cadeira de mesa guardada no canto
         {k:'wshelf',x0:6.67,y0:3.12,x1:6.95,y1:4.42,nm:'Estante de madeira 1,30 m presa direto na parede, LED embaixo: três tábuas de 28 cm a 0,73, 1,18 e 1,64; a de baixo é retrátil e vira mesa do computador'},   // 17/12 (e): era 1,80 (y 2,62–4,42)
-        {k:'ripvaz',x0:6.57,y0:3.075,x1:6.95,y1:3.12,z0:.73,nm:'Ripado vazado na ponta da estante virada para a porta, da primeira tábua (0,73) até o teto'},
-        {k:'shoeseat',x0:6.57,y0:2.66,x1:6.95,y1:3.07,h:.42,nm:'Sapateira 41 × 38 com assento acolchoado (a 0,48) para sentar e tirar o sapato, embaixo do ripado'},
+        // 17/12 (f): pela foto dele, o ripado fica em pé em cima da sapateira, que sai da parede virada para a porta (assento de frente para a entrada)
+        {k:'shoeseat',x0:6.15,y0:2.70,x1:6.95,y1:3.10,h:.42,nm:'Sapateira 0,80 × 0,40 com frente ripada e assento acolchoado (a 0,49), saindo da parede virada para a porta'},
+        {k:'ripvaz',x0:6.15,y0:3.05,x1:6.95,y1:3.10,z0:.42,nm:'Ripado vazado de 0,80 em cima da sapateira até o teto, separando a entrada da estante'},
         {k:'chair2',cx:6.70,cy:4.05,r:.22,ang:0,nm:'Cadeira de mesa (assento redondo) guardada embaixo da tábua do computador, no canto perto do sofá'},
         {k:'plant',cx:6.80,cy:4.56,r:.13,h:1.55,nm:'Oliveira no vaso, entre a estante e o sofá'}
       );
@@ -526,7 +527,14 @@ function geometry(id){
     if (hc && ex) gap(hc.cx+.23,ex.cy, ex.cx-.23,ex.cy);                // cadeira do computador ↔ cadeira extra (encosto com encosto)
     else if (dk && ex) gap(dk.x1,ex.cy, ex.cx-.23,ex.cy);               // mesa do computador ↔ encosto da cadeira extra
     else if (hc && ov){ var hdy = (hc.cy-ov.cy)/ov.ry, hxe = ov.cx - ov.rx*Math.sqrt(Math.max(0, 1-hdy*hdy)); gap(hc.cx+.23,hc.cy, hxe,hc.cy); }   // encosto da cadeira do computador ↔ mesa de jantar
-    if (ov && sf && sf.y0 > ov.cy) gap(ov.cx,ov.cy+ov.ry, ov.cx,sf.y0); // mesa ↔ sofá
+    if (ov && sf && sf.y0 > ov.cy && !jb) gap(ov.cx,ov.cy+ov.ry, ov.cx,sf.y0); // mesa ↔ sofá
+    if (jb){                                                            // A4 (17/12): passagens do jantar na parede do banheiro
+      var dc = first('divcab'), ss = first('shoeseat'), ws = first('wshelf'), jc = mov.filter(function(f){ return f.k === 'chair2' && f.cx < 6; }), dcc = mov.filter(function(f){ return f.k === 'chair2' && f.cx > 6; })[0];
+      if (dc){ gap(dc.x1,1.62, 5.45,1.62); gap(4.30,ky, 4.30,dc.y0); }                  // armário baixo ↔ shaft (entrada da cozinha); pia ↔ armário baixo
+      if (ss){ gap(6.55,1.75, 6.55,ss.y0); if (jc.length) gap(jc[0].cx+.225,2.90, ss.x0,2.90); }   // porta ↔ assento da sapateira; encosto da cadeira de jantar ↔ ponta da sapateira
+      if (ws && jc.length) gap(jc[jc.length-1].cx+.225,jc[jc.length-1].cy, ws.x0,jc[jc.length-1].cy);   // cadeira de jantar ↔ estante
+      if (ov) gap(4.45,ov.cy+ov.ry, 4.45,4.95);                         // ponta da mesa ↔ quina da parede da TV (caminho do corredor)
+    }
     var tp = mov.filter(function(f){ return f.k === 'ott'; })[0];
     var cf = first('coffee');
     var rkA = first('rack');
@@ -1926,16 +1934,17 @@ function init3d(){
         box(gMov, f.x0,f.y0,f.x1+.01,f.y1, bt-.04,bt, M.wood);
       }
       else if (f.k==='ripvaz'){                    // 17/12: ripado vazado (ripas de 2,5 cm com vão de 3,5 cm) perpendicular à parede, de z0 até o teto
-        for (var rx0 = f.x0; rx0+.025 <= f.x1+.001; rx0 += .06) box(gMov, rx0,f.y0,rx0+.025,f.y1, f.z0,H-.001, M.oak || M.wood);
-        box(gMov, f.x0,f.y0,f.x1,f.y1, f.z0-.002,f.z0+.02, M.oak || M.wood);
+        var rn = Math.round((f.x1-f.x0+.035)/.09), rs = (f.x1-f.x0-.055)/(rn-1);          // ripas de 5,5 cm com vão de ~3,5 cm, como na foto
+        for (i=0;i<rn;i++) box(gMov, f.x0+i*rs,f.y0,f.x0+i*rs+.055,f.y1, f.z0,H-.001, M.oak || M.wood);
       }
-      else if (f.k==='shoeseat'){                  // 17/12: sapateira baixa encostada na parede x1, portas de madeira para a sala, assento acolchoado bouclê por cima
+      else if (f.k==='shoeseat'){                  // 17/12: sapateira atravessada (sai da parede x1), frente ripada virada para y0, assento acolchoado bouclê na frente do ripado
         if (!M.oak) M.oak = std({color:0xb89a76, roughness:.7, env:.25});
-        var sym = (f.y0+f.y1)/2;
-        box(gMov, f.x0+.04,f.y0+.02,f.x1,f.y1-.02, 0,.06, M.dark, {cast:false});
-        box(gMov, f.x0,f.y0,f.x1,f.y1, .06,f.h, M.oak);
-        box(gMov, f.x0-.002,sym-.002,f.x0,sym+.002, .08,f.h-.02, M.dark, {cast:false});
-        box(gMov, f.x0+.01,f.y0+.01,f.x1-.005,f.y1-.01, f.h,f.h+.06, M.boucle);
+        box(gMov, f.x0,f.y0,f.x1,f.y1, 0,.035, M.oak);
+        box(gMov, f.x0,f.y0+.02,f.x1,f.y1, .035,f.h-.03, M.dark, {cast:false});
+        box(gMov, f.x0,f.y0,f.x1,f.y1, f.h-.03,f.h, M.oak);
+        box(gMov, f.x0,f.y0,f.x0+.02,f.y1, .035,f.h-.03, M.oak); box(gMov, f.x1-.02,f.y0,f.x1,f.y1, .035,f.h-.03, M.oak); box(gMov, (f.x0+f.x1)/2-.01,f.y0,(f.x0+f.x1)/2+.01,f.y1, .035,f.h-.03, M.oak);
+        for (var sx0 = f.x0+.035; sx0+.018 <= f.x1-.03; sx0 += .04) box(gMov, sx0,f.y0,sx0+.018,f.y0+.02, .035,f.h-.03, M.oak);   // frente ripada (portas)
+        box(gMov, f.x0+.01,f.y0+.01,f.x1-.01,f.y1-.06, f.h,f.h+.07, M.boucle);                  // assento na frente do ripado
       }
       else if (f.k==='wshelf'){                    // 17/12: estante de tábuas grossas de madeira clara na parede x1, tirantes dourados do teto, fita de LED embaixo de cada tábua
         if (!M.oak) M.oak = std({color:0xb89a76, roughness:.7, env:.25});
