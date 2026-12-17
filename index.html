@@ -347,10 +347,12 @@ function geometry(id){
       {k:'chair2',cx:4.36,cy:3.25,r:.22,ang:Math.PI},
       {k:'robot',x0:3.95,y0:3.55,x1:4.42,y1:3.87},      // robô KaBuM! K800 Pro (comprado em 27/11/2026) na base autolimpante, embaixo da ponta da mesa do computador   // cadeira igual à da mesa de jantar, encaixada sob a mesa do computador
       {k:'gourmet',x0:4.55,y0:6.25,x1:4.87,y1:7.45},
-      {k:'bench',x0:6.41,y0:6.65,x1:6.86,y1:7.47,back:'x1',bh:.66,pillows:true,pet:true,nm:'Banco da varanda (assento a 0,47, caminha embaixo)'},
+      {k:'costela',x0:6.07,y0:6.78,x1:6.95,y1:7.46,nm:'Poltrona costela de linho bege, 68 × 88 × 90, encostada na parede do vizinho logo depois do sofá, de lado para a vista'},   // 17/12: no lugar do banco da varanda (igual à da B)
+      {k:'cpuff',x0:5.59,y0:6.78,x1:6.07,y1:7.46,nm:'Puff da poltrona costela, 68 × 48'},
+      {k:'petbed',x0:5.12,y0:6.95,x1:5.50,y1:7.45,nm:'Caminha da cachorra no canto do guarda-corpo, ao lado do puff'},   // 17/12: saiu de baixo do banco da varanda (lugar escolhido por mim)
       {k:'pendant',type:'globe',cx:6.62,cy:7.03,z:1.70},
       {k:'pendant',type:'sconce',cx:6.86,cy:6.74,z:1.42},
-      {k:'luna',x0:5.15,y0:6.85,x1:5.79,y1:7.45,nm:'Poltrona Luna 64 × 60 × 75, no verde do sofá, virada para a sala'},   // 09/12/2026: kit Belufan (MadeiraMadeira 184393510). Antes: Leo Stof {k:'leo',x0:5.185,y0:6.78,x1:5.745,y1:7.45}
+      // 17/12: a Luna da varanda saiu para o puff da costela caber. Era {k:'luna',x0:5.15,y0:6.85,x1:5.79,y1:7.45}   // 09/12/2026: kit Belufan (MadeiraMadeira 184393510). Antes: Leo Stof {k:'leo',x0:5.185,y0:6.78,x1:5.745,y1:7.45}
       {k:'plant',cx:4.13,cy:4.03,r:.11,h:.75},
       {k:'plant',cx:4.76,cy:6.04,r:.055,h:.24,z:.65},
       {k:'plant',cx:4.44,cy:1.78,r:.055,h:.22,z:1.05}
@@ -497,7 +499,8 @@ function geometry(id){
     gap(3.47,4.10, 3.47,4.95);                                          // corredor dos quartos
     gap(3.95,3.30, 6.95,3.30, true);                                    // largura da sala no jantar (parede a parede)
     if (!recuo) gap(4.55,5.80, 6.95,5.80, true);                        // largura da sala na TV (parede a parede)
-    if (gm && rd) gap(gm.x1,rd.cy, rd.cx-rd.r,rd.cy);                   // móvel do café ↔ mesa redonda
+    if (gm && rd) gap(gm.x1,rd.cy, rd.cx-rd.r,rd.cy);
+    var pf = first('cpuff'); if (!recuo && gm && pf){ gap(gm.x1,6.86, pf.x0,6.86); var cs = first('costela'); if (sf && cs) gap(6.50,sf.y1, 6.50,cs.y0); }   // varanda da A2: móvel do café ↔ puff; fim do sofá ↔ costela                   // móvel do café ↔ mesa redonda
     var sw = (recuo || mov.some(function(f){ return f.k === 'luna'; })) ? null : first('leo') || first('achair') || first('tub') || first('armchair'), pb = mov.filter(function(f){ return f.k === 'bench' && f.pet; })[0];
     if (gm && sw) gap(gm.x1,(sw.y0+sw.y1)/2, sw.x0,(sw.y0+sw.y1)/2);    // aparador do café ↔ poltrona
     if (sw && pb) gap(sw.x1,(sw.y0+sw.y1)/2, pb.x0,(sw.y0+sw.y1)/2);    // poltrona ↔ banco da varanda
