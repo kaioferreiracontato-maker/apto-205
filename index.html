@@ -387,7 +387,7 @@ function geometry(id){
         if (f.k === 'ott'){ var oy = [6.36, 6.96][oi++]; f.x0 = 4.57; f.x1 = 4.93; f.y0 = oy; f.y1 = oy+.38; f.nm = 'Pufe guardado embaixo do móvel do café'; }
       });
     }
-    if (base === 'origC') mov.push({k:'coffee',x0:5.17,y0:sy+.70,x1:5.57,y1:sy+1.40,h:.32,nm:'Mesa de centro de madeira, 70 × 40 × 32, aberta dos lados'});   // 17/12: pedido dele; pequena para não fechar o caminho da varanda
+    if (base === 'origC') mov.push({k:'sidet',cx:5.395,cy:sy+1.05,r:.175,h:.42,nm:'Mesa de centro redonda Ø 0,35, de madeira, a 0,42'});   // 17/12 (2): troca a mesa de centro 70 × 40 (x 5,17–5,57) por uma redonda pequena, pedido dele
     if (hallOn) mov = mov.filter(function(f){ return !(f.k === 'plant' && f.cx === 4.13); });   // o vaso do canto sai: ali vira parede
     if (base === 'origC' && showMeet){                     // reunião: cadeira do computador vira para a roda, entram mais três; caminho de 60 cm da porta ao corredor fica livre
       mov = mov.filter(function(f){ return !(f.k === 'chair2' && f.cx < 4.5); });
@@ -493,6 +493,8 @@ function geometry(id){
     var tp = mov.filter(function(f){ return f.k === 'ott'; })[0];
     var cf = first('coffee');
     var rkA = first('rack');
+    var mrA = mov.filter(function(f){ return f.k === 'sidet' && !f.cafe; })[0];
+    if (!cf && mrA) cf = {x0:mrA.cx-mrA.r, x1:mrA.cx+mrA.r, y0:mrA.cy-mrA.r, y1:mrA.cy+mrA.r};   // A2: mesa de centro redonda
     if (rkA && rkA.noAp && sf){ if (cf){ var cyA = (cf.y0+cf.y1)/2; gap(rkA.x0,cyA, cf.x0,cyA); gap(cf.x1,cyA, sf.x0,cyA); } else gap(rkA.x0,rkA.tvc, sf.x0,rkA.tvc); if (tp){ var pfA = first('cpuff'); if (pfA) gap(tp.x1,7.15, pfA.x0,7.15); } }   // A2: parede da TV ↔ sofá; pufes do café ↔ puff da costela
     else if (cf && tp && sf){ var cym = (cf.y0+cf.y1)/2; gap(tp.x1,cym, cf.x0,cym); gap(cf.x1,cym, sf.x0,cym); }   // mesa de centro: passagem até os pufes e distância até o sofá
     else if (tp && sf && sf.x0 > tp.x1){ var ym = Math.min(Math.max((tp.y0+tp.y1)/2, sf.y0+.25), sf.y1-.25); gap(tp.x1,ym, sf.x0,ym); }   // pufes da TV ↔ sofá
