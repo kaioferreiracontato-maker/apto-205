@@ -2102,6 +2102,12 @@ function init3d(){
         cyl(gMov, gx+.13,cy-.30, .05, tz+.20,tz+.27, M.bean, {r2:.03, seg:16, cast:false}); cyl(gMov, gx+.13,cy-.30, .06, tz+.20,tz+.30, M.glassC, {r2:.035, seg:16, cast:false});
         cyl(gMov, gx+.13,cy-.30, .062, tz+.30,tz+.312, M.dark, {seg:16, cast:false});
         plant(gMov, gx+.14, gy1-.10, tz, .05, .22);
+        if (f.ott){                                  // 17/12: versão clean (pedido dele): no tampo só máquina, moedor e planta; nas prateleiras poucas peças
+          plant(gMov, ox, gy0+.12, s1, .045, .18); jar(ox, gy0+.34, s1, .04, .13, M.bean); jar(ox, gy0+.44, s1, .04, .10, M.bean2);
+          cyl(gMov, ox, gy0+.45, .065, s2,s2+.17, M.vase, {r2:.04, seg:18, cast:false});
+          cyl(gMov, ox, gy1-.14, .07, s3,s3+.06, M.vase, {r2:.045, seg:16, cast:false}); plant(gMov, ox, gy1-.60, s3, .05, .20);
+          glow(fx+.25, gm, 1.6, .16, 2.6); return;
+        }
         cx = gx+.22; cy = gy0+.20;                                                          // coador de vidro (tipo Chemex) com café
         cyl(gMov, cx,cy, .036, tz,tz+.05, M.bean, {r2:.052, seg:16, cast:false});
         cyl(gMov, cx,cy, .022, tz,tz+.11, M.glassC, {r2:.058, seg:18, cast:false}); cyl(gMov, cx,cy, .05, tz+.11,tz+.20, M.glassC, {r2:.022, seg:18, cast:false});
