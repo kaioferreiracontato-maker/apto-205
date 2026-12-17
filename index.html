@@ -342,7 +342,7 @@ function geometry(id){
       {k:'chair2',cx:6.12,cy:4.08,r:.22,ang:-1.5708},   // cadeira encaixada na cabeceira da mesa, do lado do sofá
       {k:'green',xw:6.95,y0:2.66,y1:4.30},
       {k:'pendant',type:'bar',cx:6.12,cy:3.65,len:.90,z:1.52,dir:'y'},
-      {k:'panels',xw:6.95,ya:sy+.17,yb:sy+1.07},
+      {k:'bigart',xw:6.95,cy:sy+1.05,w:1.40,h:.80,z0:1.12,x0:6.915,x1:6.95,y0:sy+.35,y1:sy+1.75,nm:'Quadro grande 1,40 × 0,80 sobre o sofá'},   // 17/12: no lugar dos painéis verdes e das prateleiras (pedido dele). Antes: {k:'panels',xw:6.95,ya:sy+.17,yb:sy+1.07}
       {k:'desk',x0:3.95,y0:2.60,x1:4.23,y1:3.90},
       {k:'chair2',cx:4.36,cy:3.25,r:.22,ang:Math.PI},
       {k:'robot',x0:3.95,y0:3.55,x1:4.42,y1:3.87},      // robô KaBuM! K800 Pro (comprado em 27/11/2026) na base autolimpante, embaixo da ponta da mesa do computador   // cadeira igual à da mesa de jantar, encaixada sob a mesa do computador
@@ -382,7 +382,7 @@ function geometry(id){
       var oi = 0;
       mov.forEach(function(f){
         if (f.k === 'rack'){ f.noAp = true; f.x1 = f.x0+.15; f.nm = 'TV na parede com estantezinha de 15 cm embaixo (a 0,55) e prateleira alta em cima'; }
-        if (f.k === 'rug'){ f.x0 = 4.95; f.x1 = 6.85; f.y0 = 4.45; f.y1 = 6.75; }   // 17/12: tapete grande, 1,90 × 2,30, com o sofá inteiro em cima
+        if (f.k === 'rug'){ f.x0 = 4.56; f.x1 = 6.85; f.y0 = 4.40; f.y1 = 6.22; }   // 17/12 (2): tapete da parede da TV até a parede do sofá, 2,30 × 1,80; termina antes do móvel do café
         if (f.k === 'gourmet') f.ott = true;
         if (f.k === 'ott'){ var oy = [6.36, 6.96][oi++]; f.x0 = 4.57; f.x1 = 4.93; f.y0 = oy; f.y1 = oy+.38; f.nm = 'Pufe guardado embaixo do móvel do café'; }
       });
@@ -642,7 +642,7 @@ function drawPlan(){
   var kp = kitPos(); o += R(kp.cook,'p-fix') + R(kp.sink,'p-fix');
   [[-.145,.13],[.145,.13],[-.145,.30],[.145,.30]].forEach(function(b){ o += '<circle class="p-fix" cx="'+(kp.kx+b[0])*S+'" cy="'+(.07+b[1])*S+'" r="'+.06*S+'"/>'; });
   if (showFurn2d) G.mov.forEach(function(f){
-    if (f.k === 'pendant' || f.k === 'rug' || f.k === 'hang' || f.k === 'panels' || f.k === 'green') return;
+    if (f.k === 'pendant' || f.k === 'rug' || f.k === 'hang' || f.k === 'panels' || f.k === 'green' || f.k === 'bigart') return;
     if (f.k === 'ac'){ o += R(f,'p-thin'); return; }
     if (f.rx) o += '<ellipse class="p-mov" cx="'+f.cx*S+'" cy="'+f.cy*S+'" rx="'+f.rx*S+'" ry="'+f.ry*S+'"/>';
     else if (f.cx !== undefined) o += '<circle class="p-mov" cx="'+f.cx*S+'" cy="'+f.cy*S+'" r="'+f.r*S+'"/>';
@@ -1089,6 +1089,16 @@ function init3d(){
     g.fillStyle = '#b89a6c'; g.fillRect(0,0,w,h);
     for (var y=0;y<h;y+=8) for (var x=0;x<w;x+=16){ var o = (y/8)%2 ? 8 : 0; g.fillStyle = '#d2b98c'; g.fillRect(x+o,y+1,7,6); g.fillStyle = '#9c7f55'; g.fillRect(x+o+8,y+1,7,6); g.fillStyle = 'rgba(70,50,25,.35)'; g.fillRect(x+o,y+7,16,1); }
   }, [5,3]);
+  TX.bigart = tex(1280, 732, function(g,w,h){          // 17/12: quadro grande da parede do sofá (A2): abstrato em tons de terra, papel claro
+    g.fillStyle = '#efe7d8'; g.fillRect(0,0,w,h);
+    for (var k=0;k<2600;k++){ g.fillStyle = 'rgba(120,96,70,' + (Math.random()*.05) + ')'; g.fillRect(Math.random()*w, Math.random()*h, 2, 2); }
+    g.fillStyle = '#b9653f'; g.beginPath(); g.moveTo(250,h-120); g.lineTo(250,330); g.arc(450,330,200,Math.PI,0); g.lineTo(650,h-120); g.closePath(); g.fill();   // arco terracota
+    g.fillStyle = '#7d8c6a'; g.beginPath(); g.ellipse(820,h-250,190,135,-.25,0,Math.PI*2); g.fill();                             // forma verde-sálvia
+    g.fillStyle = '#d9a441'; g.beginPath(); g.arc(1010,200,72,0,Math.PI*2); g.fill();                                              // sol mostarda
+    g.fillStyle = '#e8d6bd'; g.beginPath(); g.ellipse(560,h-150,150,70,0,0,Math.PI*2); g.fill();
+    g.strokeStyle = '#2b2622'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(140,h-120); g.bezierCurveTo(420,h-30, 780,h-210, 1150,h-110); g.stroke();
+    g.beginPath(); g.moveTo(900,90); g.bezierCurveTo(960,180, 880,300, 960,400); g.stroke();
+  });
   TX.cafe = tex(384, 528, function(g,w,h){             // quadro do cantinho do café
     g.fillStyle = '#24272a'; g.fillRect(0,0,w,h);
     g.fillStyle = '#f3eadb'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -2134,6 +2144,13 @@ function init3d(){
         box(gMov, f.xw-.035,f.y0,f.xw,f.y1, 0,H, M.hedge, {cast:false});
         for (i=0;i<520;i++) leaf(gMov, f.xw-.035-rnd()*.03, f.y0+.03+rnd()*(f.y1-f.y0-.06), .95+rnd()*(H-1.0), .018+rnd()*.022, i%3 === 0 ? M.leafM : M.leafD);
       }
+      else if (f.k==='bigart'){                    // quadro grande na horizontal, moldura fina de madeira, preso na parede x = xw (visto da sala)
+        var aw = f.w, ah = f.h, az = f.z0, ay0 = f.cy-aw/2, ay1 = f.cy+aw/2, fd = .035, fb = .025;
+        box(gMov, f.xw-fd,ay0,f.xw,ay0+fb, az,az+ah, M.wood); box(gMov, f.xw-fd,ay1-fb,f.xw,ay1, az,az+ah, M.wood);
+        box(gMov, f.xw-fd,ay0,f.xw,ay1, az,az+fb, M.wood); box(gMov, f.xw-fd,ay0,f.xw,ay1, az+ah-fb,az+ah, M.wood);
+        if (!M.bigart) M.bigart = std({color:0xffffff, map:TX.bigart, roughness:.9, env:.1});
+        var cvm = new T.Mesh(new T.PlaneGeometry(aw-2*fb, ah-2*fb), M.bigart); cvm.rotation.y = -Math.PI/2; cvm.position.set(f.xw-.012, az+ah/2, f.cy); cvm.receiveShadow = true; gMov.add(cvm);
+      }
       else if (f.k==='panels'){                    // parede do sofá: dois painéis estofados verdes de cantos orgânicos, com luz por trás, e três prateleiras de madeira desencontradas
         var panel = function(y0, y1, z0, z1, rr){      // rr = raios [cima-esq, cima-dir, baixo-dir, baixo-esq], vistos da sala
           var w = y1-y0, h = z1-z0, mk = function(d){
@@ -2159,29 +2176,50 @@ function init3d(){
         });
         glow(f.xw-.35, (qa+qb+.70)/2, 1.45, .16, 2.6);
       }
-      else if (f.k==='costela'){                   // poltrona costela: laterais de madeira em 'costelas', assento e encosto reclinado em linho bege; frente para x0 (encosto na parede de x1)
+      else if (f.k==='costela'){                   // poltrona costela (17/12, redesenhada): laterais de madeira em curva contínua (pé, braço, pé de trás), encosto reclinado de costelas curvas, almofadas fofas de cantos arredondados e rolo de cabeça; frente para x0, encosto na parede de x1
         if (!M.linB) M.linB = std({color:0xcdbfa4, roughness:.95, env:.15});
         if (!M.cinW) M.cinW = std({color:0x9a5a32, roughness:.55, env:.35});
-        var kx0 = f.x0, kx1 = f.x1, ky0 = f.y0, ky1 = f.y1, kth = .36;
-        [ky0+.03, ky1-.03].forEach(function(y){                                             // as duas laterais: pé da frente, braço, pé de trás inclinado subindo no encosto
-          rod(gMov, kx0+.10,y,0, kx0+.13,y,.56, .02, M.cinW, {seg:10});
-          rod(gMov, kx0+.07,y,.57, kx1-.36,y,.57, .022, M.cinW, {seg:10});
-          rod(gMov, kx1-.06,y,0, kx1-.36,y,.57, .02, M.cinW, {seg:10});
-          rod(gMov, kx1-.36,y,.57, kx1-.36+Math.sin(kth)*.50,y,.57+Math.cos(kth)*.50, .02, M.cinW, {seg:10});
-          rod(gMov, kx0+.12,y,.12, kx1-.10,y,.12, .016, M.cinW, {seg:8});
-        });
-        for (i=0;i<5;i++){ var kt = .06+i*.12; rod(gMov, kx1-.30+Math.sin(kth)*kt,ky0+.03,.50+Math.cos(kth)*kt, kx1-.30+Math.sin(kth)*kt,ky1-.03,.50+Math.cos(kth)*kt, .016, M.cinW, {seg:8}); }   // as costelas do encosto
-        var lnb = f.verde ? M.sofa : M.linB;                                                // 17/12: na A2 a costela é no verde do sofá
-        box(gMov, kx0+.08,ky0+.06,kx1-.34,ky1-.06, .30,.45, lnb);                         // assento
-        var kb = new T.Mesh(new T.BoxGeometry(.13, .60, ky1-ky0-.12), lnb); kb.rotation.z = -kth; kb.position.set(kx1-.36+Math.sin(kth)*.30-.04, .45+Math.cos(kth)*.30, (ky0+ky1)/2); kb.castShadow = true; kb.receiveShadow = true; gMov.add(kb);   // encosto reclinado
-        box(gMov, kx1-.26,ky0+.14,kx1-.16,ky0+.44, .82,.96, lnb, {cast:false});             // apoio de cabeça
+        var lnb = f.verde ? M.sofa : M.linB, kx0 = f.x0, ky0 = f.y0, ky1 = f.y1, kyc = (ky0+ky1)/2, ksd = [ky0+.035, ky1-.035];
+        var tube = function(pts, y, r){                                                     // tubo de madeira liso passando pelos pontos (u = fundo a partir da frente, z = altura)
+          var cv = new T.CatmullRomCurve3(pts.map(function(p){ return new T.Vector3(kx0+p[0], p[1], y); }));
+          var me = new T.Mesh(new T.TubeGeometry(cv, 48, r, 10, false), M.cinW); me.castShadow = true; me.receiveShadow = true; gMov.add(me); return cv;
+        };
+        var soft = function(g, cx, cy, w, d, z0, t, bv, m){                                  // almofada: caixa de cantos e bordas arredondados (w em x, d em y)
+          var a = w/2-bv, b = d/2-bv, rc = Math.min(a, b, .05), sh = new T.Shape();
+          sh.moveTo(-a+rc,-b); sh.lineTo(a-rc,-b); sh.quadraticCurveTo(a,-b, a,-b+rc); sh.lineTo(a,b-rc); sh.quadraticCurveTo(a,b, a-rc,b);
+          sh.lineTo(-a+rc,b); sh.quadraticCurveTo(-a,b, -a,b-rc); sh.lineTo(-a,-b+rc); sh.quadraticCurveTo(-a,-b, -a+rc,-b);
+          var me = new T.Mesh(new T.ExtrudeGeometry(sh, {depth:Math.max(.01, t-2*bv), bevelEnabled:true, bevelSize:bv, bevelThickness:bv, bevelSegments:5, curveSegments:10}), m);
+          me.rotation.x = -Math.PI/2; me.position.set(cx, z0+bv, cy); me.castShadow = true; me.receiveShadow = true; g.add(me); return me;
+        };
+        var side = [[.11,0],[.075,.17],[.075,.36],[.11,.50],[.20,.575],[.36,.595],[.52,.575],[.61,.50],[.67,.33],[.73,.15],[.78,0]];   // pé da frente que vira braço e desce no pé de trás
+        var back = [[.60,.47],[.665,.60],[.725,.72],[.775,.82],[.81,.90]];                 // montante do encosto, levemente côncavo
+        var bcv;
+        ksd.forEach(function(y){ tube(side, y, .021); bcv = tube(back, y, .019); });
+        for (i=0;i<8;i++){                                                                  // as costelas: travessas curvas do encosto
+          var bp = bcv.getPoint(.06+i*.125), bow = .025;
+          var rib = new T.CatmullRomCurve3([new T.Vector3(bp.x, bp.y, ksd[0]), new T.Vector3(bp.x+bow, bp.y, kyc), new T.Vector3(bp.x, bp.y, ksd[1])]);
+          var rm = new T.Mesh(new T.TubeGeometry(rib, 16, .012, 8, false), M.cinW); rm.castShadow = true; gMov.add(rm);
+        }
+        [[.13,.27],[.62,.27]].forEach(function(q){ rod(gMov, kx0+q[0],ksd[0],q[1], kx0+q[0],ksd[1],q[1], .016, M.cinW, {seg:10}); });   // travessas sob o assento
+        soft(gMov, kx0+.36, kyc, .52, ky1-ky0-.10, .28, .15, .045, lnb);                    // assento fofo
+        var bg = new T.Group(); bg.position.set(kx0+.585, .41, kyc); bg.rotation.z = -.40; gMov.add(bg);   // encosto inclinado como os montantes
+        soft(bg, -.065, 0, .13, ky1-ky0-.12, 0, .45, .05, lnb);
+        var roll = new T.Mesh(new T.CylinderGeometry(.06, .06, ky1-ky0-.16, 22), lnb); roll.rotation.x = Math.PI/2; roll.position.set(-.055, .47, 0); roll.castShadow = true; bg.add(roll);   // rolo de cabeça
       }
-      else if (f.k==='cpuff'){                     // puff da costela: almofada de linho sobre base de madeira
+      else if (f.k==='cpuff'){                     // puff da costela: almofada fofa sobre moldura de madeira com 4 pés curvos abertos
         if (!M.linB) M.linB = std({color:0xcdbfa4, roughness:.95, env:.15});
         if (!M.cinW) M.cinW = std({color:0x9a5a32, roughness:.55, env:.35});
-        [[f.x0+.05,f.y0+.05],[f.x1-.05,f.y0+.05],[f.x0+.05,f.y1-.05],[f.x1-.05,f.y1-.05]].forEach(function(q){ rod(gMov, q[0],q[1],0, q[0],q[1],.26, .018, M.cinW, {seg:8}); });
-        box(gMov, f.x0+.03,f.y0+.03,f.x1-.03,f.y1-.03, .24,.27, M.cinW);
-        box(gMov, f.x0+.02,f.y0+.02,f.x1-.02,f.y1-.02, .27,.40, f.verde ? M.sofa : M.linB);
+        var pcx = (f.x0+f.x1)/2, pcy = (f.y0+f.y1)/2, pw = f.x1-f.x0, pd = f.y1-f.y0;
+        [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){
+          var cv = new T.CatmullRomCurve3([new T.Vector3(pcx+q[0]*(pw/2-.08), .235, pcy+q[1]*(pd/2-.08)), new T.Vector3(pcx+q[0]*(pw/2-.055), .12, pcy+q[1]*(pd/2-.055)), new T.Vector3(pcx+q[0]*(pw/2-.035), 0, pcy+q[1]*(pd/2-.035))]);
+          var me = new T.Mesh(new T.TubeGeometry(cv, 16, .018, 8, false), M.cinW); me.castShadow = true; gMov.add(me);
+        });
+        box(gMov, f.x0+.05,f.y0+.05,f.x1-.05,f.y1-.05, .215,.245, M.cinW);
+        var psh = new T.Shape(), pa = pw/2-.06, pb = pd/2-.06, prc = .05;
+        psh.moveTo(-pa+prc,-pb); psh.lineTo(pa-prc,-pb); psh.quadraticCurveTo(pa,-pb, pa,-pb+prc); psh.lineTo(pa,pb-prc); psh.quadraticCurveTo(pa,pb, pa-prc,pb);
+        psh.lineTo(-pa+prc,pb); psh.quadraticCurveTo(-pa,pb, -pa,pb-prc); psh.lineTo(-pa,-pb+prc); psh.quadraticCurveTo(-pa,-pb, -pa+prc,-pb);
+        var pm = new T.Mesh(new T.ExtrudeGeometry(psh, {depth:.06, bevelEnabled:true, bevelSize:.04, bevelThickness:.045, bevelSegments:5, curveSegments:10}), f.verde ? M.sofa : M.linB);
+        pm.rotation.x = -Math.PI/2; pm.position.set(pcx, .29, pcy); pm.castShadow = true; pm.receiveShadow = true; gMov.add(pm);
       }
       else if (f.k==='petbed'){                    // caminha fofinha: bordas roliças em bouclê e almofada terracota
         var p0 = f.x0+.02, p1 = f.x1-.02, q0 = f.y0+.02, q1 = f.y1-.02, br = .06, bz = .085;
