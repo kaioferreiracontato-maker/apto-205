@@ -430,7 +430,7 @@ function geometry(id){
       {k:'pendant',type:'bar',cx:6.22,cy:5.70,len:.90,z:1.52,dir:'y'},
       {k:'desk',x0:3.95,y0:4.95,x1:4.30,y1:5.885,nicho:true,nm:'Home office: mesa 0,93 × 0,35 com gaveta fina, armário em cima e prateleira com LED'},   // 15/12: estante de hastes trocada por nicho como na referência; o robô saiu da sala
       {k:'green',yw:5.95,x0:3.95,x1:4.55,z0:.03,nm:'Muro inglês na parede de 0,60 entre a estante e a varanda'},
-      {k:'achair',x0:4.99,y0:4.50,x1:5.55,y1:5.03,endsala:true,nm:'Poltrona de braço em A, 56 × 53 (assento a 0,47): fecha a sala virada para o sofá e vai para a mesa do computador'},
+      {k:'olchair',x0:5.00,y0:4.49,x1:5.54,y1:5.035,endsala:true,nm:'Cadeira estofada verde-oliva, pés de madeira: 54 × 54,5 × 80 (assento a 0,50, encosto oval). Fecha a sala virada para o sofá e vai para a mesa do computador'},   // 17/12: no lugar da cadeira de sala marrom
       
       {k:'cafebar',x0:4.556,y0:6.08,x1:4.92,y1:7.42,h:.95,nm:'Bancada do café de madeira maciça, 1,34 × 0,36 a 0,95, com Dolce Gusto Genio S Basic taupe, prateleiras com LED e canecas penduradas'},   // 15/12 (3): referência da parede grafite com bancada, prateleiras e banquetas
       // 16/12: banquetas da varanda saíram; a bancada do café é de pé   // 15/12 (2): o banco da mesa segue até o fim da varanda; fica uma Luna de frente para ele, com a mesinha no meio          // 15/12: varanda com cara de café: as duas Lunas viradas uma para a outra e para a vista, mesinha no meio, tapete e luminária em cima
@@ -559,7 +559,7 @@ var G = geometry('origC');
 
 /* ---------- medidas dos móveis: [nome, altura, altura do rótulo no 3D] ---------- */
 var KIND = {sofa:['Sofá-cama (assento a 0,46)',.66], bench:['Banco (assento a 0,47)',null], oval:['Mesa oval',null], table:['Mesa',.76], chair:['Cadeira (assento a 0,50)',.85],
-  stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], luna:['Poltrona Luna (assento a 0,42)',.75], lunapuff:['Puff Luna',.515], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
+  stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], luna:['Poltrona Luna (assento a 0,42)',.75], lunapuff:['Puff Luna',.515], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], olchair:['Cadeira estofada verde-oliva (assento a 0,50)',.80], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
   rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], coffee:['Mesa de centro',.32], cafebar:['Bancada do café',.95,2.20], bstool:['Banqueta',.66], shoebench:['Sapateira com assento',.61], rtable:['Mesa de jantar',.75], sidet:['Mesinha de apoio',.50], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
   bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], tank:['Tanque',null,1.15], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
 var dimAll = false, dimOn = {};
@@ -2119,6 +2119,19 @@ function init3d(){
           var bd = new T.Mesh(new T.SphereGeometry(.022, 10, 8), M.gold); bd.scale.set(.7, .8, 1.5); bd.position.set(ox2, 1.405+k*.03, y); gMov.add(bd);
         });
         glow(f.xw-.35, (qa+qb+.70)/2, 1.45, .16, 2.6);
+      }
+      else if (f.k==='olchair'){                   // cadeira estofada verde-oliva: assento oval largo, encosto oval estofado, 4 pés roliços de madeira com quadro; frente para y0
+        if (!M.olive) M.olive = std({color:0x5b6a45, roughness:.95, env:.15});
+        if (!M.cinW) M.cinW = std({color:0x9a5a32, roughness:.55, env:.35});
+        var og2 = new T.Group(); og2.position.set((f.x0+f.x1)/2, 0, (f.y0+f.y1)/2); gMov.add(og2);
+        var oqx = .23, oqy = (f.y1-f.y0)/2;
+        [[-1,-1],[1,-1]].forEach(function(q){ rod(og2, q[0]*.205,-oqy+.06,0, q[0]*.19,-oqy+.09,.43, .018, M.cinW, {r2:.022, seg:10}); });   // pés da frente
+        [-1,1].forEach(function(sd){ rod(og2, sd*.20,oqy-.03,0, sd*.175,oqy-.12,.43, .018, M.cinW, {r2:.022, seg:10}); rod(og2, sd*.175,oqy-.12,.43, sd*.165,oqy-.08,.66, .02, M.cinW, {r2:.018, seg:10}); });   // pés de trás que sobem até o encosto
+        box(og2, -.20,-oqy+.08,.20,-oqy+.10, .37,.43, M.cinW, {cut:false}); box(og2, -.18,oqy-.14,.18,oqy-.12, .37,.43, M.cinW, {cut:false});   // quadro sob o assento
+        [-1,1].forEach(function(sd){ box(og2, sd*.19-.01,-oqy+.09,sd*.19+.01,oqy-.12, .37,.43, M.cinW, {cut:false}); });
+        cyl(og2, 0,-.015, .27, .43,.50, M.olive, {r2:.26, sz:.52/.54, seg:36});                  // assento oval 54 × 52
+        var obk = new T.Mesh(new T.CylinderGeometry(1, 1, .05, 36), M.olive); obk.scale.set(.235, 1, .165); obk.rotation.x = Math.PI/2 - .12; obk.position.set(0, .635, oqy-.06); obk.castShadow = true; obk.receiveShadow = true; og2.add(obk);   // encosto oval 47 × 33
+        if (f.y0 > f.y1) og2.rotation.y = Math.PI;
       }
       else if (f.k==='achair'){                    // poltrona de braço em A: pé da frente reto até o braço, pé de trás inclinado subindo até o braço, encosto curvo estofado; frente para y0
         var cw2 = f.x1-f.x0, cd2 = f.y1-f.y0, qg = new T.Group(); qg.position.set((f.x0+f.x1)/2, 0, (f.y0+f.y1)/2); gMov.add(qg);
