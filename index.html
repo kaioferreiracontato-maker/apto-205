@@ -385,7 +385,8 @@ function geometry(id){
       var oi = 0;
       mov.forEach(function(f){
         if (f.k === 'rack'){ f.noAp = true; f.x1 = f.x0+.15; f.y1 = 6.22; f.nm = 'TV na parede com estantezinha de 15 cm embaixo (a 0,55), da quina do corredor até o café, e prateleira alta em cima'; }
-        if (f.k === 'rug'){ f.x0 = 4.56; f.x1 = 6.85; f.y0 = sy; f.y1 = sy+2.10; }   // 17/12 (3): do comprimento inteiro do sofá (2,10), da parede da TV até a do sofá; a ponta passa por baixo do móvel do café e dos pufes   // 17/12 (2): tapete da parede da TV até a parede do sofá, 2,30 × 1,80; termina antes do móvel do café
+        if (f.k === 'sofa'){ f.x0 = f.x1-.80; f.y0 = sy+.15; f.y1 = sy+1.95; f.nm = 'Sofá 1,80 × 0,80, centrado na TV e no quadro'; }   // 17/12: era 2,10 × 0,88 (pedido dele)
+        if (f.k === 'rug'){ f.x0 = 4.56; f.x1 = 6.85; f.y0 = sy+.15; f.y1 = sy+1.95; }   // 17/12 (3): do comprimento inteiro do sofá, da parede da TV até a do sofá   // 17/12 (3): do comprimento inteiro do sofá (2,10), da parede da TV até a do sofá; a ponta passa por baixo do móvel do café e dos pufes   // 17/12 (2): tapete da parede da TV até a parede do sofá, 2,30 × 1,80; termina antes do móvel do café
         if (f.k === 'gourmet') f.ott = true;
         if (f.k === 'ott'){ var oy = [6.36, 6.96][oi++]; f.x0 = 4.57; f.x1 = 4.93; f.y0 = oy; f.y1 = oy+.38; f.nm = 'Pufe guardado embaixo do móvel do café'; }
       });
