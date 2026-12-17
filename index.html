@@ -381,8 +381,8 @@ function geometry(id){
     if (base === 'origC'){                               // 17/12: parede da TV livre embaixo (só a TV e a prateleira alta); os pufes vão para baixo do móvel do café
       var oi = 0;
       mov.forEach(function(f){
-        if (f.k === 'rack'){ f.noAp = true; f.x1 = f.x0+.15; f.nm = 'TV na parede com estantezinha de 15 cm embaixo (a 0,55) e prateleira alta em cima'; }
-        if (f.k === 'rug'){ f.x0 = 4.56; f.x1 = 6.85; f.y0 = 4.40; f.y1 = 6.22; }   // 17/12 (2): tapete da parede da TV até a parede do sofá, 2,30 × 1,80; termina antes do móvel do café
+        if (f.k === 'rack'){ f.noAp = true; f.x1 = f.x0+.15; f.y1 = 6.22; f.nm = 'TV na parede com estantezinha de 15 cm embaixo (a 0,55), da quina do corredor até o café, e prateleira alta em cima'; }
+        if (f.k === 'rug'){ f.x0 = 4.56; f.x1 = 6.85; f.y0 = sy; f.y1 = sy+2.10; }   // 17/12 (3): do comprimento inteiro do sofá (2,10), da parede da TV até a do sofá; a ponta passa por baixo do móvel do café e dos pufes   // 17/12 (2): tapete da parede da TV até a parede do sofá, 2,30 × 1,80; termina antes do móvel do café
         if (f.k === 'gourmet') f.ott = true;
         if (f.k === 'ott'){ var oy = [6.36, 6.96][oi++]; f.x0 = 4.57; f.x1 = 4.93; f.y0 = oy; f.y1 = oy+.38; f.nm = 'Pufe guardado embaixo do móvel do café'; }
       });
@@ -2558,9 +2558,9 @@ function init3d(){
         cyl(gMov, sx, f.y1-.12, .045, sz,sz+.12, M.pot, {r2:.035, seg:14, cast:false});
         var ax = f.x0+.14;                                                                  // objetos em cima do aparador
         if (f.noAp){                                                                        // 17/12: estantezinha de 15 cm presa direto na parede embaixo da TV
-          var ez = .55;
-          box(gMov, f.x0,cy-.60,f.x0+.15,cy+.60, ez-.035,ez, M.wood);
-          box(gMov, f.x0+.11,cy-.57,f.x0+.124,cy+.57, ez-.042,ez-.035, M.led, {cast:false});
+          var ez = .55, ey0 = f.y0, ey1 = 6.22;                                              // 17/12 (2): da quina do corredor (y 4,95) até o móvel do café, canto arredondado na quina
+          rbox(gMov, f.x0,ey0,f.x0+.15,ey1, ez-.035,ez, M.wood, 1,-1, .10);
+          box(gMov, f.x0+.11,ey0+.10,f.x0+.124,ey1-.03, ez-.042,ez-.035, M.led, {cast:false});
           box(gMov, f.x0+.02,cy-.40,f.x0+.12,cy-.14, ez,ez+.04, M.dark);                    // videogame / caixinha da internet
           box(gMov, f.x0+.03,cy+.16,f.x0+.12,cy+.19, ez,ez+.20, M.linen, {cast:false}); box(gMov, f.x0+.03,cy+.19,f.x0+.12,cy+.22, ez,ez+.17, M.terra, {cast:false});   // dois livros em pé
           plant(gMov, f.x0+.075, cy+.42, ez, .045, .18);
