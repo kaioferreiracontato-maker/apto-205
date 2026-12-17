@@ -340,13 +340,14 @@ function geometry(id){
       {k:'bench',x0:5.85,y0:2.66,x1:6.50,y1:3.11,back:'y0',mat:'boucle',nm:'Banco encostado no ripado (assento a 0,47)'},   // antes (09/12–17/12): sapateira aberta para a porta, sem encosto {back:'none',shoe:true,bh:.47}   // 09/12/2026: o ripado saiu, o banco vira sapateira
       {k:'bench',x0:6.50,y0:2.66,x1:6.95,y1:4.15,back:'x1',back2:'y0',mat:'boucle',nm:'Banco da parede (assento a 0,47)'},
       {k:'oval',cx:6.24,cy:3.65,rx:.38,ry:.60,h:.75,tulip:true,nm:'Mesa oval tulipa: o pé central deixa o tampo passar 12 cm por cima do assento do banco'},   // 17/12: era cx 6,12 (encostava na frente do banco)
-      {k:'chair2',cx:6.24,cy:4.08,r:.22,ang:-1.5708},   // cadeira encaixada na cabeceira da mesa, do lado do sofá
+      // 17/12: a cadeira da cabeceira da mesa saiu (pedido dele); era {k:'chair2',cx:6.24,cy:4.08,r:.22,ang:-1.5708}
       {k:'green',xw:6.95,y0:2.66,y1:4.30},
       {k:'pendant',type:'bar',cx:6.24,cy:3.65,len:.90,z:1.52,dir:'y'},
-      {k:'olchair',x0:5.00,y0:4.19,x1:5.54,y1:4.735,flip:true,nm:'Cadeira estofada verde-oliva, pés de madeira: 54 × 54,5 × 80 (assento a 0,50, encosto oval), no começo da sala virada para a sala'},   // 17/12: pedido dele (a mesma da B); primeiro saiu uma Luna por engano
+      {k:'london',x0:5.045,y0:3.96,x1:5.495,y1:4.48,ang:Math.PI/2,nm:'Cadeira London (Tramontina), tauari amêndoa com estofado verde, 45 × 52 × 83, no começo da sala virada para a sala'},   // 17/12: no lugar da cadeira verde-oliva, mais para trás
+      //{k:'olchair',x0:5.00,y0:4.19,x1:5.54,y1:4.735,flip:true,nm:'Cadeira estofada verde-oliva, pés de madeira: 54 × 54,5 × 80 (assento a 0,50, encosto oval), no começo da sala virada para a sala'},   // 17/12: pedido dele (a mesma da B); primeiro saiu uma Luna por engano
       {k:'bigart',xw:6.95,cy:sy+1.05,w:1.40,h:.80,z0:1.12,x0:6.915,x1:6.95,y0:sy+.35,y1:sy+1.75,nm:'Quadro grande 1,40 × 0,80 sobre o sofá'},   // 17/12: no lugar dos painéis verdes e das prateleiras (pedido dele). Antes: {k:'panels',xw:6.95,ya:sy+.17,yb:sy+1.07}
       {k:'desk',x0:3.95,y0:2.60,x1:4.23,y1:3.90},
-      {k:'chair2',cx:4.36,cy:3.25,r:.22,ang:Math.PI},
+      {k:'london',x0:4.04,y0:3.025,x1:4.56,y1:3.475,ang:Math.PI,desk:true,nm:'Cadeira London (Tramontina) guardada embaixo da mesa do computador'},   // 17/12: era chair2 em cx 4,36
       {k:'robot',x0:3.95,y0:3.55,x1:4.42,y1:3.87},      // robô KaBuM! K800 Pro (comprado em 27/11/2026) na base autolimpante, embaixo da ponta da mesa do computador   // cadeira igual à da mesa de jantar, encaixada sob a mesa do computador
       {k:'gourmet',x0:4.55,y0:6.25,x1:4.87,y1:7.45},
       {k:'costela',x0:6.07,y0:6.78,x1:6.95,y1:7.46,verde:true,nm:'Poltrona costela no verde do sofá, 68 × 88 × 90, encostada na parede do vizinho logo depois do sofá, de lado para a vista'},   // 17/12: no lugar do banco da varanda (igual à da B)
@@ -392,7 +393,7 @@ function geometry(id){
     if (base === 'origC') mov.push({k:'ovcoffee',cx:5.42,cy:sy+1.05,rx:.15,ry:.30,h:.38,nm:'Mesa de centro oval de madeira, 60 × 30, pés curvos'});   // 17/12 (3): pela foto dele (tampo oval de madeira com marchetaria, 4 pés curvos), em 60 × 30. Antes: redonda Ø 0,35 (sidet cx 5,395) e retangular 70 × 40
     if (hallOn) mov = mov.filter(function(f){ return !(f.k === 'plant' && f.cx === 4.13); });   // o vaso do canto sai: ali vira parede
     if (base === 'origC' && showMeet){                     // reunião: cadeira do computador vira para a roda, entram mais três; caminho de 60 cm da porta ao corredor fica livre
-      mov = mov.filter(function(f){ return !(f.k === 'chair2' && f.cx < 4.5); });
+      mov = mov.filter(function(f){ return !(f.k === 'chair2' && f.cx < 4.5) && f.k !== 'london'; });   // as duas London viram cadeiras da roda
       mov.forEach(function(f){ if (f.k === 'ott'){ f.x0 += .31; f.x1 += .31; } });   // pufes puxados para fora do aparador, de frente para a roda
       [[5.15,4.82],[4.90,4.18],[4.98,3.48],[5.50,2.98]].forEach(function(q){             // arco mais aberto, ~70 cm entre cadeiras
         mov.push({k:'chair2',cx:q[0],cy:q[1],r:.22,ang:Math.atan2(4.30-q[1], 5.70-q[0]),meet:true,nm:'Cadeira da roda (assento a 0,47)'});
@@ -401,9 +402,9 @@ function geometry(id){
         [5.15,4.82],[4.90,4.18],[4.98,3.48],[5.50,2.98], [4.30,2.21], [6.62,6.86],[6.62,7.26],[5.465,7.15]];
       route = [[6.45,2.18],[5.40,2.36],[4.50,2.60],[4.45,4.52],[3.80,4.52]];   // sobra ~40 cm entre a roda e a mesa do computador / vaso
     }
-    if (base === 'origC' && showExtras && !showMeet) mov = mov.filter(function(f){ return !(f.k === 'chair2' && f.cx < 4.5); });   // a cadeira do computador vira uma das extras
+    if (base === 'origC' && showExtras && !showMeet) mov = mov.filter(function(f){ return f.k !== 'london'; });   // as duas London (computador e sala) vão para a mesa
     if (base === 'origC' && showExtras && !showMeet) mov.push(          // cadeiras extras no lado vazio da mesa, a 60 cm uma da outra
-      {k:'chair2',cx:5.54,cy:3.35,r:.22,ang:0,extra:true,nm:'Cadeira extra (assento a 0,47)'}, {k:'chair2',cx:5.54,cy:3.95,r:.22,ang:0,extra:true,nm:'Cadeira extra (assento a 0,47)'});
+      {k:'london',x0:5.34,y0:3.125,x1:5.86,y1:3.575,ang:0,extra:true,nm:'Cadeira London na mesa'}, {k:'london',x0:5.34,y0:3.725,x1:5.86,y1:4.175,ang:0,extra:true,nm:'Cadeira London na mesa'});
   } else {
     var A = id === 'recuoA';
     walls.push(
@@ -488,6 +489,9 @@ function geometry(id){
     var ex = mov.filter(function(f){ return f.extra; })[0];
     if (dk && ov && !ex && !recuo) gap(dk.x1,ov.cy, ov.cx-ov.rx,ov.cy);           // estante ↔ mesa de jantar
     var hc = mov.filter(function(f){ return f.k === 'chair2' && f.cx < 5; })[0];
+    var hl = mov.filter(function(f){ return f.k === 'london' && f.desk; })[0];
+    if (ex && ex.k === 'london'){ ex = {cx:ex.x0+.23, cy:(ex.y0+ex.y1)/2}; }   // London: encosto em x0
+    if (hl) hc = {cx:hl.x1-.23, cy:(hl.y0+hl.y1)/2};
     if (hc && ex) gap(hc.cx+.23,ex.cy, ex.cx-.23,ex.cy);                // cadeira do computador ↔ cadeira extra (encosto com encosto)
     else if (dk && ex) gap(dk.x1,ex.cy, ex.cx-.23,ex.cy);               // mesa do computador ↔ encosto da cadeira extra
     else if (hc && ov){ var hdy = (hc.cy-ov.cy)/ov.ry, hxe = ov.cx - ov.rx*Math.sqrt(Math.max(0, 1-hdy*hdy)); gap(hc.cx+.23,hc.cy, hxe,hc.cy); }   // encosto da cadeira do computador ↔ mesa de jantar
@@ -497,7 +501,7 @@ function geometry(id){
     var rkA = first('rack');
     var mrA = first('ovcoffee');
     if (!cf && mrA) cf = {x0:mrA.cx-mrA.rx, x1:mrA.cx+mrA.rx, y0:mrA.cy-mrA.ry, y1:mrA.cy+mrA.ry};   // A2: mesa de centro oval
-    var lnA = mov.filter(function(f){ return f.k === 'olchair' && f.flip; })[0];
+    var lnA = mov.filter(function(f){ return f.k === 'london' && !f.desk && !f.extra; })[0];
     if (rkA && rkA.noAp && lnA) gap(rkA.x0,(lnA.y0+lnA.y1)/2, lnA.x0,(lnA.y0+lnA.y1)/2);   // A2: parede da TV ↔ Luna do começo da sala
     if (rkA && rkA.noAp && sf){ if (cf){ var cyA = (cf.y0+cf.y1)/2; gap(rkA.x0,cyA, cf.x0,cyA); gap(cf.x1,cyA, sf.x0,cyA); } else gap(rkA.x0,rkA.tvc, sf.x0,rkA.tvc); if (tp){ var pfA = first('cpuff'); if (pfA) gap(tp.x1,7.15, pfA.x0,7.15); } }   // A2: parede da TV ↔ sofá; pufes do café ↔ puff da costela
     else if (cf && tp && sf){ var cym = (cf.y0+cf.y1)/2; gap(tp.x1,cym, cf.x0,cym); gap(cf.x1,cym, sf.x0,cym); }   // mesa de centro: passagem até os pufes e distância até o sofá
@@ -581,7 +585,7 @@ var G = geometry('origC');
 
 /* ---------- medidas dos móveis: [nome, altura, altura do rótulo no 3D] ---------- */
 var KIND = {sofa:['Sofá-cama (assento a 0,46)',.66], bench:['Banco (assento a 0,47)',null], oval:['Mesa oval',null], table:['Mesa',.76], chair:['Cadeira (assento a 0,50)',.85],
-  stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], luna:['Poltrona Luna (assento a 0,42)',.75], lunapuff:['Puff Luna',.515], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], olchair:['Cadeira estofada verde-oliva (assento a 0,50)',.80], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
+  london:['Cadeira London',.83], stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], luna:['Poltrona Luna (assento a 0,42)',.75], lunapuff:['Puff Luna',.515], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], olchair:['Cadeira estofada verde-oliva (assento a 0,50)',.80], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
   rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], coffee:['Mesa de centro',.32], ovcoffee:['Mesa de centro oval',.38], cafebar:['Bancada do café',.95,2.20], bstool:['Banqueta',.66], costela:['Poltrona costela com puff (linho bege)',.90], cpuff:['Puff da costela',.40], petbed:['Caminha da cachorra',.20], shoebench:['Sapateira com assento',.61], rtable:['Mesa de jantar',.75], sidet:['Mesinha de apoio',.50], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
   bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], tank:['Tanque',null,1.15], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
 var dimAll = false, dimOn = {};
@@ -2232,6 +2236,42 @@ function init3d(){
         rod(gMov, p0+br,q0+br,bz, p1-.05,q0+br,bz, br, M.boucle, {seg:16, cast:false}); rod(gMov, p0+br,q1-br,bz, p1-.05,q1-br,bz, br, M.boucle, {seg:16, cast:false});
         rod(gMov, p1-.045,q0+br,.05, p1-.045,q1-br,.05, .045, M.boucle, {seg:14, cast:false});
         var pcb = new T.Mesh(new T.SphereGeometry(1, 22, 12), M.terra); pcb.scale.set((p1-p0)/2-.08, .07, (q1-q0)/2-.09); pcb.position.set((p0+p1)/2+.01, .08, (q0+q1)/2); pcb.receiveShadow = true; gMov.add(pcb);
+      }
+      else if (f.k==='london'){                    // 17/12: cadeira London (Tramontina): tauari amêndoa, assento e encosto em couríssimo verde, 45 × 52 × 83; frente para ang
+        if (!M.lonW) M.lonW = std({color:0x8a4224, roughness:.5, env:.3});
+        if (!M.lonG) M.lonG = std({color:0x3c4626, roughness:.4, env:.35});
+        var lcx = (f.x0+f.x1)/2, lcy = (f.y0+f.y1)/2;
+        blob(gMov, lcx-.25,lcy-.25,lcx+.25,lcy+.25, .06);
+        var lg = new T.Group(); lg.position.set(lcx, 0, lcy); lg.rotation.y = -f.ang; gMov.add(lg);   // local: +x = frente, y da planta = lado
+        var lleg = function(ax,as,az, bx,bs,bz, rb, rt){                     // perna quadrada afinando para baixo
+          var dx = bx-ax, dh = bz-az, ds = bs-as, L = Math.sqrt(dx*dx+dh*dh+ds*ds);
+          var me = new T.Mesh(new T.CylinderGeometry(rt*1.414, rb*1.414, L, 4, 1), M.lonW);
+          var qa = new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0), new T.Vector3(dx/L, dh/L, ds/L));
+          me.quaternion.copy(qa.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0), Math.PI/4)));
+          me.position.set((ax+bx)/2, (az+bz)/2, (as+bs)/2); me.castShadow = me.receiveShadow = true; lg.add(me);
+        };
+        [-1,1].forEach(function(sd){
+          lleg(.215,sd*.195,0, .205,sd*.19,.415, .013, .019);                // pé da frente
+          lleg(-.265,sd*.19,0, -.195,sd*.185,.415, .013, .019);              // pé de trás, abrindo para trás embaixo
+          lleg(-.195,sd*.185,.415, -.285,sd*.17,.74, .019, .016);            // sobe e vira o montante do encosto
+          box(lg, -.20,sd*.19-.011,.21,sd*.19+.011, .345,.395, M.lonW);      // travessa lateral
+        });
+        box(lg, .19,-.18,.214,.18, .355,.405, M.lonW); box(lg, -.21,-.175,-.186,.175, .355,.405, M.lonW);   // travessas da frente e de trás
+        box(lg, -.20,-.19,.21,.19, .395,.42, M.lonW);                        // quadro do assento
+        var ls = new T.Shape(), lr1 = .075, lr2 = .045, lu0 = -.22, lu1 = .255, lf = .228, lb = .205;
+        ls.moveTo(lu0+lr2, -lb); ls.lineTo(lu1-lr1, -lf); ls.quadraticCurveTo(lu1, -lf, lu1, -lf+lr1); ls.lineTo(lu1, lf-lr1); ls.quadraticCurveTo(lu1, lf, lu1-lr1, lf);
+        ls.lineTo(lu0+lr2, lb); ls.quadraticCurveTo(lu0, lb, lu0, lb-lr2); ls.lineTo(lu0, -lb+lr2); ls.quadraticCurveTo(lu0, -lb, lu0+lr2, -lb);
+        var lsg = new T.ExtrudeGeometry(ls, {depth:.028, bevelEnabled:true, bevelThickness:.016, bevelSize:.016, bevelSegments:4, curveSegments:10});
+        var lsm = new T.Mesh(lsg, M.lonG); lsm.rotation.x = Math.PI/2; lsm.position.y = .455; lsm.castShadow = lsm.receiveShadow = true; lg.add(lsm);   // assento estofado (topo a 0,47)
+        var lb2 = new T.Shape(), bw = .215, bh2 = .27, rt2 = .11, rb2 = .07;
+        lb2.moveTo(-bw+rb2, 0); lb2.lineTo(bw-rb2, 0); lb2.quadraticCurveTo(bw, 0, bw, rb2); lb2.lineTo(bw, bh2-rt2); lb2.quadraticCurveTo(bw, bh2, bw-rt2, bh2);
+        lb2.lineTo(-bw+rt2, bh2); lb2.quadraticCurveTo(-bw, bh2, -bw, bh2-rt2); lb2.lineTo(-bw, rb2); lb2.quadraticCurveTo(-bw, 0, -bw+rb2, 0);
+        var lbg = new T.ExtrudeGeometry(lb2, {depth:.03, bevelEnabled:true, bevelThickness:.013, bevelSize:.013, bevelSegments:4, curveSegments:10});
+        lbg.rotateY(Math.PI/2);                                              // largura no lado, espessura para a frente
+        var lpa = lbg.attributes.position;
+        for (var li=0; li<lpa.count; li++){ var lz = lpa.getZ(li), ly = lpa.getY(li); lpa.setX(li, lpa.getX(li) + 1.1*lz*lz - .17*ly); }   // encosto curvo abraçando as costas, inclinado para trás
+        lpa.needsUpdate = true; lbg.computeVertexNormals();
+        var lbm = new T.Mesh(lbg, M.lonG); lbm.position.set(-.275, .555, 0); lbm.castShadow = lbm.receiveShadow = true; lg.add(lbm);   // encosto (topo a ~0,83)
       }
       else if (f.k==='olchair'){                   // cadeira estofada verde-oliva: assento oval largo, encosto oval estofado, 4 pés roliços de madeira com quadro; frente para y0
         if (!M.olive) M.olive = std({color:0x5b6a45, roughness:.95, env:.15});
