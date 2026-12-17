@@ -381,11 +381,13 @@ function geometry(id){
     if (base === 'origC'){                               // 17/12: parede da TV livre embaixo (só a TV e a prateleira alta); os pufes vão para baixo do móvel do café
       var oi = 0;
       mov.forEach(function(f){
-        if (f.k === 'rack'){ f.noAp = true; f.x1 = f.x0+.08; f.nm = 'TV na parede, sem aparador embaixo (prateleira alta em cima)'; }
+        if (f.k === 'rack'){ f.noAp = true; f.x1 = f.x0+.15; f.nm = 'TV na parede com estantezinha de 15 cm embaixo (a 0,55) e prateleira alta em cima'; }
+        if (f.k === 'rug'){ f.x0 = 4.95; f.x1 = 6.85; f.y0 = 4.45; f.y1 = 6.75; }   // 17/12: tapete grande, 1,90 × 2,30, com o sofá inteiro em cima
         if (f.k === 'gourmet') f.ott = true;
         if (f.k === 'ott'){ var oy = [6.36, 6.96][oi++]; f.x0 = 4.57; f.x1 = 4.93; f.y0 = oy; f.y1 = oy+.38; f.nm = 'Pufe guardado embaixo do móvel do café'; }
       });
     }
+    if (base === 'origC') mov.push({k:'coffee',x0:5.17,y0:sy+.70,x1:5.57,y1:sy+1.40,h:.32,nm:'Mesa de centro de madeira, 70 × 40 × 32, aberta dos lados'});   // 17/12: pedido dele; pequena para não fechar o caminho da varanda
     if (hallOn) mov = mov.filter(function(f){ return !(f.k === 'plant' && f.cx === 4.13); });   // o vaso do canto sai: ali vira parede
     if (base === 'origC' && showMeet){                     // reunião: cadeira do computador vira para a roda, entram mais três; caminho de 60 cm da porta ao corredor fica livre
       mov = mov.filter(function(f){ return !(f.k === 'chair2' && f.cx < 4.5); });
@@ -491,7 +493,7 @@ function geometry(id){
     var tp = mov.filter(function(f){ return f.k === 'ott'; })[0];
     var cf = first('coffee');
     var rkA = first('rack');
-    if (rkA && rkA.noAp && sf){ gap(rkA.x0,rkA.tvc, sf.x0,rkA.tvc); if (tp){ var pfA = first('cpuff'); if (pfA) gap(tp.x1,7.15, pfA.x0,7.15); } }   // A2: parede da TV ↔ sofá; pufes do café ↔ puff da costela
+    if (rkA && rkA.noAp && sf){ if (cf){ var cyA = (cf.y0+cf.y1)/2; gap(rkA.x0,cyA, cf.x0,cyA); gap(cf.x1,cyA, sf.x0,cyA); } else gap(rkA.x0,rkA.tvc, sf.x0,rkA.tvc); if (tp){ var pfA = first('cpuff'); if (pfA) gap(tp.x1,7.15, pfA.x0,7.15); } }   // A2: parede da TV ↔ sofá; pufes do café ↔ puff da costela
     else if (cf && tp && sf){ var cym = (cf.y0+cf.y1)/2; gap(tp.x1,cym, cf.x0,cym); gap(cf.x1,cym, sf.x0,cym); }   // mesa de centro: passagem até os pufes e distância até o sofá
     else if (tp && sf && sf.x0 > tp.x1){ var ym = Math.min(Math.max((tp.y0+tp.y1)/2, sf.y0+.25), sf.y1-.25); gap(tp.x1,ym, sf.x0,ym); }   // pufes da TV ↔ sofá
     var es = mov.filter(function(f){ return f.endsala; })[0];
@@ -2501,7 +2503,15 @@ function init3d(){
         box(gMov, sx-.07,cy+.24,sx+.07,cy+.46, sz,sz+.03, M.linen, {cast:false}); box(gMov, sx-.06,cy+.26,sx+.06,cy+.44, sz+.03,sz+.055, M.blanket, {cast:false});
         cyl(gMov, sx, f.y1-.12, .045, sz,sz+.12, M.pot, {r2:.035, seg:14, cast:false});
         var ax = f.x0+.14;                                                                  // objetos em cima do aparador
-        if (f.noAp){ glow(f.x0+.30, cy, 1.80, .14, 2.4); return; }
+        if (f.noAp){                                                                        // 17/12: estantezinha de 15 cm presa direto na parede embaixo da TV
+          var ez = .55;
+          box(gMov, f.x0,cy-.60,f.x0+.15,cy+.60, ez-.035,ez, M.wood);
+          box(gMov, f.x0+.11,cy-.57,f.x0+.124,cy+.57, ez-.042,ez-.035, M.led, {cast:false});
+          box(gMov, f.x0+.02,cy-.40,f.x0+.12,cy-.14, ez,ez+.04, M.dark);                    // videogame / caixinha da internet
+          box(gMov, f.x0+.03,cy+.16,f.x0+.12,cy+.19, ez,ez+.20, M.linen, {cast:false}); box(gMov, f.x0+.03,cy+.19,f.x0+.12,cy+.22, ez,ez+.17, M.terra, {cast:false});   // dois livros em pé
+          plant(gMov, f.x0+.075, cy+.42, ez, .045, .18);
+          glow(f.x0+.30, cy, 1.80, .14, 2.4); glow(f.x0+.18, cy, .45, .08, 1.2); return;
+        }
         box(gMov, ax-.09,f.y0+.50,ax+.09,f.y0+.74, lz,lz+.03, M.linen, {cast:false}); box(gMov, ax-.08,f.y0+.52,ax+.08,f.y0+.72, lz+.03,lz+.055, M.terra, {cast:false});
         cyl(gMov, ax, f.y0+.62, .035, lz+.055,lz+.12, M.vase, {r2:.05, seg:14, cast:false});
         cyl(gMov, ax, cy+.10, .07, lz,lz+.16, M.vase, {r2:.04, seg:18}); cyl(gMov, ax, cy+.10, .03, lz+.16,lz+.22, M.vase, {r2:.045, seg:14, cast:false});
