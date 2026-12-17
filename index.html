@@ -347,9 +347,8 @@ function geometry(id){
       {k:'chair2',cx:4.36,cy:3.25,r:.22,ang:Math.PI},
       {k:'robot',x0:3.95,y0:3.55,x1:4.42,y1:3.87},      // robô KaBuM! K800 Pro (comprado em 27/11/2026) na base autolimpante, embaixo da ponta da mesa do computador   // cadeira igual à da mesa de jantar, encaixada sob a mesa do computador
       {k:'gourmet',x0:4.55,y0:6.25,x1:4.87,y1:7.45},
-      {k:'costela',x0:6.07,y0:6.78,x1:6.95,y1:7.46,nm:'Poltrona costela de linho bege, 68 × 88 × 90, encostada na parede do vizinho logo depois do sofá, de lado para a vista'},   // 17/12: no lugar do banco da varanda (igual à da B)
-      {k:'cpuff',x0:5.59,y0:6.78,x1:6.07,y1:7.46,nm:'Puff da poltrona costela, 68 × 48'},
-      {k:'petbed',x0:5.12,y0:6.95,x1:5.50,y1:7.45,nm:'Caminha da cachorra no canto do guarda-corpo, ao lado do puff'},   // 17/12: saiu de baixo do banco da varanda (lugar escolhido por mim)
+      {k:'costela',x0:6.07,y0:6.78,x1:6.95,y1:7.46,verde:true,nm:'Poltrona costela no verde do sofá, 68 × 88 × 90, encostada na parede do vizinho logo depois do sofá, de lado para a vista'},   // 17/12: no lugar do banco da varanda (igual à da B)
+      {k:'cpuff',x0:5.59,y0:6.78,x1:6.07,y1:7.46,verde:true,nm:'Puff da poltrona costela, 68 × 48'},
       {k:'pendant',type:'globe',cx:6.62,cy:7.03,z:1.70},
       {k:'pendant',type:'sconce',cx:6.86,cy:6.74,z:1.42},
       // 17/12: a Luna da varanda saiu para o puff da costela caber. Era {k:'luna',x0:5.15,y0:6.85,x1:5.79,y1:7.45}   // 09/12/2026: kit Belufan (MadeiraMadeira 184393510). Antes: Leo Stof {k:'leo',x0:5.185,y0:6.78,x1:5.745,y1:7.45}
@@ -379,6 +378,14 @@ function geometry(id){
       {k:'chair',x0:4.08,y0:2.52,x1:4.48,y1:2.92,back:'y0'}, {k:'chair',x0:4.66,y0:2.52,x1:5.06,y1:2.92,back:'y0'},
       {k:'chair',x0:4.08,y0:3.78,x1:4.48,y1:4.18,back:'y1'}, {k:'chair',x0:4.66,y0:3.78,x1:5.06,y1:4.18,back:'y1'});
     else mov.push.apply(mov, livingC(sy));
+    if (base === 'origC'){                               // 17/12: parede da TV livre embaixo (só a TV e a prateleira alta); os pufes vão para baixo do móvel do café
+      var oi = 0;
+      mov.forEach(function(f){
+        if (f.k === 'rack'){ f.noAp = true; f.x1 = f.x0+.08; f.nm = 'TV na parede, sem aparador embaixo (prateleira alta em cima)'; }
+        if (f.k === 'gourmet') f.ott = true;
+        if (f.k === 'ott'){ var oy = [6.36, 6.96][oi++]; f.x0 = 4.57; f.x1 = 4.93; f.y0 = oy; f.y1 = oy+.38; f.nm = 'Pufe guardado embaixo do móvel do café'; }
+      });
+    }
     if (hallOn) mov = mov.filter(function(f){ return !(f.k === 'plant' && f.cx === 4.13); });   // o vaso do canto sai: ali vira parede
     if (base === 'origC' && showMeet){                     // reunião: cadeira do computador vira para a roda, entram mais três; caminho de 60 cm da porta ao corredor fica livre
       mov = mov.filter(function(f){ return !(f.k === 'chair2' && f.cx < 4.5); });
@@ -483,7 +490,9 @@ function geometry(id){
     if (ov && sf && sf.y0 > ov.cy) gap(ov.cx,ov.cy+ov.ry, ov.cx,sf.y0); // mesa ↔ sofá
     var tp = mov.filter(function(f){ return f.k === 'ott'; })[0];
     var cf = first('coffee');
-    if (cf && tp && sf){ var cym = (cf.y0+cf.y1)/2; gap(tp.x1,cym, cf.x0,cym); gap(cf.x1,cym, sf.x0,cym); }   // mesa de centro: passagem até os pufes e distância até o sofá
+    var rkA = first('rack');
+    if (rkA && rkA.noAp && sf){ gap(rkA.x0,rkA.tvc, sf.x0,rkA.tvc); if (tp){ var pfA = first('cpuff'); if (pfA) gap(tp.x1,7.15, pfA.x0,7.15); } }   // A2: parede da TV ↔ sofá; pufes do café ↔ puff da costela
+    else if (cf && tp && sf){ var cym = (cf.y0+cf.y1)/2; gap(tp.x1,cym, cf.x0,cym); gap(cf.x1,cym, sf.x0,cym); }   // mesa de centro: passagem até os pufes e distância até o sofá
     else if (tp && sf && sf.x0 > tp.x1){ var ym = Math.min(Math.max((tp.y0+tp.y1)/2, sf.y0+.25), sf.y1-.25); gap(tp.x1,ym, sf.x0,ym); }   // pufes da TV ↔ sofá
     var es = mov.filter(function(f){ return f.endsala; })[0];
     if (es && dk) gap(dk.x1,5.00, es.x0,5.00);
@@ -500,7 +509,7 @@ function geometry(id){
     gap(3.95,3.30, 6.95,3.30, true);                                    // largura da sala no jantar (parede a parede)
     if (!recuo) gap(4.55,5.80, 6.95,5.80, true);                        // largura da sala na TV (parede a parede)
     if (gm && rd) gap(gm.x1,rd.cy, rd.cx-rd.r,rd.cy);
-    var pf = first('cpuff'); if (!recuo && gm && pf){ gap(gm.x1,6.86, pf.x0,6.86); var cs = first('costela'); if (sf && cs) gap(6.50,sf.y1, 6.50,cs.y0); }   // varanda da A2: móvel do café ↔ puff; fim do sofá ↔ costela                   // móvel do café ↔ mesa redonda
+    var pf = first('cpuff'); if (!recuo && gm && pf){ if (!gm.ott) gap(gm.x1,6.86, pf.x0,6.86); var cs = first('costela'); if (sf && cs) gap(6.50,sf.y1, 6.50,cs.y0); }   // varanda da A2: móvel do café ↔ puff; fim do sofá ↔ costela                   // móvel do café ↔ mesa redonda
     var sw = (recuo || mov.some(function(f){ return f.k === 'luna'; })) ? null : first('leo') || first('achair') || first('tub') || first('armchair'), pb = mov.filter(function(f){ return f.k === 'bench' && f.pet; })[0];
     if (gm && sw) gap(gm.x1,(sw.y0+sw.y1)/2, sw.x0,(sw.y0+sw.y1)/2);    // aparador do café ↔ poltrona
     if (sw && pb) gap(sw.x1,(sw.y0+sw.y1)/2, pb.x0,(sw.y0+sw.y1)/2);    // poltrona ↔ banco da varanda
@@ -2007,12 +2016,12 @@ function init3d(){
         var jar = function(x, y, z, r, h, fill){ cyl(gMov, x,y, r-.004, z,z+h*.72, fill, {seg:14, cast:false}); cyl(gMov, x,y, r, z,z+h, M.glassC, {seg:16, cast:false}); cyl(gMov, x,y, r+.002, z+h,z+h+.018, M.honey, {seg:16, cast:false}); };
         box(gMov, gx,gy0,fx,gy1, tz-.035,tz, M.wood);                                       // tampo fino de madeira
         [[fx-.03,gy0+.03],[fx-.03,gy1-.03],[gx+.025,gy0+.03],[gx+.025,gy1-.03]].forEach(function(q){ box(gMov, q[0]-.01,q[1]-.01,q[0]+.01,q[1]+.01, 0,tz-.035, M.iron); });   // pés finos de ferro
-        [tz-.055, .235].forEach(function(z){                                                // travessas: sob o tampo e na prateleira de baixo
+        (f.ott ? [tz-.055] : [tz-.055, .235]).forEach(function(z){                         // travessas: sob o tampo e na prateleira de baixo (sem ela quando os pufes ficam embaixo)
           box(gMov, fx-.04,gy0+.04,fx-.02,gy1-.04, z,z+.02, M.iron, {cast:false}); box(gMov, gx+.015,gy0+.04,gx+.035,gy1-.04, z,z+.02, M.iron, {cast:false});
           box(gMov, gx+.035,gy0+.02,fx-.04,gy0+.04, z,z+.02, M.iron, {cast:false}); box(gMov, gx+.035,gy1-.04,fx-.04,gy1-.02, z,z+.02, M.iron, {cast:false});
         });
-        for (i=0;i<4;i++) box(gMov, gx+.033+i*.068,gy0+.02,gx+.083+i*.068,gy1-.02, .255,.273, M.wood);   // prateleira de baixo ripada
-        [[gy0+.12,gy0+.54],[gy0+.66,gy0+1.08]].forEach(function(q){                         // dois cestos de palha com forro de linho
+        if (!f.ott) for (i=0;i<4;i++) box(gMov, gx+.033+i*.068,gy0+.02,gx+.083+i*.068,gy1-.02, .255,.273, M.wood);   // prateleira de baixo ripada
+        (f.ott ? [] : [[gy0+.12,gy0+.54],[gy0+.66,gy0+1.08]]).forEach(function(q){                         // dois cestos de palha com forro de linho
           box(gMov, gx+.05,q[0],fx-.05,q[1], .273,.47, M.wicker);
           box(gMov, gx+.044,q[0]-.006,fx-.044,q[1]+.006, .47,.488, M.wicker, {cast:false});
           box(gMov, gx+.058,q[0]+.008,fx-.058,q[1]-.008, .48,.492, M.linen, {cast:false});
@@ -2144,16 +2153,17 @@ function init3d(){
           rod(gMov, kx0+.12,y,.12, kx1-.10,y,.12, .016, M.cinW, {seg:8});
         });
         for (i=0;i<5;i++){ var kt = .06+i*.12; rod(gMov, kx1-.30+Math.sin(kth)*kt,ky0+.03,.50+Math.cos(kth)*kt, kx1-.30+Math.sin(kth)*kt,ky1-.03,.50+Math.cos(kth)*kt, .016, M.cinW, {seg:8}); }   // as costelas do encosto
-        box(gMov, kx0+.08,ky0+.06,kx1-.34,ky1-.06, .30,.45, M.linB);                         // assento
-        var kb = new T.Mesh(new T.BoxGeometry(.13, .60, ky1-ky0-.12), M.linB); kb.rotation.z = -kth; kb.position.set(kx1-.36+Math.sin(kth)*.30-.04, .45+Math.cos(kth)*.30, (ky0+ky1)/2); kb.castShadow = true; kb.receiveShadow = true; gMov.add(kb);   // encosto reclinado
-        box(gMov, kx1-.26,ky0+.14,kx1-.16,ky0+.44, .82,.96, M.linB, {cast:false});             // apoio de cabeça
+        var lnb = f.verde ? M.sofa : M.linB;                                                // 17/12: na A2 a costela é no verde do sofá
+        box(gMov, kx0+.08,ky0+.06,kx1-.34,ky1-.06, .30,.45, lnb);                         // assento
+        var kb = new T.Mesh(new T.BoxGeometry(.13, .60, ky1-ky0-.12), lnb); kb.rotation.z = -kth; kb.position.set(kx1-.36+Math.sin(kth)*.30-.04, .45+Math.cos(kth)*.30, (ky0+ky1)/2); kb.castShadow = true; kb.receiveShadow = true; gMov.add(kb);   // encosto reclinado
+        box(gMov, kx1-.26,ky0+.14,kx1-.16,ky0+.44, .82,.96, lnb, {cast:false});             // apoio de cabeça
       }
       else if (f.k==='cpuff'){                     // puff da costela: almofada de linho sobre base de madeira
         if (!M.linB) M.linB = std({color:0xcdbfa4, roughness:.95, env:.15});
         if (!M.cinW) M.cinW = std({color:0x9a5a32, roughness:.55, env:.35});
         [[f.x0+.05,f.y0+.05],[f.x1-.05,f.y0+.05],[f.x0+.05,f.y1-.05],[f.x1-.05,f.y1-.05]].forEach(function(q){ rod(gMov, q[0],q[1],0, q[0],q[1],.26, .018, M.cinW, {seg:8}); });
         box(gMov, f.x0+.03,f.y0+.03,f.x1-.03,f.y1-.03, .24,.27, M.cinW);
-        box(gMov, f.x0+.02,f.y0+.02,f.x1-.02,f.y1-.02, .27,.40, M.linB);
+        box(gMov, f.x0+.02,f.y0+.02,f.x1-.02,f.y1-.02, .27,.40, f.verde ? M.sofa : M.linB);
       }
       else if (f.k==='petbed'){                    // caminha fofinha: bordas roliças em bouclê e almofada terracota
         var p0 = f.x0+.02, p1 = f.x1-.02, q0 = f.y0+.02, q1 = f.y1-.02, br = .06, bz = .085;
@@ -2472,8 +2482,10 @@ function init3d(){
         rbox(gMov, f.x0,f.y0,f.x0+sdp,f.y1, sz-.045,sz, M.wood, 1,1, rk*.08);                 // prateleira alta, grossa, presa na parede (mão-francesa escondida)
         box(gMov, f.x0+sdp-.04,f.y0+.03,f.x0+sdp-.026,f.y1-.03-rk*.04, sz-.052,sz-.045, M.led, {cast:false});
         var ay = f.ay0 || f.y0;
+        if (!f.noAp){
         rbox(gMov, f.x0,ay,f.x1,f.y1, lz-.045,lz, M.wood, 1,1, rk*.10);                   // tampo do aparador, suspenso, pufes embaixo
         box(gMov, f.x1-.04,ay+.03,f.x1-.026,f.y1-.03-rk*.05, lz-.052,lz-.045, M.led, {cast:false});
+        }
         (f.sh || []).forEach(function(q, k){                                                  // prateleiras flutuantes ao lado da TV, com livros e planta
           box(gMov, f.x0,q[0],f.x0+.22,q[1], q[2]-.03,q[2], M.wood);
           if (k === 0){ [[.00,.22,M.terra],[.035,.20,M.linen],[.065,.24,M.blanket],[.10,.19,M.linen]].forEach(function(b){ box(gMov, f.x0+.03,q[0]+.03+b[0],f.x0+.19,q[0]+.03+b[0]+.03, q[2],q[2]+b[1], b[2], {cast:false}); }); plant(gMov, f.x0+.11, q[1]-.09, q[2], .045, .18); }
@@ -2489,6 +2501,7 @@ function init3d(){
         box(gMov, sx-.07,cy+.24,sx+.07,cy+.46, sz,sz+.03, M.linen, {cast:false}); box(gMov, sx-.06,cy+.26,sx+.06,cy+.44, sz+.03,sz+.055, M.blanket, {cast:false});
         cyl(gMov, sx, f.y1-.12, .045, sz,sz+.12, M.pot, {r2:.035, seg:14, cast:false});
         var ax = f.x0+.14;                                                                  // objetos em cima do aparador
+        if (f.noAp){ glow(f.x0+.30, cy, 1.80, .14, 2.4); return; }
         box(gMov, ax-.09,f.y0+.50,ax+.09,f.y0+.74, lz,lz+.03, M.linen, {cast:false}); box(gMov, ax-.08,f.y0+.52,ax+.08,f.y0+.72, lz+.03,lz+.055, M.terra, {cast:false});
         cyl(gMov, ax, f.y0+.62, .035, lz+.055,lz+.12, M.vase, {r2:.05, seg:14, cast:false});
         cyl(gMov, ax, cy+.10, .07, lz,lz+.16, M.vase, {r2:.04, seg:18}); cyl(gMov, ax, cy+.10, .03, lz+.16,lz+.22, M.vase, {r2:.045, seg:14, cast:false});
