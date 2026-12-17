@@ -259,7 +259,7 @@ function door(a,b){ return {a:a,b:b,sill:0,head:2.1,type:'door'}; }
 var DESC = {
   orig: 'Opção A. Parede como a construtora entrega. A TV de 50" fica na parede do quarto, deslocada para o lado da varanda, com o sofá-cama Marad de 2,10 m em frente. Mesa de 4 lugares junto ao banheiro e bancada com 2 banquetas no vão da cozinha, que deixa 0,60 m de passagem.',
   origC: 'Opção A2. Mesma parede da A, com a sala reorganizada. Logo depois da porta, banco sem encosto que serve de sapateira; o banco segue em L pela parede até perto do sofá, com mesa oval de 1,20 × 0,76 m no sentido do sofá e uma cadeira estofada do lado livre. Sofá-cama de 2,10 m na mesma parede e, na varanda, o banco na cor do sofá com o arco pintado atrás. Na parede do banheiro, estante aberta de tubos pretos com prateleiras de madeira de 28 cm; a prateleira a 0,75 m serve de mesa e os bancos cabem embaixo. Bancada da cozinha a 0,75 m, com dois bancos na altura de cadeira (assento a 47 cm), que também servem na mesa e na varanda. Móvel gourmet com cafeteira na parede do quarto. Pintura proposta: Castelo do Deserto nas paredes, Chocolate Quente na parede do sofá, na faixa do teto e no arco, Pomar Verde na parede da TV e no corredor inteiro. Na cozinha, ripado entre a bancada e a lava-roupas e Chocolate Quente na parede da bancada.',
-  origCJ: 'Opção A4 (teste de 17/12). A2 com o jantar mudado de lugar: sai a península com o forno, e no lugar dela um armário baixo e raso (0,75 × 0,39, na altura de bancada, 1,05) continua o armário da cozinha até encostar no banco, separando a cozinha do jantar e deixando 0,75 m de passagem. Na parede do banheiro, canto alemão em L com banco de 2,06 m até perto da planta e retorno no armário; a mesma mesa oval tulipa de 1,20 × 0,76 e duas cadeiras de assento redondo guardadas embaixo da mesa. A poltrona Luna fica ao lado do sofá, na frente do muro inglês, com a mesinha. Saem o robô, o home office e o ripado da entrada.',
+  origCJ: 'Opção A4 (teste de 17/12). A2 com o jantar mudado de lugar: sai a península com o forno, e no lugar dela um armário baixo e raso (0,75 × 0,39, na altura de bancada, 1,05) continua o armário da cozinha até encostar no banco, separando a cozinha do jantar e deixando 0,75 m de passagem. Na parede do banheiro, canto alemão em L com banco de 2,06 m até perto da planta e retorno no armário; a mesma mesa oval tulipa de 1,20 × 0,76 e duas cadeiras de assento redondo guardadas embaixo da mesa. Na parede do vizinho, no lugar do muro inglês, uma estante de madeira de 1,80 m com tirantes dourados e LED embaixo de cada tábua: a de baixo, a 0,75 e com 50 cm de fundo, é a mesa do computador, com uma poltroninha bouclê bege encaixada; em cima, duas prateleiras de 28 cm. Uma oliveira fica entre a estante e o sofá. Saem o robô, o home office antigo, a Luna e o ripado da entrada.',
   origCH: 'Opção A3. Igual à A2, mas com o corredor fechado: a parede do banho social estica 60 cm até a linha da TV e o trecho de 85 cm ganha uma porta escondida no painel de madeira, que vai do chão ao teto e pega a TV. A sala perde 60 × 100 cm (uns 0,6 m²) e o corredor fica com 1,42 × 0,85 m.',
   recuoA: 'Opção B. A parede entre o quarto e a sala recua 60 cm, alinhada com a parede do banheiro, até a linha da varanda. A TV de 50" vai para a parede do banheiro, que segue verde, com os pufes embaixo, de frente para o sofá-cama Marad na parede do vizinho. A estante do computador vai para a parede menor, ao lado da porta escondida, no painel de madeira. Mesa oval e banco ficam perto da varanda, que é igual à da A2. A sala ganha 0,60 m² e o quarto perde o mesmo.',
 };
@@ -426,9 +426,12 @@ function geometry(id){
         {k:'chair2',cx:5.11,cy:2.70,r:.22,ang:Math.PI,nm:'Cadeira leve (assento redondo) guardada embaixo da mesa'},
         {k:'chair2',cx:5.11,cy:3.30,r:.22,ang:Math.PI,nm:'Cadeira leve (assento redondo) guardada embaixo da mesa'},
         {k:'pendant',type:'bar',cx:4.68,cy:3.00,len:.90,z:1.52,dir:'y'},
-        {k:'luna',x0:6.22,y0:4.04,x1:6.86,y1:4.64,face:[-1,.3],nm:'Poltrona Luna 64 × 60 × 75, ao lado do sofá'},   // 17/12 (b): saiu da entrada (canto de leitura) para o lado do sofá, por enquanto
-        {k:'sidet',cx:6.74,cy:3.78,r:.17,h:.50,nm:'Mesinha de apoio ao lado da Luna'}
+        // 17/12 (c): muro inglês, Luna e mesinha saíram; na parede do vizinho entra a estante de madeira com tirantes dourados e LED (foto dele), a de baixo vira a mesa do computador
+        {k:'wshelf',x0:6.45,y0:2.62,x1:6.95,y1:4.42,nm:'Estante de madeira 1,80 m com tirantes dourados e LED embaixo: mesa do computador a 0,75 (50 cm de fundo) e duas prateleiras de 28 cm a 1,22 e 1,68'},
+        {k:'bchair',x0:6.02,y0:3.27,x1:6.62,y1:3.87,ang:0,nm:'Poltroninha bouclê bege 60 × 60 (assento a 0,45, braço a 0,64), encaixada na mesa do computador'},
+        {k:'plant',cx:6.80,cy:4.56,r:.13,h:1.55,nm:'Oliveira no vaso, entre a estante e o sofá'}
       );
+      mov = mov.filter(function(f){ return f.k !== 'green'; });
     }
   } else {
     var A = id === 'recuoA';
@@ -610,7 +613,7 @@ var G = geometry('origC');
 
 /* ---------- medidas dos móveis: [nome, altura, altura do rótulo no 3D] ---------- */
 var KIND = {sofa:['Sofá-cama (assento a 0,46)',.66], bench:['Banco (assento a 0,47)',null], oval:['Mesa oval',null], table:['Mesa',.76], chair:['Cadeira (assento a 0,50)',.85],
-  london:['Cadeira London',.83], divcab:['Armário baixo (altura de bancada)',1.05], stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], luna:['Poltrona Luna (assento a 0,42)',.75], lunapuff:['Puff Luna',.515], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], olchair:['Cadeira estofada verde-oliva (assento a 0,50)',.80], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
+  london:['Cadeira London',.83], divcab:['Armário baixo (altura de bancada)',1.05], wshelf:['Estante com mesa do computador',1.75], bchair:['Poltroninha bouclê bege',.70], stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], luna:['Poltrona Luna (assento a 0,42)',.75], lunapuff:['Puff Luna',.515], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], olchair:['Cadeira estofada verde-oliva (assento a 0,50)',.80], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
   rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], coffee:['Mesa de centro',.32], ovcoffee:['Mesa de centro oval',.38], cafebar:['Bancada do café',.95,2.20], bstool:['Banqueta',.66], costela:['Poltrona costela com puff (linho bege)',.90], cpuff:['Puff da costela',.40], petbed:['Caminha da cachorra',.20], shoebench:['Sapateira com assento',.61], rtable:['Mesa de jantar',.75], sidet:['Mesinha de apoio',.50], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
   bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], tank:['Tanque',null,1.15], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
 var dimAll = false, dimOn = {};
@@ -1918,6 +1921,36 @@ function init3d(){
         for (i=0;i<n;i++) box(gMov, f.x0+.012+i*.045,yc,f.x0+.037+i*.045,yc+.02, .02,bt-.04, M.wood, {cast:false});
         box(gMov, xe,f.y0+.02,f.x1,yc+.02, 0,bt-.04, M.wood);
         box(gMov, f.x0,f.y0,f.x1+.01,f.y1, bt-.04,bt, M.wood);
+      }
+      else if (f.k==='wshelf'){                    // 17/12: estante de tábuas grossas de madeira clara na parede x1, tirantes dourados do teto, fita de LED embaixo de cada tábua
+        if (!M.oak) M.oak = std({color:0xb89a76, roughness:.7, env:.25});
+        var sh = [[.73,.50],[1.18,.28],[1.64,.28]], wx = f.x1, ry = [f.y0+.30, f.y1-.30], rx = wx-.24;
+        sh.forEach(function(q){
+          box(gMov, wx-q[1],f.y0,wx,f.y1, q[0],q[0]+.045, M.oak);
+          box(gMov, wx-q[1]+.03,f.y0+.04,wx-q[1]+.045,f.y1-.04, q[0]-.004,q[0], M.led, {cast:false});
+          glow(wx-q[1]+.06, (f.y0+f.y1)/2, q[0]-.05, .35, 1.6);
+        });
+        ry.forEach(function(y){ cyl(gMov, rx, y, .007, .775, H, M.brass, {seg:8}); });
+        // mesa: notebook e luminária; prateleiras: livros, quadro, vasos, escultura
+        box(gMov, wx-.40,f.y0+.85,wx-.16,f.y0+1.17, .775,.79, M.dark, {cast:false});
+        cyl(gMov, wx-.12, f.y0+.20, .06, .775,.79, M.brass, {seg:14}); cyl(gMov, wx-.12, f.y0+.20, .006, .79,1.05, M.brass, {seg:6}); cyl(gMov, wx-.12, f.y0+.20, .07, 1.0,1.08, M.white, {r2:.04, seg:16, cast:false});
+        box(gMov, wx-.24,f.y0+.15,wx-.04,f.y0+.38, 1.225,1.285, M.white); box(gMov, wx-.04-.01,f.y0+.70,wx-.02,f.y0+1.08, 1.225,1.55, M.dark); box(gMov, wx-.045,f.y0+.74,wx-.03,f.y0+1.04, 1.25,1.51, M.white, {cast:false});
+        cyl(gMov, wx-.14, f.y1-.45, .05, 1.225,1.50, M.vase, {seg:14}); cyl(gMov, wx-.12, f.y1-.34, .04, 1.225,1.42, M.vase, {seg:14});
+        box(gMov, wx-.20,f.y0+.40,wx-.05,f.y0+.43, 1.685,1.92, M.white); box(gMov, wx-.20,f.y0+.44,wx-.05,f.y0+.47, 1.685,1.90, M.cabGap || M.dark);
+        cyl(gMov, wx-.14, f.y1-.60, .06, 1.685,1.70, M.dark, {seg:12}); cyl(gMov, wx-.14, f.y1-.60, .03, 1.70,1.86, M.dark, {r2:.05, seg:12});
+        plant(gMov, wx-.14, f.y1-.25, 1.685, .05, .22);
+      }
+      else if (f.k==='bchair'){                    // poltroninha bouclê bege, concha arredondada (braço e encosto num só volume), base redonda; frente = (cos ang, sin ang)
+        if (!M.bouB) M.bouB = std({color:0xf2dfc2, map:TX.boucle, roughness:1, env:.25});
+        var bx = (f.x0+f.x1)/2, by = (f.y0+f.y1)/2, bg = new T.Group(); bg.position.set(bx, 0, by); bg.rotation.y = -f.ang; gMov.add(bg);
+        blob(gMov, f.x0,f.y0,f.x1,f.y1, .05);
+        cyl(bg, 0,0, .27, 0,.05, M.bouB, {r2:.25, seg:32});
+        cyl(bg, 0,0, .29, .05,.38, M.bouB, {seg:32});
+        cyl(bg, .02,0, .23, .38,.45, M.bouB, {r2:.22, seg:32});
+        var shp = new T.Shape(), a0 = Math.PI*.30, a1 = Math.PI*1.70, Ro = .30, Ri = .20;
+        shp.absarc(0,0, Ro, a0, a1, false); shp.absarc(0,0, Ri, a1, a0, true);
+        var sg = new T.ExtrudeGeometry(shp, {depth:.22, bevelEnabled:true, bevelThickness:.04, bevelSize:.035, bevelSegments:4, curveSegments:28});
+        sg.rotateX(-Math.PI/2); var sm = new T.Mesh(sg, M.bouB); sm.position.y = .40; sm.castShadow = true; bg.add(sm);
       }
       else if (f.k==='divcab'){                    // 17/12: armário baixo raso entre a cozinha e o canto alemão, portas para a cozinha, tampo de madeira
         var dn = Math.max(1, Math.round((f.x1-f.x0)/.38)), dw = (f.x1-f.x0)/dn;
