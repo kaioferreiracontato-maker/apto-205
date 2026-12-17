@@ -1193,6 +1193,18 @@ function init3d(){
     if (sy > 0) box(g, ex0,y0,ex1,y1-r, z0,z1, m, opt); else box(g, ex0,y0+r,ex1,y1, z0,z1, m, opt);
     cyl(g, sx > 0 ? x1-r : x0+r, sy > 0 ? y1-r : y0+r, r, z0,z1, m, {seg:20, cast: !(opt && opt.cast === false)});
   }
+  function pill(g, x0,y0,x1,y1, z0,z1, m, wall){   // 17/12: prateleira fina de pontas bem arredondadas (referência dele); wall = 'x0' ou 'x1', o lado encostado na parede
+    m = m || M.shelfG || (M.shelfG = std({color:0x5a6043, roughness:.8, env:.25}));   // na cor da parede (Pomar Verde)
+    var dp = x1-x0, rf = Math.min(dp*.92, (y1-y0)/2-.001), rb = .015;
+    var r00 = wall === 'x0' ? rb : rf, r01 = r00, r10 = wall === 'x0' ? rf : rb, r11 = r10;
+    var sh = new T.Shape();
+    sh.moveTo(x0+r00, y0); sh.lineTo(x1-r10, y0); sh.absarc(x1-r10, y0+r10, r10, -Math.PI/2, 0, false);
+    sh.lineTo(x1, y1-r11); sh.absarc(x1-r11, y1-r11, r11, 0, Math.PI/2, false);
+    sh.lineTo(x0+r01, y1); sh.absarc(x0+r01, y1-r01, r01, Math.PI/2, Math.PI, false);
+    sh.lineTo(x0, y0+r00); sh.absarc(x0+r00, y0+r00, r00, Math.PI, Math.PI*1.5, false);
+    var gm = new T.ExtrudeGeometry(sh, {depth:z1-z0, bevelEnabled:false, curveSegments:24}); gm.rotateX(Math.PI/2);
+    var me = new T.Mesh(gm, m); me.position.y = z1; me.castShadow = me.receiveShadow = true; g.add(me); return me;
+  }
   function rod(g, ax,ay,az, bx,by,bz, r, m, opt){   // cilindro entre dois pontos (r em a, r2 em b)
     opt = opt || {};
     var a = new T.Vector3(ax,az,ay), b = new T.Vector3(bx,bz,by), d = b.clone().sub(a), len = d.length();
@@ -1731,9 +1743,10 @@ function init3d(){
       for (var q=.06;q<len;q+=.10) leaf(g, xh+(rnd()-.3)*.03, yy+(rnd()-.5)*.04, z+.10-q, .03+rnd()*.018, (k+Math.round(q*10))%2 ? M.leaf : M.leaf2);
     }
   }
-  function hangUnit(xw, dir, dp, shelves, rods){   // prateleiras de madeira presas na parede e em hastes finas que descem do teto pela borda da frente
+  function hangUnit(xw, dir, dp, shelves, rods, opt){   // prateleiras de madeira presas na parede e em hastes finas que descem do teto pela borda da frente
     var xa = dir > 0 ? xw : xw-dp, xb = dir > 0 ? xw+dp : xw, rx = dir > 0 ? xb-.022 : xa+.022;
     shelves.forEach(function(q){
+      if (opt && opt.pill){ pill(gMov, xa,q[0],xb,q[1], q[2]-.025,q[2], null, dir > 0 ? 'x0' : 'x1'); var lx2 = dir > 0 ? xa+.04 : xb-.054; box(gMov, lx2,q[0]+.12,lx2+.014,q[1]-.12, q[2]-.032,q[2]-.025, M.led, {cast:false}); return; }   // 17/12: finas, arredondadas, na cor da parede
       box(gMov, xa,q[0],xb,q[1], q[2]-.03,q[2], M.wood);
       var lx = dir > 0 ? xa+.03 : xb-.044; box(gMov, lx,q[0]+.03,lx+.014,q[1]-.03, q[2]-.037,q[2]-.03, M.led, {cast:false});
     });
@@ -2051,7 +2064,8 @@ function init3d(){
         var gx = f.x0, fx = f.x1, gy0 = f.y0, gy1 = f.y1, gm = (gy0+gy1)/2, ox = gx+.11, tz = .90;
         var mug = function(x, y, z, m){ cyl(gMov, x,y, .034, z,z+.075, m, {r2:.029, seg:14, cast:false}); box(gMov, x-.004,y+.032,x+.004,y+.05, z+.018,z+.06, m, {cast:false, cut:false}); };
         var jar = function(x, y, z, r, h, fill){ cyl(gMov, x,y, r-.004, z,z+h*.72, fill, {seg:14, cast:false}); cyl(gMov, x,y, r, z,z+h, M.glassC, {seg:16, cast:false}); cyl(gMov, x,y, r+.002, z+h,z+h+.018, M.honey, {seg:16, cast:false}); };
-        box(gMov, gx,gy0,fx,gy1, tz-.035,tz, M.wood);                                       // tampo fino de madeira
+        if (f.ott && !M.shelfG) M.shelfG = std({color:0x5a6043, roughness:.8, env:.25});
+        box(gMov, gx,gy0,fx,gy1, tz-.035,tz, f.ott ? M.shelfG : M.wood);                   // tampo fino (na A2, na cor da parede)
         [[fx-.03,gy0+.03],[fx-.03,gy1-.03],[gx+.025,gy0+.03],[gx+.025,gy1-.03]].forEach(function(q){ box(gMov, q[0]-.01,q[1]-.01,q[0]+.01,q[1]+.01, 0,tz-.035, M.iron); });   // pés finos de ferro
         (f.ott ? [tz-.055] : [tz-.055, .235]).forEach(function(z){                         // travessas: sob o tampo e na prateleira de baixo (sem ela quando os pufes ficam embaixo)
           box(gMov, fx-.04,gy0+.04,fx-.02,gy1-.04, z,z+.02, M.iron, {cast:false}); box(gMov, gx+.015,gy0+.04,gx+.035,gy1-.04, z,z+.02, M.iron, {cast:false});
@@ -2060,7 +2074,7 @@ function init3d(){
         if (!f.ott) for (i=0;i<4;i++) box(gMov, gx+.033+i*.068,gy0+.02,gx+.083+i*.068,gy1-.02, .255,.273, M.wood);   // prateleira de baixo ripada
         if (f.ott){                                  // 17/12 (pela referência dele): armário fechado de madeira do tampo até a altura dos pufes, portas lisas e LED embaixo iluminando o vão dos pufes
           var gb = .50, gt = tz-.035, gn = 3;
-          box(gMov, gx,gy0,fx,gy1, gb,gt, M.wood);
+          box(gMov, gx,gy0,fx,gy1, gb,gt, M.shelfG);                                   // na cor da parede, para fundir com ela e com as prateleiras
           for (i=1;i<gn;i++){ var gyd = gy0+(gy1-gy0)*i/gn; box(gMov, fx-.001,gyd-.0025,fx+.002,gyd+.0025, gb+.01,gt-.005, M.dark, {cast:false, cut:false}); }   // frestas entre as portas
           box(gMov, fx-.001,gy0+.01,fx+.002,gy1-.01, gt-.008,gt-.004, M.dark, {cast:false, cut:false});   // fresta sob o tampo
           box(gMov, gx+.04,gy0+.04,fx-.04,gy1-.04, gb-.006,gb, M.led, {cast:false, cut:false});            // fita de LED embaixo
@@ -2073,7 +2087,7 @@ function init3d(){
         });
         var s1 = 1.30, s2 = 1.62, s3 = 1.94;         // três prateleiras desencontradas, presas em hastes finas que descem do teto
         hangUnit(gx, 1, .21, [[gy0+.02,gy1-.02,s1],[gy0+.02,gy0+.80,s2],[gy0+.02,gy1-.02,s3]],
-          [[gy0+.73,s1-.03],[gy1-.08,s1-.03]]);
+          [[gy0+.73,s1-.03],[gy1-.08,s1-.03]], f.ott ? {pill:true} : null);
         cy = gy1-.34;                                                                       // máquina de espresso
         box(gMov, gx+.03,cy-.13,gx+.19,cy+.13, tz,tz+.30, M.steel);
         box(gMov, gx+.19,cy-.13,gx+.29,cy+.13, tz+.20,tz+.30, M.steel);
@@ -2588,8 +2602,11 @@ function init3d(){
         box(gMov, f.x0+.078,cy-.54,f.x0+.08,cy+.54, 1.015,1.615, M.tvglass, {cast:false});
         tvArt(gMov, f.x0+.0806, cy, 1.015,1.615, 1.08, 1);
         var rk = f.rnd ? 1 : 0;
+        if (f.noAp){ pill(gMov, f.x0,f.y0,f.x0+sdp,f.y1, sz-.025,sz, null, 'x0'); box(gMov, f.x0+.10,f.y0+.14,f.x0+.114,f.y1-.14, sz-.032,sz-.025, M.led, {cast:false}); }   // 17/12: fina, arredondada, na cor da parede, sem haste
+        else {
         rbox(gMov, f.x0,f.y0,f.x0+sdp,f.y1, sz-.045,sz, M.wood, 1,1, rk*.08);                 // prateleira alta, grossa, presa na parede (mão-francesa escondida)
         box(gMov, f.x0+sdp-.04,f.y0+.03,f.x0+sdp-.026,f.y1-.03-rk*.04, sz-.052,sz-.045, M.led, {cast:false});
+        }
         var ay = f.ay0 || f.y0;
         if (!f.noAp){
         rbox(gMov, f.x0,ay,f.x1,f.y1, lz-.045,lz, M.wood, 1,1, rk*.10);                   // tampo do aparador, suspenso, pufes embaixo
@@ -2612,8 +2629,8 @@ function init3d(){
         var ax = f.x0+.14;                                                                  // objetos em cima do aparador
         if (f.noAp){                                                                        // 17/12: estantezinha de 15 cm presa direto na parede embaixo da TV
           var ez = .55, ey0 = f.y0, ey1 = 6.22;                                              // 17/12 (2): da quina do corredor (y 4,95) até o móvel do café, canto arredondado na quina
-          rbox(gMov, f.x0,ey0,f.x0+.15,ey1, ez-.035,ez, M.wood, 1,-1, .10);
-          box(gMov, f.x0+.11,ey0+.10,f.x0+.124,ey1-.03, ez-.042,ez-.035, M.led, {cast:false});
+          pill(gMov, f.x0,ey0,f.x0+.15,ey1, ez-.025,ez, null, 'x0');                         // 17/12 (3): fina, pontas arredondadas, na cor da parede
+          box(gMov, f.x0+.06,ey0+.12,f.x0+.074,ey1-.12, ez-.032,ez-.025, M.led, {cast:false});
           box(gMov, f.x0+.02,cy-.40,f.x0+.12,cy-.14, ez,ez+.04, M.dark);                    // videogame / caixinha da internet
           box(gMov, f.x0+.03,cy+.16,f.x0+.12,cy+.19, ez,ez+.20, M.linen, {cast:false}); box(gMov, f.x0+.03,cy+.19,f.x0+.12,cy+.22, ez,ez+.17, M.terra, {cast:false});   // dois livros em pé
           plant(gMov, f.x0+.075, cy+.42, ez, .045, .18);
