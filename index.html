@@ -822,7 +822,7 @@ function show(which){
   var is3d = which === 'maquete';
   $('view-planta').hidden = is3d; $('view-3d').hidden = !is3d;
   $('tab-planta').setAttribute('aria-selected', !is3d); $('tab-maquete').setAttribute('aria-selected', is3d);
-  $('sec-measure').hidden = is3d; $('sec-view').hidden = !is3d; $('sec-sun').hidden = !is3d;
+  $('sec-measure').hidden = is3d; $('sec-view').hidden = !is3d; $('sec-sun').hidden = !is3d; $('sec-rooms').hidden = is3d;   // 17/12: tabela de ambientes só na planta (pedido dele)
   if (is3d){ if (!three) three = init3d(); if (three) three.start(); }
   else if (three) three.stop();
 }
