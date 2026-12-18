@@ -259,7 +259,7 @@ function door(a,b){ return {a:a,b:b,sill:0,head:2.1,type:'door'}; }
 var DESC = {
   orig: 'Opção A. Parede como a construtora entrega. A TV de 50" fica na parede do quarto, deslocada para o lado da varanda, com o sofá-cama Marad de 2,10 m em frente. Mesa de 4 lugares junto ao banheiro e bancada com 2 banquetas no vão da cozinha, que deixa 0,60 m de passagem.',
   origC: 'Opção A2. Mesma parede da A, com a sala reorganizada. Logo depois da porta, banco sem encosto que serve de sapateira; o banco segue em L pela parede até perto do sofá, com mesa oval de 1,20 × 0,76 m no sentido do sofá e uma cadeira estofada do lado livre. Sofá-cama de 2,10 m na mesma parede e, na varanda, o banco na cor do sofá com o arco pintado atrás. Na parede do banheiro, estante aberta de tubos pretos com prateleiras de madeira de 28 cm; a prateleira a 0,75 m serve de mesa e os bancos cabem embaixo. Bancada da cozinha a 0,75 m, com dois bancos na altura de cadeira (assento a 47 cm), que também servem na mesa e na varanda. Móvel gourmet com cafeteira na parede do quarto. Pintura proposta: Castelo do Deserto nas paredes, Chocolate Quente na parede do sofá, na faixa do teto e no arco, Pomar Verde na parede da TV e no corredor inteiro. Na cozinha, ripado entre a bancada e a lava-roupas e Chocolate Quente na parede da bancada.',
-  origCJ: 'Opção A4 (teste de 17/12). A2 com o jantar mudado de lugar: sai a península com o forno, e no lugar dela um armário baixo e raso (0,75 × 0,47, na altura de bancada, 1,05) continua o armário da cozinha até encostar no banco, separando a cozinha do jantar e deixando 0,75 m de passagem. Na parede do banheiro, canto alemão com banco reto de 1,98 m, do armário até perto da planta, sem encosto lateral; a mesma mesa oval tulipa de 1,20 × 0,76, duas cadeiras de palhinha guardadas embaixo da mesa e uma terceira na cabeceira, entre a mesa e o armário. O armário baixo ficou com 0,47 de fundo pra caber o forno Britânia de 36 L num nicho virado pra cozinha. Na parede do vizinho, no lugar do muro inglês, uma estante de madeira de 1,30 m presa direto na parede, sem tirantes, com LED embaixo de cada tábua: 1,00 m, três tábuas de 28 cm com as pontas bem arredondadas, um tirante dourado só do lado do sofá; a de baixo, a 0,75, é retrátil e vira a mesa do computador. Ao lado do espelho, jarro de cerâmica com capim dos pampas sobre um tapete redondo de juta. Entre a porta e a estante, espelho orgânico de corpo inteiro (0,74 × 1,84) com moldura de madeira, fora do giro da porta. Uma terceira cadeira de mesa fica guardada embaixo dela, no canto perto do sofá, e uma oliveira fecha o espaço até o sofá. Saem o robô, o home office antigo, a Luna e o ripado da entrada.',
+  origCJ: 'Opção A4 (teste de 17/12). A2 com o jantar mudado de lugar: sai a península com o forno, e no lugar dela um armário baixo e raso (0,75 × 0,39, a 0,95) continua o armário da cozinha até encostar no banco, separando a cozinha do jantar e deixando 0,75 m de passagem. Na parede do banheiro, canto alemão em peça única com o armário: banco reto de 1,73 m e o encosto estofado dobrando a quina por cima do armário (sem assento do lado curto), com tampo de madeira contínuo a 0,95; a mesma mesa oval tulipa de 1,20 × 0,76 encaixada na quina, a 0,20 do armário, e duas cadeiras de palhinha guardadas embaixo da mesa. Na parede do vizinho, no lugar do muro inglês, uma estante de madeira de 1,30 m presa direto na parede, sem tirantes, com LED embaixo de cada tábua: 1,00 m, três tábuas de 28 cm com as pontas bem arredondadas, um tirante dourado só do lado do sofá; a de baixo, a 0,75, é retrátil e vira a mesa do computador. Ao lado do espelho, jarro de cerâmica com capim dos pampas sobre um tapete redondo de juta. Entre a porta e a estante, espelho orgânico de corpo inteiro (0,74 × 1,84) com moldura de madeira, fora do giro da porta. Uma terceira cadeira de mesa fica guardada embaixo dela, no canto perto do sofá, e uma oliveira fecha o espaço até o sofá. Saem o robô, o home office antigo, a Luna e o ripado da entrada.',
   origCH: 'Opção A3. Igual à A2, mas com o corredor fechado: a parede do banho social estica 60 cm até a linha da TV e o trecho de 85 cm ganha uma porta escondida no painel de madeira, que vai do chão ao teto e pega a TV. A sala perde 60 × 100 cm (uns 0,6 m²) e o corredor fica com 1,42 × 0,85 m.',
   recuoA: 'Opção B. A parede entre o quarto e a sala recua 60 cm, alinhada com a parede do banheiro, até a linha da varanda. A TV de 50" vai para a parede do banheiro, que segue verde, com os pufes embaixo, de frente para o sofá-cama Marad na parede do vizinho. A estante do computador vai para a parede menor, ao lado da porta escondida, no painel de madeira. Mesa oval e banco ficam perto da varanda, que é igual à da A2. A sala ganha 0,60 m² e o quarto perde o mesmo.',
 };
@@ -419,17 +419,17 @@ function geometry(id){
       });
       mov = mov.filter(function(f){ return f.k !== 'robot'; });                        // 17/12 (b): o robô sai da sala (pedido dele)
       mov.push(                                       // 17/12 (b): no lugar do ripado, armário baixo na altura de bancada (1,05), raso, do armário da cozinha até encostar no banco
-        {k:'divcab',x0:3.95,y0:1.40,x1:4.70,y1:1.87,h:1.05,oven:true,nm:'Armário baixo de 0,75 × 0,47, altura de bancada (1,05), virado pra cozinha: nicho do forno Britânia 36 L em cima (58 × 38) e porta embaixo; sobra 0,75 m de passagem para a cozinha'},   // 18/12: 8 cm mais fundo (era 0,39) pro forno de 37 cm de fundo caber com folga
-        {k:'bench',x0:3.95,y0:1.87,x1:4.40,y1:3.85,back:'x0',mat:'boucle',nm:'Canto alemão: banco na parede do banheiro, 1,98 m, do armário até perto da planta, ao lado da cadeira da cabeceira (assento a 0,47)'},   // 18/12: voltou a encostar no armário (o vão entre a cadeira da cabeceira e a parede ficou estranho) e sem o encosto lateral (quebrava a continuidade)
+        {k:'divcab',x0:3.95,y0:1.40,x1:4.70,y1:1.79,h:.95,face:true,nm:'Armário baixo de 0,75 × 0,39 a 0,95, portas pra cozinha; do lado da mesa, o encosto estofado do banco dobra a quina e cobre o armário, e o tampo de madeira segue em cima do encosto'},   // 18/12: banco + armário viram uma peça só em L (sem assento do lado curto); forno não vai aqui
+        {k:'bench',x0:3.95,y0:1.82,x1:4.40,y1:3.55,back:'x0',cap:true,mat:'boucle',nm:'Canto alemão: banco na parede do banheiro, 1,73 m, do armário até passar a ponta da mesa (assento a 0,47), tampo de madeira em cima do encosto'},
         // 18/12: o retorno de 30 cm do banco saiu (estreito demais) e o nicho também; o banco encurtou e na cabeceira, entre a mesa e o armário, entra mais uma cadeira de palhinha
-        {k:'palhinha',x0:4.445,y0:1.93,x1:4.915,y1:2.41,ang:Math.PI/2,nm:'Cadeira de palhinha 47 × 48 × 87 na cabeceira da mesa, entre a mesa e o armário'},
-        {k:'oval',cx:4.68,cy:3.08,rx:.38,ry:.60,h:.75,tulip:true,nm:'Mesa oval tulipa 1,20 × 0,76 (a mesma), o tampo passa por cima do banco'},
+
+        {k:'oval',cx:4.68,cy:2.62,rx:.38,ry:.60,h:.75,tulip:true,nm:'Mesa oval tulipa 1,20 × 0,76 (a mesma), encaixada na quina: a ponta fica a 0,20 do encosto do armário'},
         // 17/12 (g): cadeiras mais para dentro (eram cx 5,11, cy 2,70/3,30): o limite é o pé tulipa (base 0,48 × 0,64); abertas para as pontas da mesa, os pés passam ao lado da base e entram mais 8 cm
         // 17/12 (j): ele pediu bem guardadas, sem considerar o pé tulipa (é só exemplo): encosto encostado na borda do tampo
         // 18/12: todas as cadeiras da sala viram a de palhinha do link dele (Shopee): 47 × 48 × 87, assento a 0,50
-        {k:'palhinha',x0:4.59,y0:2.545,x1:5.07,y1:3.015,ang:Math.PI,nm:'Cadeira de palhinha 47 × 48 × 87 (assento redondo a 0,50, encosto oval de palhinha, madeira cerejeira, tecido verde-musgo), guardada embaixo da mesa'},
-        {k:'palhinha',x0:4.59,y0:3.145,x1:5.07,y1:3.615,ang:Math.PI,nm:'Cadeira de palhinha 47 × 48 × 87 (assento redondo a 0,50, encosto oval de palhinha, madeira cerejeira, tecido verde-musgo), guardada embaixo da mesa'},
-        {k:'pendant',type:'bar',cx:4.68,cy:3.08,len:.90,z:1.52,dir:'y'},
+        {k:'palhinha',x0:4.59,y0:2.085,x1:5.07,y1:2.555,ang:Math.PI,nm:'Cadeira de palhinha 47 × 48 × 87 (assento redondo a 0,50, encosto oval de palhinha, madeira cerejeira, tecido verde-musgo), guardada embaixo da mesa'},
+        {k:'palhinha',x0:4.59,y0:2.685,x1:5.07,y1:3.155,ang:Math.PI,nm:'Cadeira de palhinha 47 × 48 × 87 (assento redondo a 0,50, encosto oval de palhinha, madeira cerejeira, tecido verde-musgo), guardada embaixo da mesa'},
+        {k:'pendant',type:'bar',cx:4.68,cy:2.62,len:.90,z:1.52,dir:'y'},
         // 17/12 (c): muro inglês, Luna e mesinha saíram; na parede do vizinho entra a estante de madeira com tirantes dourados e LED (foto dele), a de baixo vira a mesa do computador
         // 17/12 (d): sem tirantes (presa direto na parede, mão-francesa escondida); a de baixo é retrátil: fica no tamanho das outras e puxa para virar mesa do computador; a poltroninha saiu, entra mais uma cadeira de mesa guardada no canto
         // 17/12 (k): sapateira abortada; tábua de baixo volta a 28 cm; tirantes dourados voltaram (pedido dele); no pedaço de parede entre a porta e a estante, espelho orgânico de corpo inteiro
@@ -536,7 +536,7 @@ function geometry(id){
     if (ov && sf && sf.y0 > ov.cy && !jb) gap(ov.cx,ov.cy+ov.ry, ov.cx,sf.y0); // mesa ↔ sofá
     if (jb){                                                            // A4 (17/12): passagens do jantar na parede do banheiro
       var dc = first('divcab'), ss = first('shoeseat'), ws = first('wshelf'), jc = mov.filter(function(f){ return (f.k === 'chair2' && f.cx < 6) || (f.k === 'palhinha' && f.x1 < 6); }).map(function(f){ return f.k === 'palhinha' ? {cx:(f.x0+f.x1)/2+.015, cy:(f.y0+f.y1)/2} : f; }), dcc = mov.filter(function(f){ return f.k === 'chair2' && f.cx > 6; })[0];
-      if (dc){ gap(dc.x1,1.62, 5.45,1.62); gap(4.30,ky, 4.30,dc.y0); var ovj = first('oval'); if (ovj) gap(ovj.cx,dc.y1, ovj.cx,ovj.cy-ovj.ry); }   // 18/12: armário ↔ ponta da mesa (lugar da cadeira da cabeceira)                  // armário baixo ↔ shaft (entrada da cozinha); pia ↔ armário baixo
+      if (dc){ gap(dc.x1,1.62, 5.45,1.62); gap(4.30,ky, 4.30,dc.y0); }                  // armário baixo ↔ shaft (entrada da cozinha); pia ↔ armário baixo
       if (ss){ gap((ss.x0+ss.x1)/2,1.75, (ss.x0+ss.x1)/2,ss.y0); if (jc.length) gap(jc[0].cx+.225,2.90, ss.x0,2.90); }   // porta ↔ assento da sapateira; encosto da cadeira de jantar ↔ ponta da sapateira
       if (ws && jc.length) gap(jc[jc.length-1].cx+.225,jc[jc.length-1].cy, ws.x0,jc[jc.length-1].cy);   // cadeira de jantar ↔ estante
       if (ov) gap(4.45,ov.cy+ov.ry, 4.45,4.95);                         // ponta da mesa ↔ quina da parede da TV (caminho do corredor)
@@ -1382,7 +1382,7 @@ function init3d(){
     box(gPaint, 6.86,6.384,6.95,6.39, .07,H, M.paintT, {cast:false});
     if (G.id === 'recuoA'){ box(gPaint, 3.95,1.75,3.956,4.10, .07,H, M.paintG, {cast:false}); box(gPaint, 4.55,5.95,4.556,7.50, .07,H, M.paintG, {cast:false}); box(gPaint, 3.95,5.944,4.55,5.95, .07,H, M.paintG, {cast:false}); }   // B: também a pontinha de parede entre a estante e a varanda
     else box(gPaint, 4.55,4.95,4.556,7.50, .07,H, M.paintG, {cast:false});
-    if (G.id === 'origCJ') box(gPaint, 3.95,2.43,3.956,3.73, .07,H, M.paintG, {cast:false});   // 18/12: faixa verde de 1,30 na parede do canto alemão, que sobe pro teto (referência dele)
+    if (G.id === 'origCJ') box(gPaint, 3.95,1.97,3.956,3.27, .07,H, M.paintG, {cast:false});   // 18/12: faixa verde de 1,30 na parede do canto alemão, que sobe pro teto (referência dele)
     if (G.id !== 'orig'){
       box(gPaint, 6.854,6.59,6.86,7.47, .07,1.70, M.paintT, {cast:false});
       var cg = new T.CircleGeometry(.44, 40, 0, Math.PI); cg.translate(0,-.22,0);
@@ -1570,8 +1570,8 @@ function init3d(){
     // 18/12: o rebaixo de gesso com fita de LED da sala saiu (pedido dele): teto liso; a luz da sala é o ventilador com LED
     if (G.id === 'origCJ'){                          // 18/12: a faixa verde do jantar sobe a parede e segue no teto até o meio da mesa, fechando num semicírculo
       var pOn = $('chk-paint').checked, pz = [];
-      pz.push(box(gNightCeil, 3.95,2.43,4.60,3.73, H-.004,H-.002, M.paintG, {cut:false, cast:false}));
-      var sc = new T.Mesh(new T.CircleGeometry(.65, 56, -Math.PI/2, Math.PI), M.paintG); sc.rotation.x = Math.PI/2; sc.position.set(4.60, H-.003, 3.08); gNightCeil.add(sc); pz.push(sc);
+      pz.push(box(gNightCeil, 3.95,1.97,4.60,3.27, H-.004,H-.002, M.paintG, {cut:false, cast:false}));
+      var sc = new T.Mesh(new T.CircleGeometry(.65, 56, -Math.PI/2, Math.PI), M.paintG); sc.rotation.x = Math.PI/2; sc.position.set(4.60, H-.003, 2.62); gNightCeil.add(sc); pz.push(sc);
       pz.forEach(function(m){ m.userData.paint = true; m.visible = pOn; });
     }
     [G.doors.filter(function(d){ return d.hidden; })[0] || {wx:3.95, open:true}].forEach(function(d){   // corredor: teto de madeira e fitas de LED como linhas de luz (no encontro das paredes com o teto e nas quatro quinas), com brilho curto em volta
@@ -2009,7 +2009,12 @@ function init3d(){
         box(gMov, f.x0,f.y0+.05,f.x1,f.y1, 0,.08, M.cabGap, {cast:false});
         box(gMov, f.x0,f.y0+.02,f.x1,f.y1, .08,f.h-.04, M.sage);
         for (i=1;i<dn;i++) box(gMov, f.x0+i*dw-.003,f.y0+.017,f.x0+i*dw+.003,f.y0+.02, .08,f.h-.04, M.cabGap, {cast:false});
-        box(gMov, f.x0,f.y0,f.x1,f.y1, f.h-.04,f.h, M.wood);
+        box(gMov, f.x0,f.y0,f.x1,f.y1+(f.face ? .03 : 0), f.h-.04,f.h, M.wood);
+        if (f.face){                               // 18/12: lado da mesa = continuação do banco: base de pedra até o assento e gomos estofados até o tampo
+          box(gMov, f.x0,f.y1,f.x1,f.y1+.03, 0,.47, M.stone);
+          var fn = Math.max(2, Math.round((f.x1-f.x0)/.14)), fw2 = (f.x1-f.x0)/fn;
+          for (i=0;i<fn;i++) box(gMov, f.x0+i*fw2+.003,f.y1,f.x0+(i+1)*fw2-.003,f.y1+.03, .47,f.h-.04, M.boucle, {cast:false});
+        }
         if (f.oven){                               // 18/12: nicho do forno Britânia BFE41P (53,5 × 33 × 37) virado pra cozinha
           var oc = (f.x0+f.x1)/2;
           box(gMov, f.x0+.01,f.y0+.005,f.x1-.01,f.y0+.021, .585,f.h-.04, M.cabGap, {cast:false});
@@ -2091,6 +2096,7 @@ function init3d(){
           else box(gMov, f.x0,f.y0+b0,f.x0+.09,f.y0+b1, .47,bh, um, {cast:false});
         }
         if (f.back2 === 'y0') box(gMov, f.x0,f.y0,f.x1-.09,f.y0+.09, .47,bh, um, {cast:false});   // canto do L
+        if (f.cap && f.back === 'x0') box(gMov, f.x0,f.y0,f.x0+.10,f.y1, bh,bh+.03, M.wood);   // 18/12: tampo de madeira em cima do encosto, emendando no do armário
         if (f.pillows && f.back === 'x1'){
           box(gMov, f.x1-.22,f.y0+.06,f.x1-.10,f.y0+.42, .47,.80, M.boucle);
           box(gMov, f.x1-.21,f.y1-.40,f.x1-.10,f.y1-.08, .47,.76, M.terra);
