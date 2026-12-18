@@ -437,6 +437,7 @@ function geometry(id){
         {k:'rrug',cx:6.55,cy:3.30,r:.40,nm:'Tapete redondo de juta Ø 0,80 com borda terracota, embaixo do jarro'},   // 17/12 (n): tapete embaixo do jarro, jarro colado no espelho
         {k:'omirror',x0:6.92,y0:2.62,x1:6.95,y1:3.36,z0:.10,z1:1.94,rim:.035,nm:'Espelho orgânico de corpo inteiro 0,74 × 1,84, moldura de madeira clara de 3,5 cm, entre a porta e a estante, fora do giro da porta'},
         {k:'palhinha',x0:6.38,y0:3.815,x1:6.86,y1:4.285,ang:0,nm:'Cadeira de palhinha 47 × 48 × 87 (assento redondo a 0,50, encosto oval de palhinha, madeira cerejeira, tecido verde-musgo), na mesa do computador do lado do sofá'},   // 18/12: era a Carina (couro verde)
+        {k:'fan',cx:5.40,cy:5.35,r:.535,nm:'Ventilador de teto com luz, pás retráteis transparentes: Ø 1,07 aberto, corpo Ø 0,48, desce 0,52 (fica a 1,98 do chão)'},   // 18/12: no lugar do plafon da sala da TV
         {k:'plant',cx:6.80,cy:4.56,r:.13,h:1.55,nm:'Oliveira no vaso, entre a estante e o sofá'}
       );
       mov = mov.filter(function(f){ return f.k !== 'green'; });
@@ -628,7 +629,7 @@ var G = geometry('origC');
 
 /* ---------- medidas dos móveis: [nome, altura, altura do rótulo no 3D] ---------- */
 var KIND = {sofa:['Sofá-cama (assento a 0,46)',.66], bench:['Banco (assento a 0,47)',null], oval:['Mesa oval',null], table:['Mesa',.76], chair:['Cadeira (assento a 0,50)',.85],
-  london:['Cadeira London',.83], divcab:['Armário baixo (altura de bancada)',1.05], omirror:['Espelho orgânico',1.92], carina:['Cadeira Carina',.82], palhinha:['Cadeira',.87], rrug:['Tapete redondo',0], ripvaz:['Ripado vazado',2.60], shoeseat:['Sapateira com assento',.48], wshelf:['Estante com mesa do computador',1.75], bchair:['Poltroninha bouclê bege',.70], stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], luna:['Poltrona Luna (assento a 0,42)',.75], lunapuff:['Puff Luna',.515], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], olchair:['Cadeira estofada verde-oliva (assento a 0,50)',.80], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
+  london:['Cadeira London',.83], divcab:['Armário baixo (altura de bancada)',1.05], omirror:['Espelho orgânico',1.92], carina:['Cadeira Carina',.82], palhinha:['Cadeira',.87], rrug:['Tapete redondo',0], fan:['Ventilador',.52,1.80], ripvaz:['Ripado vazado',2.60], shoeseat:['Sapateira com assento',.48], wshelf:['Estante com mesa do computador',1.75], bchair:['Poltroninha bouclê bege',.70], stool:['Banqueta (assento a 0,75)',null], bar:['Bancada divisória com forno',null], kcab:['Armário da cozinha (parede do banheiro)',1.05,1.3], pent:['Penteadeira',.75,1.25], pouf:['Pufe',.42], luna:['Poltrona Luna (assento a 0,42)',.75], lunapuff:['Puff Luna',.515], leo:['Poltrona Leo Stof (assento a 0,36)',.68], ott:['Pufe (apoio de pés)',.42], chair2:['Cadeira de encosto de madeira (assento a 0,47)',.80], swing:['Cadeira suspensa de lona (barra a 1,10)',1.10,1.65], armchair:['Poltrona Mona (assento a 0,45)',.90], tub:['Poltrona concha de veludo (assento a 0,45)',.82], achair:['Poltrona de braço em A (0,56 × 0,53)',.85], olchair:['Cadeira estofada verde-oliva (assento a 0,50)',.80], ac:['Ar-condicionado split (0,80 × 0,29, a 2,12 do piso)',0,2.6], tv:['TV 43" (0,97 × 0,56)',0,1.8], desk:['Estante: prateleira-mesa',.75,1.05], gourmet:['Aparador do café (aberto)',.90],
   rack:['Aparador suspenso da TV',.62,1.0], ripado:['Ripado',2.5,2.2], coffee:['Mesa de centro',.32], ovcoffee:['Mesa de centro oval',.38], cafebar:['Bancada do café',.95,2.20], bstool:['Banqueta',.66], costela:['Poltrona costela com puff (linho bege)',.90], cpuff:['Puff da costela',.40], petbed:['Caminha da cachorra',.20], shoebench:['Sapateira com assento',.61], rtable:['Mesa de jantar',.75], sidet:['Mesinha de apoio',.50], round:['Mesa redonda',null], fridge:['Geladeira',1.86,2.05], washer:['Lava e seca Electrolux LSB12',.85], robot:['Robô KaBuM! K800 Pro na base',.27,.55], afryer:['Airfryer Philco PAF65 6,5 L',.313,.62],
   bed:['Cama',.50], wardrobe:['Guarda-roupa',2.40,2.2], rug:['Tapete',0], hang:['Prateleiras suspensas',0,2.25], kitchen:['Bancada da cozinha (pedra)',.90,1.15], tank:['Tanque',null,1.15], dish:['Lava-louças Electrolux LS08E inox',.609,.70]};
 var dimAll = false, dimOn = {};
@@ -696,6 +697,7 @@ function drawPlan(){
   if (showFurn2d) G.mov.forEach(function(f){
     if (f.k === 'pendant' || f.k === 'rug' || f.k === 'hang' || f.k === 'panels' || f.k === 'green' || f.k === 'bigart') return;
     if (f.k === 'ac'){ o += R(f,'p-thin'); return; }
+    if (f.k === 'fan'){ o += '<circle class="p-thin" cx="'+f.cx*S+'" cy="'+f.cy*S+'" r="'+f.r*S+'"/><circle class="p-thin" cx="'+f.cx*S+'" cy="'+f.cy*S+'" r="'+.24*S+'"/>'; return; }
     if (f.rx) o += '<ellipse class="p-mov" cx="'+f.cx*S+'" cy="'+f.cy*S+'" rx="'+f.rx*S+'" ry="'+f.ry*S+'"/>';
     else if (f.cx !== undefined) o += '<circle class="p-mov" cx="'+f.cx*S+'" cy="'+f.cy*S+'" r="'+f.r*S+'"/>';
     else o += R(f,'p-mov');
@@ -1190,6 +1192,7 @@ function init3d(){
   var boxes = [], blockers = [], ceilMeshes = [], lamps = [], WOODM = [2.6, .65];
   var gShell = new T.Group(), gFix = new T.Group(), gMov = new T.Group(), gCeil = new T.Group(), gLab = new T.Group(),
       gCtx = new T.Group(), gSky = new T.Group(), gLamp = new T.Group(), gPaint = new T.Group(), gDim = new T.Group(), gGap = new T.Group(), gStone = new T.Group(), gNight = new T.Group(), gNightCeil = new T.Group(), ceilBand = null, ceilGreen = null;
+  var salaLamp;
   scene.add(gShell, gFix, gMov, gCeil, gLab, gCtx, gSky, gLamp, gPaint, gDim, gGap, gStone, gNight, gNightCeil);
 
   function box(g, x0,y0,x1,y1, z0,z1, m, opt){
@@ -1292,8 +1295,9 @@ function init3d(){
     var sh = new T.Shape(); FOOT.forEach(function(p,i){ if (i) sh.lineTo(p[0],-p[1]); else sh.moveTo(p[0],-p[1]); });
     var fl = new T.Mesh(new T.ShapeGeometry(sh), M.floor); fl.rotation.x = -Math.PI/2; fl.position.y = .003; fl.receiveShadow = true; gShell.add(fl);
     [[1.2,3.35,.42],[2.85,6.3,.40],[5.45,3.1,.42,1],[5.6,5.1,.34,1],[3.6,.85,.36,1],[.8,.9,.26],[3.2,2.9,.26],[5.75,6.75,.26,1]].forEach(function(p){
-      cyl(gLamp, p[0], p[1], .13, H-.03, H, M.lamp, {cast:false});
+      var lc = cyl(gLamp, p[0], p[1], .13, H-.03, H, M.lamp, {cast:false});
       var pl = new T.PointLight(0xffecd2, p[2], 6.5, 2); pl.position.set(p[0], H-.12, p[1]); pl.userData.base = p[2]; gLamp.add(pl); lamps.push(pl);
+      if (p[0] === 5.6 && p[1] === 5.1) salaLamp = {cyl:lc, pl:pl};   // 18/12: na A4 o ventilador com luz toma o lugar deste plafon
       if (p[3]){ pl.castShadow = true; pl.shadow.mapSize.set(1024,1024); pl.shadow.bias = -.004; pl.shadow.normalBias = .035; pl.shadow.camera.near = .1; pl.shadow.camera.far = 7; pl.shadow.radius = 2; }
     });
   })();
@@ -1562,37 +1566,13 @@ function init3d(){
   }
   function buildNight(){
     clear(gNight); clear(gNightCeil);
-    // sala: rebaixo de gesso de 8 cm no contorno (z 2,42), com fita de LED na borda de dentro clareando o teto do meio
-    var z0 = H-.08, o = {x0:4.35, y0:2.10, x1:6.55, y1:5.60}, wy = G.id === 'recuoA' ? 5.95 : G.recuo ? 5.60 : 4.95;   // B: o rebaixo da parede da TV vai até o fim do painel de madeira
-    [[3.95,1.75,6.95,o.y0], [o.x1,o.y0,6.95,o.y1], [4.55,o.y1,6.95,6.00], [3.95,o.y0,o.x0,wy]].forEach(function(r){
-      var b = box(gNightCeil, r[0],r[1],r[2],r[3], z0,H, M.ceil, {cut:false, cast:false}); b.userData.band = true;
-    });
-    if (G.id === 'origCJ'){                          // 18/12: a faixa verde do jantar continua no teto: embaixo do rebaixo, na borda dele e no teto até o meio da mesa, fechando num semicírculo
+    // 18/12: o rebaixo de gesso com fita de LED da sala saiu (pedido dele): teto liso; a luz da sala é o ventilador com LED
+    if (G.id === 'origCJ'){                          // 18/12: a faixa verde do jantar sobe a parede e segue no teto até o meio da mesa, fechando num semicírculo
       var pOn = $('chk-paint').checked, pz = [];
-      pz.push(box(gNightCeil, 3.95,2.35,4.35,3.65, z0-.003,z0-.001, M.paintG, {cut:false, cast:false}));
-      pz.push(box(gNightCeil, 4.351,2.35,4.354,3.65, z0,H, M.paintG, {cut:false, cast:false}));
-      pz.push(box(gNightCeil, 4.35,2.35,4.60,3.65, H-.004,H-.002, M.paintG, {cut:false, cast:false}));
+      pz.push(box(gNightCeil, 3.95,2.35,4.60,3.65, H-.004,H-.002, M.paintG, {cut:false, cast:false}));
       var sc = new T.Mesh(new T.CircleGeometry(.65, 56, -Math.PI/2, Math.PI), M.paintG); sc.rotation.x = Math.PI/2; sc.position.set(4.60, H-.003, 3.00); gNightCeil.add(sc); pz.push(sc);
       pz.forEach(function(m){ m.userData.paint = true; m.visible = pOn; });
     }
-    var e = .012, lz = z0+.004, ww = .70;
-    [[o.x0,o.y0,o.x1,o.y0,0,1], [o.x0,o.y1,o.x1,o.y1,0,-1], [o.x0,o.y0,o.x0,wy,1,0], [o.x1,o.y0,o.x1,o.y1,-1,0]].forEach(function(q){
-      var hz = q[1] === q[3];
-      box(gNightCeil, hz ? q[0] : q[0]-e*q[4]-.006, hz ? q[1]-e*q[5]-.006 : q[1], hz ? q[2] : q[0]-e*q[4]+.006, hz ? q[1]-e*q[5]+.006 : q[3], lz,lz+.012, M.ledN, {cut:false, cast:false});
-      wash(gNightCeil, [q[0],q[1],H-.002], [q[2],q[3],H-.002], [q[0]+q[4]*ww,q[1]+q[5]*ww,H-.002], [q[2]+q[4]*ww,q[3]+q[5]*ww,H-.002]);
-      var n = Math.max(1, Math.round(Math.hypot(q[2]-q[0], q[3]-q[1])/1.6)), i;
-      for (i=0;i<n;i++){ var t = (i+.5)/n; ledLight(gNight, q[0]+(q[2]-q[0])*t + q[4]*.25, q[1]+(q[3]-q[1])*t + q[5]*.25, H-.12, .30, 2.6); }
-    });
-    if (G.id === 'recuoA') G.doors.forEach(function(d){ if (!d.hidden) return;   // B: a madeira da parede dobra para o rebaixo do teto (0,40 m), ripada em cima do ripado e lisa em cima do painel da estante
-      var cx1 = o.x0, zr = z0, pt = .045, k;
-      box(gNightCeil, d.fx,d.py[0],cx1,4.95, zr-.022,zr-.001, M.woodDark, {cut:false, cast:false});
-      box(gNightCeil, d.fx,4.95,cx1,d.py[1], zr-.022,zr-.001, M.wood, {cut:false, cast:false});
-      for (k=-4;k<=17;k++){
-        var s0 = Math.max(d.py[0], d.ya+k*pt+.0075), s1 = Math.min(4.95, d.ya+k*pt+.0375); if (s1-s0 < .012) continue;
-        box(gNightCeil, d.fx+.022,s0,cx1,s1, zr-.040,zr-.022, M.wood, {cut:false, cast:false});
-      }
-      box(gNightCeil, cx1-.001,d.py[0],cx1+.001,d.py[1], zr-.040,zr, M.wood, {cut:false, cast:false});   // borda do rebaixo encabeçada em madeira
-    });
     [G.doors.filter(function(d){ return d.hidden; })[0] || {wx:3.95, open:true}].forEach(function(d){   // corredor: teto de madeira e fitas de LED como linhas de luz (no encontro das paredes com o teto e nas quatro quinas), com brilho curto em volta
       var a0 = 2.98+.015, a1 = d.open ? 3.95 : d.wx-.015, b0 = 4.10+.015, b1 = 4.95-.015, zt = H-.012, w = .02, p = .004;
       box(gNightCeil, 2.98,4.10,d.open ? 4.55 : d.wx,4.95, H-.012,H-.001, M.wood, {cut:false, cast:false});
@@ -1809,6 +1789,7 @@ function init3d(){
     });
   }
   function buildFurniture(){
+    if (salaLamp){ salaLamp.cyl.scale.setScalar(1); salaLamp.pl.position.set(5.6, H-.12, 5.1); }
     G.mov.forEach(function(f){
       var i, n, w, cx, cy;
       if (f.x0 !== undefined && f.y0 !== undefined && f.k !== 'rug' && f.k !== 'hang' && f.k !== 'tv' && f.k !== 'rack' && f.k !== 'ac') blob(gMov, f.x0,f.y0,f.x1,f.y1);
@@ -2751,6 +2732,26 @@ function init3d(){
         var mx = (f.x0+f.x1)/2, my = (f.y0+f.y1)/2;
         cyl(gMov, mx+.02, my+.14, .055, ch, ch+.15, M.dark, {r2:.035, seg:18});                       // vaso preto
         box(gMov, mx-.12,my-.22,mx+.08,my-.04, ch,ch+.022, M.linen, {cast:false}); box(gMov, mx-.11,my-.21,mx+.07,my-.05, ch+.022,ch+.040, M.terra, {cast:false});   // dois livros
+      }
+      else if (f.k==='fan'){                       // 18/12: ventilador de teto com luz (foto dele): canopla Ø 15, haste, corpo branco Ø 48 com difusor de LED e 3 pás retráteis de acrílico transparente, Ø 1,07 aberto
+        var fw = M.fanW || (M.fanW = std({color:0xf3f1ec, roughness:.45, env:.4})),
+            fa = M.fanA || (M.fanA = new T.MeshPhysicalMaterial({color:0xe8eef2, roughness:.08, metalness:0, transparent:true, opacity:.32, side:T.DoubleSide, depthWrite:false})),
+            fl = M.fanL || (M.fanL = new T.MeshBasicMaterial({color:0xfff3dc}));
+        var fz = H-.52, fx = f.cx, fy = f.cy;
+        cyl(gMov, fx,fy, .075, H-.06, H, fw, {r2:.06, cast:false});                 // canopla
+        cyl(gMov, fx,fy, .012, H-.30, H-.06, fw);                                     // haste
+        cyl(gMov, fx,fy, .045, fz+.13, H-.29, fw, {r2:.02});                          // motor
+        cyl(gMov, fx,fy, .23, fz+.085, fz+.13, fw, {r2:.24, seg:48});                 // corpo de cima
+        cyl(gMov, fx,fy, .24, fz+.075, fz+.085, fl, {seg:48, cast:false});            // fresta de luz entre os anéis
+        cyl(gMov, fx,fy, .235, fz+.015, fz+.075, fw, {seg:48});                       // anel de baixo
+        cyl(gMov, fx,fy, .215, fz, fz+.015, fl, {seg:48, cast:false});                // difusor de LED
+        var bs = new T.Shape(); bs.moveTo(.21,-.035); bs.quadraticCurveTo(.40,-.05, .535,.005); bs.quadraticCurveTo(.54,.045, .50,.055); bs.quadraticCurveTo(.36,.05, .21,.045); bs.lineTo(.21,-.035);
+        var bg = new T.ShapeGeometry(bs, 16);
+        for (var fb=0; fb<3; fb++){
+          var bl = new T.Mesh(bg, fa); bl.rotation.x = -Math.PI/2; bl.rotation.z = .06; bl.renderOrder = 3;
+          var bp = new T.Group(); bp.add(bl); bp.rotation.y = fb*2*Math.PI/3 + .4; bp.position.set(fx, fz+.115, fy); gMov.add(bp);
+        }
+        if (salaLamp){ salaLamp.cyl.scale.setScalar(.0001); salaLamp.pl.position.set(fx, fz-.05, fy); }
       }
       else if (f.k==='rrug'){                      // 17/12: tapete redondo de juta com borda terracota
         if (!M.jute) M.jute = std({color:0xcdb289, map:TX.linen, roughness:1, env:.1});
