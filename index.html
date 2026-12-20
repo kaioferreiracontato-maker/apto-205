@@ -442,6 +442,10 @@ function geometry(id){
         {k:'fan',cx:5.40,cy:5.35,r:.535,nm:'Ventilador de teto com luz, pás retráteis transparentes: Ø 1,07 aberto, corpo Ø 0,48, desce 0,52 (fica a 1,98 do chão)'},   // 18/12: no lugar do plafon da sala da TV
         {k:'plant',cx:6.80,cy:4.56,r:.13,h:1.55,nm:'Oliveira no vaso, entre a estante e o sofá'}
       );
+      mov.forEach(function(f){                       // 20/12: na varanda, a costela vira a Costela Slim da Abra Cadabra (sarja verde-oliva, MadeiraMadeira 589893693), no mesmo lugar
+        if (f.k === 'costela'){ f.slim = true; f.x0 = 6.03; f.x1 = 6.95; f.y0 = 6.79; f.y1 = 7.45; f.nm = 'Poltrona Costela Slim (Abra Cadabra), sarja verde-oliva com costelas de madeira e pés de aço preto, ~66 × 92 × 93, encostada na parede do vizinho logo depois do sofá, de lado para a vista'; }
+        if (f.k === 'cpuff'){ f.slim = true; f.x0 = 5.49; f.x1 = 6.03; f.y0 = 6.79; f.y1 = 7.45; f.nm = 'Puff da Costela Slim, sarja verde-oliva, ~66 × 54 × 39'; }
+      });
       mov = mov.filter(function(f){ return f.k !== 'green'; });
     }
   } else {
@@ -2411,6 +2415,45 @@ function init3d(){
           var bd = new T.Mesh(new T.SphereGeometry(.022, 10, 8), M.gold); bd.scale.set(.7, .8, 1.5); bd.position.set(ox2, 1.405+k*.03, y); gMov.add(bd);
         });
         glow(f.xw-.35, (qa+qb+.70)/2, 1.45, .16, 2.6);
+      }
+      else if (f.k==='cslim' || f.k==='cslimp' || f.slim){    // 20/12: Costela Slim (Abra Cadabra, sarja verde-oliva): almofadão capitonê sobre costelas de madeira curvada, espinha e pés finos de aço preto; frente para x0
+        if (!M.olive) M.olive = std({color:0x3c3f2b, roughness:.95, env:.10}); if (!M.cinR) M.cinR = std({color:0x7c3d20, roughness:.5, env:.35});
+        if (!M.cinR) M.cinW = std({color:0x9a5a32, roughness:.55, env:.35});
+        var sx0 = f.x0, sxd = f.x1-f.x0, sy0 = f.y0, sy1 = f.y1, syc = (sy0+sy1)/2, sW = sy1-sy0, isP = f.k === 'cslimp' || f.k === 'cpuff';
+        var cush = function(g, cx, cy, w, d, z0, t, bv, m){
+          var a = w/2-bv, b = d/2-bv, rc = Math.min(a, b, .06), sh = new T.Shape();
+          sh.moveTo(-a+rc,-b); sh.lineTo(a-rc,-b); sh.quadraticCurveTo(a,-b, a,-b+rc); sh.lineTo(a,b-rc); sh.quadraticCurveTo(a,b, a-rc,b);
+          sh.lineTo(-a+rc,b); sh.quadraticCurveTo(-a,b, -a,b-rc); sh.lineTo(-a,-b+rc); sh.quadraticCurveTo(-a,-b, -a+rc,-b);
+          var me = new T.Mesh(new T.ExtrudeGeometry(sh, {depth:Math.max(.01, t-2*bv), bevelEnabled:true, bevelSize:bv, bevelThickness:bv, bevelSegments:5, curveSegments:10}), m);
+          me.rotation.x = -Math.PI/2; me.position.set(cx, z0+bv, cy); me.castShadow = true; me.receiveShadow = true; g.add(me); return me;
+        };
+        var ribS = function(u, zb, zt){                                                    // costela do assento: faixa de madeira por baixo e subindo nas laterais
+          box(gMov, sx0+u-.035,sy0+.01,sx0+u+.035,sy1-.01, zb,zb+.02, M.cinR);
+          box(gMov, sx0+u-.035,sy0-.006,sx0+u+.035,sy0+.010, zb,zt, M.cinR); box(gMov, sx0+u-.035,sy1-.010,sx0+u+.035,sy1+.006, zb,zt, M.cinR);
+        };
+        var tB = function(cx, cy, z){ var bt = new T.Mesh(new T.SphereGeometry(.011, 8, 6), M.olive); bt.position.set(cx, z, cy); gMov.add(bt); };
+        if (isP){
+          cush(gMov, sx0+sxd/2, syc, sxd-.04, sW-.04, .22, .17, .06, M.olive);
+          [.12, sxd/2, sxd-.12].forEach(function(u){ ribS(u, .195, .33); });
+          [-.12,.12].forEach(function(k){ rod(gMov, sx0+.05,syc+k,.19, sx0+sxd-.05,syc+k,.19, .011, M.dark, {seg:8}); });
+          [[.14,.03],[sxd-.14,sxd-.03]].forEach(function(q){ [-1,1].forEach(function(k){ rod(gMov, sx0+q[0],syc+k*.10,.19, sx0+q[1],syc+k*.26,0, .010, M.dark, {seg:8}); }); });
+          [[sxd*.35,-.11],[sxd*.35,.11],[sxd*.65,-.11],[sxd*.65,.11]].forEach(function(q){ tB(sx0+q[0], syc+q[1], .392); });
+        } else {
+          cush(gMov, sx0+.30, syc, .56, sW-.04, .24, .17, .06, M.olive);                   // assento
+          var sbg = new T.Group(); sbg.position.set(sx0+.60, .36, syc); sbg.rotation.z = -.50; gMov.add(sbg);   // encosto reclinado
+          cush(sbg, 0, 0, .16, sW-.04, 0, .62, .06, M.olive);
+          [.08, .25, .42, .58].forEach(function(h){                                        // costelas do encosto, por trás e nas laterais
+            box(sbg, .08,-sW/2+.01,.10,sW/2-.01, h-.035,h+.035, M.cinR);
+            box(sbg, -.08,-sW/2-.006,.10,-sW/2+.010, h-.035,h+.035, M.cinR); box(sbg, -.08,sW/2-.010,.10,sW/2+.006, h-.035,h+.035, M.cinR);
+          });
+          [.12, .30, .48].forEach(function(u){ ribS(u, .215, .36); });
+          [-.12,.12].forEach(function(k){                                                   // espinha de aço: por baixo do assento e atrás do encosto
+            var cv = new T.CatmullRomCurve3([[.06,.21],[.30,.195],[.56,.225],[.70,.33],[.80,.50],[.92,.74]].map(function(p){ return new T.Vector3(sx0+p[0], p[1], syc+k); }));
+            var me = new T.Mesh(new T.TubeGeometry(cv, 40, .011, 8, false), M.dark); me.castShadow = true; gMov.add(me);
+          });
+          [[.20,.04,.205],[.60,.80,.25]].forEach(function(q){ [-1,1].forEach(function(k){ rod(gMov, sx0+q[0],syc+k*.10,q[2], sx0+q[1],syc+k*.27,0, .010, M.dark, {seg:8}); }); });
+          [[.16,-.13],[.16,.13],[.38,-.13],[.38,.13]].forEach(function(q){ tB(sx0+q[0], syc+q[1], .412); });
+        }
       }
       else if (f.k==='costela'){                   // poltrona costela (17/12, redesenhada): laterais de madeira em curva contínua (pé, braço, pé de trás), encosto reclinado de costelas curvas, almofadas fofas de cantos arredondados e rolo de cabeça; frente para x0, encosto na parede de x1
         if (!M.linB) M.linB = std({color:0xcdbfa4, roughness:.95, env:.15});
