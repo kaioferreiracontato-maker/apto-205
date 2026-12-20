@@ -442,6 +442,8 @@ function geometry(id){
         {k:'fan',cx:5.40,cy:5.35,r:.535,nm:'Ventilador de teto com luz, pás retráteis transparentes: Ø 1,07 aberto, corpo Ø 0,48, desce 0,52 (fica a 1,98 do chão)'},   // 18/12: no lugar do plafon da sala da TV
         {k:'plant',cx:6.80,cy:4.56,r:.13,h:1.55,nm:'Oliveira no vaso, entre a estante e o sofá'}
       );
+      mov = mov.filter(function(f){ return !(f.k === 'palhinha' && f.x0 === 6.38); });   // 20/12 (b): sai a cadeira da mesa do home office
+      mov.forEach(function(f){ if (f.k === 'wshelf'){ f.deco = true; f.nm = 'Estante de madeira 1,00 m, pontas arredondadas, tirante dourado só do lado do sofá, LED embaixo: três tábuas de 28 cm a 0,73, 1,18 e 1,64; sem cadeira e sem computador, a de baixo com livros, vasinho de planta, luminária e um quadrinho encostado'; } });   // e o computador vira decoração
       mov.forEach(function(f){                       // 20/12: na varanda, a costela vira a Costela Slim da Abra Cadabra (sarja verde-oliva, MadeiraMadeira 589893693), no mesmo lugar
         if (f.k === 'costela'){ f.slim = true; f.x0 = 6.03; f.x1 = 6.95; f.y0 = 6.79; f.y1 = 7.45; f.nm = 'Poltrona Costela Slim (Abra Cadabra), sarja verde-oliva com costelas de madeira e pés de aço preto, ~66 × 92 × 93, encostada na parede do vizinho logo depois do sofá, de lado para a vista'; }
         if (f.k === 'cpuff'){ f.slim = true; f.x0 = 5.49; f.x1 = 6.03; f.y0 = 6.79; f.y1 = 7.45; f.nm = 'Puff da Costela Slim, sarja verde-oliva, ~66 × 54 × 39'; }
@@ -1989,7 +1991,11 @@ function init3d(){
             pl.position.set(jx+ax*ln*.95, jz-.02+ln*.95, jy+ay*ln*.95); pl.rotation.set(ay*1.2, 0, -ax*1.2); gMov.add(pl);
           });
         }
-        box(gMov, wx-.25,f.y0+.47,wx-.04,f.y0+.79, .775,.79, M.dark, {cast:false});
+        if (f.deco){                                  // 20/12: sem o computador; na tábua de baixo, pilha de livros com vasinho de planta e um quadrinho encostado na parede
+          box(gMov, wx-.22,f.y0+.46,wx-.05,f.y0+.71, .775,.805, M.white); box(gMov, wx-.20,f.y0+.48,wx-.07,f.y0+.69, .805,.83, M.oak); box(gMov, wx-.21,f.y0+.47,wx-.06,f.y0+.70, .83,.85, M.vase);
+          cyl(gMov, wx-.135, f.y0+.585, .045, .85,.95, M.white, {r2:.035, seg:14}); plant(gMov, wx-.135, f.y0+.585, .95, .035, .14);
+          var qf = box(gMov, wx-.035,f.y0+.76,wx-.015,f.y0+.98, .775,1.05, M.oak); qf.rotation.z = 0; box(gMov, wx-.037,f.y0+.78,wx-.033,f.y0+.96, .80,1.03, M.white, {cast:false});
+        } else box(gMov, wx-.25,f.y0+.47,wx-.04,f.y0+.79, .775,.79, M.dark, {cast:false});
         cyl(gMov, wx-.12, f.y0+.20, .06, .775,.79, M.brass, {seg:14}); cyl(gMov, wx-.12, f.y0+.20, .006, .79,1.05, M.brass, {seg:6}); cyl(gMov, wx-.12, f.y0+.20, .07, 1.0,1.08, M.white, {r2:.04, seg:16, cast:false});
         box(gMov, wx-.20,f.y0+.12,wx-.04,f.y0+.32, 1.225,1.285, M.white); box(gMov, wx-.04-.01,f.y0+.36,wx-.02,f.y0+.66, 1.225,1.52, M.dark); box(gMov, wx-.045,f.y0+.39,wx-.03,f.y0+.63, 1.25,1.49, M.white, {cast:false});
         cyl(gMov, wx-.14, f.y1-.32, .05, 1.225,1.50, M.vase, {seg:14}); cyl(gMov, wx-.12, f.y1-.21, .04, 1.225,1.42, M.vase, {seg:14});
