@@ -393,7 +393,7 @@ function geometry(id){
       var oi = 0;
       mov.forEach(function(f){
         if (f.k === 'rack'){ f.noAp = true; f.x1 = f.x0+.15; f.y1 = 6.22; f.nm = 'TV na parede com estantezinha de 15 cm embaixo (a 0,55), da quina do corredor até o café, e prateleira alta em cima'; }
-        if (f.k === 'sofa'){ f.x0 = f.x1-.80; f.y0 = sy+.15; f.y1 = sy+1.95; f.law = true; f.nm = 'Sofá Law (Tok&Stok) nozes/musgo, em 1,80 × 0,80: braços retos, 2 almofadas de assento e 2 de encosto soltas, base e pés de madeira, assento a 0,49'; }   // 21/12: modelo Law (link dele; o original é 2,08 × 0,90), no tamanho que ele pediu   // 17/12: era 2,10 × 0,88 (pedido dele)
+        if (f.k === 'sofa'){ f.x0 = f.x1-.80; f.y0 = sy+.15; f.y1 = sy+1.95; f.law = true; f.nm = 'Sofá Law (Tok&Stok) nozes/musgo, em 1,80 × 0,80: braços retos, 2 almofadas de assento e 2 de encosto soltas, base e pés de madeira, assento a 0,49; com manta terracota de tricô com franja no braço e 2 almofadas cruas 45 × 45'; }   // 21/12: modelo Law (link dele; o original é 2,08 × 0,90), no tamanho que ele pediu   // 17/12: era 2,10 × 0,88 (pedido dele)
         if (f.k === 'rug'){ f.x0 = 4.56; f.x1 = 6.85; f.y0 = sy+.15; f.y1 = sy+1.95; }   // 17/12 (3): do comprimento inteiro do sofá, da parede da TV até a do sofá   // 17/12 (3): do comprimento inteiro do sofá (2,10), da parede da TV até a do sofá; a ponta passa por baixo do móvel do café e dos pufes   // 17/12 (2): tapete da parede da TV até a parede do sofá, 2,30 × 1,80; termina antes do móvel do café
         if (f.k === 'gourmet') f.ott = true;
         if (f.k === 'ott'){ var oy = [6.36, 6.96][oi++]; f.x0 = 4.57; f.x1 = 4.93; f.y0 = oy; f.y1 = oy+.38; f.nm = 'Pufe guardado embaixo do móvel do café'; }
@@ -706,7 +706,7 @@ function dimsOf(f){
   else if (f.k === 'stool') h = (f.h || .66) + .345; else if (f.k === 'bar') h = f.h || 1.01; else if (f.k === 'kcab') h = f.h;
   var plan = (f.cx !== undefined && !f.rx) ? 'Ø ' + f2(a) : f2(a) + ' × ' + f2(b);
   if (f.k === 'kitchen' && kitForm !== 'reta'){ plan = 'L de ' + f2(f.x1-LEG.x0) + ' × ' + f2(LEG.y1); x = 2.12; y = .16; }
-  var sh = K[0].replace(/\s*\(.*?\)/g, '').split(' ')[0];   // 17/12: rótulo só com uma palavra (Cadeira, Estante, Mesa...), sem descrição
+  var sh = K[0].replace(/\s*\(.*?\)/g, '').split(' ')[0];  if (f.law) sh = 'Sofá';   // 17/12: rótulo só com uma palavra (Cadeira, Estante, Mesa...), sem descrição
   return {name: f.nm || K[0], short: sh, x:x, y:y, plan:plan, txt: plan + (h ? ' × ' + f2(h) : ''), top: K[2] || ((h || .2) + .25)};
 }
 function drawDims(){ dimItems().forEach(function(f,i){ dimOn[i] = dimAll; }); }
@@ -1951,18 +1951,73 @@ function init3d(){
           rod(gMov, fx,fy,.44, fx,fy,.50, .013, M.honey, {seg:8, recv:false});
         });
       }
-      else if (f.k==='sofa' && f.law){             // 21/12: sofá Law da Tok&Stok (nozes/musgo): braços retos largos, base de madeira com pés palito, almofadas soltas
-        if (!M.musgo) M.musgo = std({color:0x535a36, map:TX.linen, roughness:.95, env:.15});
+      else if (f.k==='sofa' && f.law){             // 21/12: sofá Law da Tok&Stok (nozes/musgo). 21/12 (b): encosto mais fino e almofadas fofas de verdade (bojudas, cantos caídos), tecidos com textura
+        if (!TX.weave) TX.weave = tex(256, 256, function(g,w,h){                                  // tramado de algodão: fio cruzado miúdo
+          g.fillStyle = '#e9e6df'; g.fillRect(0,0,w,h);
+          for (var k=0;k<w;k+=3){ g.fillStyle = 'rgba(60,55,45,' + (.05+rnd()*.07) + ')'; g.fillRect(k,0,1,h); g.fillStyle = 'rgba(255,255,255,' + (.05+rnd()*.08) + ')'; g.fillRect(0,k,w,1); }
+          speck(g,w,h,3000,['rgba(255,255,255,.18)','rgba(70,60,45,.12)'],1,2);
+        }, [5,5]);
+        if (!TX.knit) TX.knit = tex(256, 256, function(g,w,h){                                   // tricô grosso da manta: pontos em V e xadrez em relevo (foto dele)
+          g.fillStyle = '#d9d2c8'; g.fillRect(0,0,w,h);
+          for (var yy=0; yy<h; yy+=8) for (var xx=0; xx<w; xx+=8){ var sh = 200+Math.floor(rnd()*40);
+            g.fillStyle = 'rgb('+sh+','+(sh-8)+','+(sh-16)+')'; g.beginPath(); g.moveTo(xx,yy); g.lineTo(xx+4,yy+7); g.lineTo(xx+8,yy); g.lineTo(xx+4,yy+3); g.fill(); }
+          g.fillStyle = 'rgba(70,50,40,.35)'; for (var q=0; q<w; q+=64){ g.fillRect(q,0,3,h); g.fillRect(0,q,w,3); }
+          speck(g,w,h,1500,['rgba(255,255,255,.16)','rgba(60,40,30,.14)'],1,2);
+        }, [3,3]);
+        if (!M.musgo || !M.musgo.bumpMap) M.musgo = std({color:0x5d653d, map:TX.weave, bumpMap:TX.weave, bumpScale:.004, roughness:.97, env:.12});
         if (!M.nozes) M.nozes = std({color:0x8a5634, map:TX.wood, roughness:.55, env:.3, grain:true});
-        var aw = .14, ya = f.y0+aw, yb = f.y1-aw, ym = (ya+yb)/2, bx = f.x1-.16, cx = bx-.13;
+        if (!M.manta || !M.manta.bumpMap) M.manta = std({color:0xb3593a, map:TX.knit, bumpMap:TX.knit, bumpScale:.012, roughness:1, env:.08});
+        if (!M.mantaF) M.mantaF = std({color:0x9a4a2c, roughness:1});
+        if (!M.crua) M.crua = std({color:0xf4efe6, map:TX.boucle, bumpMap:TX.boucle, bumpScale:.015, roughness:1, env:.12});
+        var soft = function(x0,y0,x1,y1,z0,z1,m,ax,pf,opt){                                      // almofada: caixa bojuda no meio e mais fina nas bordas, cantos caídos
+          var gg = new T.BoxGeometry(x1-x0, z1-z0, y1-y0, 12, 10, 12), ps = gg.attributes.position, hx = (x1-x0)/2, hz = (z1-z0)/2, hy = (y1-y0)/2, v, n;
+          for (v=0; v<ps.count; v++){
+            n = [ps.getX(v)/hx, ps.getY(v)/hz, ps.getZ(v)/hy];
+            var t = ax === 'x' ? 0 : ax === 'z' ? 1 : 2, o = [0,1,2].filter(function(k){ return k !== t; });
+            var e = 1 - (1-n[o[0]]*n[o[0]])*(1-n[o[1]]*n[o[1]]);                                 // 0 no meio, 1 na borda
+            var sc = 1 - pf*Math.pow(e, 1.6);
+            var rd = (opt && opt.rd) || .05, tt = Math.pow(Math.abs(n[t]), 2);
+            n[t] *= sc; n[o[0]] *= 1 - rd*tt - .05*Math.pow(Math.abs(n[o[1]]), 6); n[o[1]] *= 1 - rd*tt - .05*Math.pow(Math.abs(n[o[0]]), 6);
+            ps.setXYZ(v, n[0]*hx, n[1]*hz, n[2]*hy);
+          }
+          gg.computeVertexNormals();
+          var me = new T.Mesh(gg, m); me.position.set((x0+x1)/2, (z0+z1)/2, (y0+y1)/2);
+          if (opt && opt.rot) me.rotation.z = opt.rot;
+          me.castShadow = !(opt && opt.cast === false); me.receiveShadow = true; gMov.add(me); return me;
+        };
+        var aw = .14, ya = f.y0+aw, yb = f.y1-aw, ym = (ya+yb)/2, bx = f.x1-.10, cx = bx-.15;
         [[f.x0+.05,f.y0+.05],[f.x0+.05,f.y1-.05],[f.x1-.05,f.y0+.05],[f.x1-.05,f.y1-.05]].forEach(function(p){ cyl(gMov, p[0],p[1], .024, 0,.15, M.nozes, {r2:.016, seg:12}); });
         box(gMov, f.x0+.02,f.y0+.02,f.x1-.02,f.y1-.02, .13,.17, M.nozes);                       // base de madeira aparente
         box(gMov, f.x0+.03,f.y0,f.x1,f.y1, .17,.38, M.musgo);                                    // corpo
-        box(gMov, f.x0+.03,f.y0,f.x1,ya, .38,.61, M.musgo); box(gMov, f.x0+.03,yb,f.x1,f.y1, .38,.61, M.musgo);   // braços retos
-        box(gMov, bx,ya,f.x1,yb, .38,.70, M.musgo);                                              // encosto fixo
-        [[ya,ym-.006],[ym+.006,yb]].forEach(function(q){
-          box(gMov, f.x0+.04,q[0]+.005,cx+.02,q[1]-.005, .38,.495, M.musgo, {cast:false});       // almofada do assento
-          box(gMov, cx,q[0]+.01,bx,q[1]-.01, .495,.88, M.musgo);                                  // almofada do encosto
+        soft(f.x0+.03,f.y0,f.x1,ya, .17,.61, M.musgo, 'y', .10); soft(f.x0+.03,yb,f.x1,f.y1, .17,.61, M.musgo, 'y', .10);   // braços retos, cantos macios
+        box(gMov, bx,ya,f.x1,yb, .38,.56, M.musgo);                                              // encosto fixo, baixo e fino (fica atrás das almofadas)
+        [[ya,ym-.004],[ym+.004,yb]].forEach(function(q){
+          soft(f.x0+.035,q[0]+.004,bx,q[1]-.004, .37,.51, M.musgo, 'z', .30, {cast:false, rd:.06});     // almofada do assento, bojuda
+          soft(cx,q[0]+.009,bx+.02,q[1]-.009, .48,.83, M.musgo, 'x', .55, {rot:-.12, rd:.10});           // almofada do encosto, fofa e um pouco reclinada
+        });
+        // manta terracota de tricô com franja jogada no braço do lado do canto de leitura, escorrendo pro assento e pela frente, e 2 almofadas cruas na outra ponta (foto dele)
+        var drape = function(ax, a0, a1, path, m, amp, fr, ph){                                  // pano caído: perfil (path) puxado ao longo do eixo ax, com dobras onduladas
+          var na = 28, np = 40, pos = [], idx = [], P = [], L = [0], k, j;
+          for (k=1;k<path.length;k++) L.push(L[k-1] + Math.hypot(path[k][0]-path[k-1][0], path[k][1]-path[k-1][1]));
+          for (j=0;j<=np;j++){ var sl = L[L.length-1]*j/np; for (k=1;k<L.length-1 && L[k]<sl;k++){} var u = (sl-L[k-1])/((L[k]-L[k-1])||1);
+            var px = path[k-1][0]+(path[k][0]-path[k-1][0])*u, pz = path[k-1][1]+(path[k][1]-path[k-1][1])*u, tx = path[k][0]-path[k-1][0], tz = path[k][1]-path[k-1][1], tl = Math.hypot(tx,tz)||1;
+            P.push([px, pz, -tz/tl, tx/tl, sl]); }
+          for (var ia=0; ia<=na; ia++){ var av = a0+(a1-a0)*ia/na;
+            P.forEach(function(q){ var w = amp*(.35+.65*Math.min(1, q[4]/.25))*Math.sin(av*fr + (ph||0) + q[4]*3) + amp*.4*Math.sin(av*fr*2.3 + q[4]*7);
+              var c = q[0]+q[2]*w, z = q[1]+q[3]*w;
+              if (ax === 'x') pos.push(av, z, c); else pos.push(c, z, av); }); }
+          for (ia=0; ia<na; ia++) for (j=0;j<np;j++){ var o = ia*(np+1)+j; idx.push(o, o+1, o+np+1, o+1, o+np+2, o+np+1); }
+          var gg = new T.BufferGeometry(); gg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); gg.setIndex(idx);
+          var uv = []; for (ia=0; ia<=na; ia++) for (j=0;j<=np;j++) uv.push(ia/na*(a1-a0)*2.2, P[j][4]*2.2); gg.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+          gg.computeVertexNormals(); var me = new T.Mesh(gg, m); me.castShadow = true; me.receiveShadow = true; gMov.add(me); return me;
+        };
+        if (!M.mantaD){ M.mantaD = M.manta.clone(); M.mantaD.side = T.DoubleSide; }
+        var my1 = ya+.44;
+        drape('x', f.x0-.012, bx+.01, [[f.y0-.018,.26],[f.y0-.02,.50],[f.y0-.008,.62],[f.y0+.03,.652],[ya-.03,.652],[ya+.005,.63],[ya+.03,.56],[ya+.05,.528]], M.mantaD, .010, 31);   // por cima do braço: cai por fora e desce pro assento
+        drape('y', ya+.03, my1, [[cx+.03,.522],[f.x0+.10,.532],[f.x0+.01,.52],[f.x0-.016,.48],[f.x0-.02,.24]], M.mantaD, .012, 26, 1.3);   // no assento, escorrendo pela frente
+        for (i=0;i<20;i++){ var fy = ya+.04+i*(my1-ya-.05)/19; cyl(gMov, f.x0-.02,fy, .004, .17+rnd()*.025,.245, M.mantaF, {seg:5, cast:false}); }   // franja
+        [[yb-.47,yb-.03,.02,-.16],[yb-.85,yb-.43,-.02,-.12]].forEach(function(q){                  // almofadas 45 × 45 cruas de bouclê, fofas, encostadas
+          soft(cx-.17,q[0],cx-.01,q[1], .50,.91+q[2], M.crua, 'x', .6, {rot:q[3], rd:.12});
         });
       }
       else if (f.k==='sofa'){                      // sofá-cama Marad: gomos verticais, braços finos, rolinhos, pés de aço preto
