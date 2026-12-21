@@ -431,7 +431,7 @@ function geometry(id){
         {k:'plant',cx:4.17,cy:2.10,r:.17,h:1.75,tree:true,nm:'Árvore no vaso entre o armário e o banco, na quina da parede verde'},   // 18/12: mesa voltou pro fim da parede; no vão do armário, árvore (ele perguntou árvore ou luminária)
         // 18/12: o retorno de 30 cm do banco saiu (estreito demais) e o nicho também; o banco encurtou e na cabeceira, entre a mesa e o armário, entra mais uma cadeira de palhinha
 
-        {k:'oval',cx:4.68,cy:3.10,rx:.38,ry:.60,h:.75,tulip:true,nm:'Mesa oval tulipa 1,20 × 0,76 (a mesma), no fim da parede do banheiro, o tampo passa por cima do banco'},
+        {k:'oval',cx:4.68,cy:3.10,rx:.38,ry:.60,h:.75,tulip:true,woodTop:true,nm:'Mesa oval tulipa 1,20 × 0,76 com tampo de madeira (21/12, pedido dele; era branco), no fim da parede do banheiro, o tampo passa por cima do banco'},
         // 17/12 (g): cadeiras mais para dentro (eram cx 5,11, cy 2,70/3,30): o limite é o pé tulipa (base 0,48 × 0,64); abertas para as pontas da mesa, os pés passam ao lado da base e entram mais 8 cm
         // 17/12 (j): ele pediu bem guardadas, sem considerar o pé tulipa (é só exemplo): encosto encostado na borda do tampo
         // 18/12: todas as cadeiras da sala viram a de palhinha do link dele (Shopee): 47 × 48 × 87, assento a 0,50
@@ -2152,7 +2152,7 @@ function init3d(){
         var cx0 = f.x0, cx1 = f.x1-.02, c0 = f.cy0, c1 = f.cy1;
         if (f.mona){                                 // 21/12 (d): poltrona Mona (link dele): laterais de madeira em A (braço, pé da frente e pé de trás inclinado), assento e encosto soltos de linho verde; frente para -x
           if (!M.monaW) M.monaW = std({color:0x8a5634, map:TX.wood, roughness:.55, env:.3, grain:true});
-          if (!M.monaL) M.monaL = std({color:0x2f4c37, map:TX.linen, roughness:.95, env:.15});
+          if (!M.monaL) M.monaL = std({color:0x2f4c37, map:TX.linen, bumpMap:TX.linen, bumpScale:.006, roughness:.95, env:.15});   // 21/12 (e): testou terracota (0xa8573a) e voltou pro verde
           [c0+.035, c1-.035].forEach(function(sy){
             rod(gMov, cx0+.05,sy,.63, cx1-.10,sy,.70, .022, M.monaW, {seg:10});          // braço, sobe um pouco pra trás
             rod(gMov, cx0+.05,sy,.63, cx0+.11,sy,0, .022, M.monaW, {r2:.016, seg:10});     // pé da frente
@@ -2961,7 +2961,7 @@ function init3d(){
         if (f.tulip){                                // mesa de tampo branco e pé tulipa de madeira, redonda ou oval
           var tk = f.ry > f.rx ? {sz:f.ry/f.rx} : {sx:f.rx/f.ry}, tr = Math.min(f.rx, f.ry), tm = (f.ry > f.rx ? 1 : 0);
           var TO = function(o){ for (var kk in tk) o[kk] = tk[kk]; return o; }, TS = function(o){ for (var kk in tk) o[kk] = 1 + (tk[kk]-1)*.6; return o; };
-          cyl(gMov, f.cx,f.cy, tr, f.h-.03,f.h, M.white, TO({r2:tr-.025, seg:48}));
+          cyl(gMov, f.cx,f.cy, tr, f.h-.03,f.h, f.woodTop ? M.wood : M.white, TO({r2:tr-.025, seg:48}));
           cyl(gMov, f.cx,f.cy, .04, f.h-.14,f.h-.03, M.wood, TS({r2:.15, seg:28, cast:false})); cyl(gMov, f.cx,f.cy, .04, .26,f.h-.14, M.wood, TS({seg:20}));
           cyl(gMov, f.cx,f.cy, .04, .03,.26, M.wood, TS({r2:.21, seg:32})); cyl(gMov, f.cx,f.cy, .21, 0,.03, M.wood, TS({r2:.24, seg:32, cast:false}));
           cyl(gMov, f.cx,f.cy, .13, f.h,f.h+.012, M.honey, {seg:28, cast:false});                    // bandeja com taças
