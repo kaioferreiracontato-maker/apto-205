@@ -215,6 +215,7 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
         <label class="chk"><input type="checkbox" id="chk-dims"> Mostrar dimensões</label>
         <label class="chk"><input type="checkbox" id="chk-gaps"> Mostrar passagens (espaço livre no chão)</label>
         <label class="chk"><input type="checkbox" id="chk-extras"> Mostrar cadeiras extras</label>
+        <label class="chk" id="lbl-nocof" hidden><input type="checkbox" id="chk-nocof"> Tirar a mesa de centro (ver o espaço livre da sala)</label>
         <label class="chk" id="lbl-marc" hidden><input type="checkbox" id="chk-marc"> Abrir o ripado da marcenaria (ver a mesa de trabalho)</label>
         <label class="chk"><input type="checkbox" id="chk-meet"> Simular reunião (cadeiras em roda)</label>
         <label class="chk"><input type="checkbox" id="chk-auto" checked> Esconder o que fica na frente</label>
@@ -269,6 +270,7 @@ var DESC = {
 var showMeet = false;                              // simulação de reunião: cadeiras em roda e lugares numerados
 var hallDoorOpen = false;                           // porta escondida do corredor (A3 e B): aberta ou fechada
 var jantarVar = false;                             // B: teste com a mesa de jantar na varanda (15/12, descartado pelo Kaio; sem botão)
+var noCoffee = false;                              // 21/12: A2 a A5 sem a mesa de centro, para ver o espaço livre entre a TV e o sofá
 var marcOpen = false;                              // A5: ripado de correr na frente da estante (mesa de trabalho à vista) em vez de na frente da mesa
 var showExtras = false;                            // duas cadeiras a mais no lado vazio da mesa, só quando tem visita
 // teste da bancada (30/11/2026): pedra clara/preta; reta, em L (lava e seca no lugar de hoje) ou em L com a lava e seca virada para o corredor
@@ -391,13 +393,13 @@ function geometry(id){
       var oi = 0;
       mov.forEach(function(f){
         if (f.k === 'rack'){ f.noAp = true; f.x1 = f.x0+.15; f.y1 = 6.22; f.nm = 'TV na parede com estantezinha de 15 cm embaixo (a 0,55), da quina do corredor até o café, e prateleira alta em cima'; }
-        if (f.k === 'sofa'){ f.x0 = f.x1-.80; f.y0 = sy+.15; f.y1 = sy+1.95; f.nm = 'Sofá 1,80 × 0,80, centrado na TV e no quadro'; }   // 17/12: era 2,10 × 0,88 (pedido dele)
+        if (f.k === 'sofa'){ f.x0 = f.x1-.80; f.y0 = sy+.15; f.y1 = sy+1.95; f.law = true; f.nm = 'Sofá Law (Tok&Stok) nozes/musgo, em 1,80 × 0,80: braços retos, 2 almofadas de assento e 2 de encosto soltas, base e pés de madeira, assento a 0,49'; }   // 21/12: modelo Law (link dele; o original é 2,08 × 0,90), no tamanho que ele pediu   // 17/12: era 2,10 × 0,88 (pedido dele)
         if (f.k === 'rug'){ f.x0 = 4.56; f.x1 = 6.85; f.y0 = sy+.15; f.y1 = sy+1.95; }   // 17/12 (3): do comprimento inteiro do sofá, da parede da TV até a do sofá   // 17/12 (3): do comprimento inteiro do sofá (2,10), da parede da TV até a do sofá; a ponta passa por baixo do móvel do café e dos pufes   // 17/12 (2): tapete da parede da TV até a parede do sofá, 2,30 × 1,80; termina antes do móvel do café
         if (f.k === 'gourmet') f.ott = true;
         if (f.k === 'ott'){ var oy = [6.36, 6.96][oi++]; f.x0 = 4.57; f.x1 = 4.93; f.y0 = oy; f.y1 = oy+.38; f.nm = 'Pufe guardado embaixo do móvel do café'; }
       });
     }
-    if (base === 'origC') mov.push({k:'ovcoffee',cx:5.42,cy:sy+1.05,rx:.15,ry:.30,h:.38,nm:'Mesa de centro oval de madeira, 60 × 30, pés curvos'});   // 17/12 (3): pela foto dele (tampo oval de madeira com marchetaria, 4 pés curvos), em 60 × 30. Antes: redonda Ø 0,35 (sidet cx 5,395) e retangular 70 × 40
+    if (base === 'origC' && !noCoffee) mov.push({k:'ovcoffee',cx:5.42,cy:sy+1.05,rx:.15,ry:.30,h:.38,nm:'Mesa de centro oval de madeira, 60 × 30, pés curvos'});   // 17/12 (3): pela foto dele (tampo oval de madeira com marchetaria, 4 pés curvos), em 60 × 30. Antes: redonda Ø 0,35 (sidet cx 5,395) e retangular 70 × 40
     if (hallOn) mov = mov.filter(function(f){ return !(f.k === 'plant' && f.cx === 4.13); });   // o vaso do canto sai: ali vira parede
     if (base === 'origC' && showMeet){                     // reunião: cadeira do computador vira para a roda, entram mais três; caminho de 60 cm da porta ao corredor fica livre
       mov = mov.filter(function(f){ return !(f.k === 'chair2' && f.cx < 4.5) && f.k !== 'london'; });   // as duas London viram cadeiras da roda
@@ -597,6 +599,16 @@ function geometry(id){
     if (!cf && mrA) cf = {x0:mrA.cx-mrA.rx, x1:mrA.cx+mrA.rx, y0:mrA.cy-mrA.ry, y1:mrA.cy+mrA.ry};   // A2: mesa de centro oval
     var lnA = mov.filter(function(f){ return f.k === 'london' && !f.desk && !f.extra; })[0];
     if (rkA && rkA.noAp && lnA) gap(rkA.x0,(lnA.y0+lnA.y1)/2, lnA.x0,(lnA.y0+lnA.y1)/2);   // A2: parede da TV ↔ Luna do começo da sala
+    if (noCoffee && rkA && rkA.noAp && sf && !cf){        // 21/12: sem a mesa de centro, o vão livre entre a parede da TV e o sofá no comprimento todo
+      var fx = (rkA.x0 + sf.x0)/2, fyc = (sf.y0 + sf.y1)/2, fa = 1.75, fb = 7.50;
+      mov.forEach(function(f){
+        if (['rug','pendant','green','bigart','hang','panels','rack','sofa'].indexOf(f.k) >= 0 || f.extra) return;
+        var b = f.x0 !== undefined ? f : f.cx !== undefined ? {x0:f.cx-(f.rx||f.r), x1:f.cx+(f.rx||f.r), y0:f.cy-(f.ry||f.r), y1:f.cy+(f.ry||f.r)} : null;
+        if (!b || b.x0 > fx || b.x1 < fx) return;
+        if (b.y1 <= fyc) fa = Math.max(fa, b.y1); else if (b.y0 >= fyc) fb = Math.min(fb, b.y0);
+      });
+      gap(fx, fa, fx, fb);
+    }
     if (rkA && rkA.noAp && sf){ if (cf){ var cyA = (cf.y0+cf.y1)/2; gap(rkA.x0,cyA, cf.x0,cyA); gap(cf.x1,cyA, sf.x0,cyA); } else gap(rkA.x0,rkA.tvc, sf.x0,rkA.tvc); if (tp){ var pfA = first('cpuff'); if (pfA) gap(tp.x1,7.15, pfA.x0,7.15); } }   // A2: parede da TV ↔ sofá; pufes do café ↔ puff da costela
     else if (cf && tp && sf){ var cym = (cf.y0+cf.y1)/2; gap(tp.x1,cym, cf.x0,cym); gap(cf.x1,cym, sf.x0,cym); }   // mesa de centro: passagem até os pufes e distância até o sofá
     else if (tp && sf && sf.x0 > tp.x1){ var ym = Math.min(Math.max((tp.y0+tp.y1)/2, sf.y0+.25), sf.y1-.25); gap(tp.x1,ym, sf.x0,ym); }   // pufes da TV ↔ sofá
@@ -689,7 +701,7 @@ function dimsOf(f){
   if (f.rx){ a = 2*Math.max(f.rx,f.ry); b = 2*Math.min(f.rx,f.ry); x = f.cx; y = f.cy; }
   else if (f.cx !== undefined){ a = b = 2*f.r; x = f.cx; y = f.cy; }
   else { a = Math.max(f.x1-f.x0, f.y1-f.y0); b = Math.min(f.x1-f.x0, f.y1-f.y0); x = (f.x0+f.x1)/2; y = (f.y0+f.y1)/2; }
-  if (f.k === 'bench') h = f.bh || .92; else if (f.k === 'oval' || f.k === 'round') h = f.h || .5;
+  if (f.k === 'bench') h = f.bh || .92; else if (f.k === 'sofa' && f.law) h = .88; else if (f.k === 'oval' || f.k === 'round') h = f.h || .5;
   else if (f.k === 'stool') h = (f.h || .66) + .345; else if (f.k === 'bar') h = f.h || 1.01; else if (f.k === 'kcab') h = f.h;
   var plan = (f.cx !== undefined && !f.rx) ? 'Ø ' + f2(a) : f2(a) + ' × ' + f2(b);
   if (f.k === 'kitchen' && kitForm !== 'reta'){ plan = 'L de ' + f2(f.x1-LEG.x0) + ' × ' + f2(LEG.y1); x = 2.12; y = .16; }
@@ -926,7 +938,7 @@ $('tab-planta').addEventListener('click', function(){ go('planta'); });
 $('tab-maquete').addEventListener('click', function(){ go('maquete'); });
 window.addEventListener('hashchange', function(){ show(location.hash === '#maquete' ? 'maquete' : 'planta'); });
 function setLayout(id){
-  $('lbl-hdoor').hidden = id !== 'origCH' && id !== 'recuoA'; $('lbl-marc').hidden = id !== 'origCK';
+  $('lbl-hdoor').hidden = id !== 'origCH' && id !== 'recuoA'; $('lbl-marc').hidden = id !== 'origCK'; $('lbl-nocof').hidden = ['origC','origCH','origCJ','origCK'].indexOf(id) < 0;
   G = geometry(id); iso = -1; dimOn = {};
   cancelAnimationFrame(vbAnim); setVB(VB0.slice()); $('plan-tip').textContent = TIP0;
   drawTable(); drawPlan();
@@ -952,6 +964,7 @@ $('kit-cook').addEventListener('change', setKitchen);
 $('chk-pedra').addEventListener('change', function(){ showStone = this.checked; drawPlan(); if (three) three.stone(); });
 $('chk-cesto').addEventListener('change', setKitchen);
 $('chk-extras').addEventListener('change', function(){ setExtras(this.checked); });
+$('chk-nocof').addEventListener('change', function(){ noCoffee = this.checked; G = geometry(G.id); if (noCoffee) setGaps(true); else drawPlan(); if (three) three.rebuild(); });
 $('chk-marc').addEventListener('change', function(){ marcOpen = this.checked; G = geometry(G.id); drawPlan(); if (three) three.rebuild(); });
 $('btn-extras2d').addEventListener('click', function(){ setExtras(!showExtras); });
 $('btn-gaps2d').addEventListener('click', function(){ setGaps(!showGaps); });
@@ -1935,6 +1948,20 @@ function init3d(){
           var an = ca + sd*.92, fx = ccx - cdx*.19 - cdy*sd*.20, fy = ccy - cdy*.19 + cdx*sd*.20;
           rod(gMov, ccx-cdx*.02+Math.cos(an)*.24,ccy-cdy*.02+Math.sin(an)*.24,.62, fx,fy,.50, .013, M.honey, {seg:8, recv:false});
           rod(gMov, fx,fy,.44, fx,fy,.50, .013, M.honey, {seg:8, recv:false});
+        });
+      }
+      else if (f.k==='sofa' && f.law){             // 21/12: sofá Law da Tok&Stok (nozes/musgo): braços retos largos, base de madeira com pés palito, almofadas soltas
+        if (!M.musgo) M.musgo = std({color:0x535a36, map:TX.linen, roughness:.95, env:.15});
+        if (!M.nozes) M.nozes = std({color:0x8a5634, map:TX.wood, roughness:.55, env:.3, grain:true});
+        var aw = .14, ya = f.y0+aw, yb = f.y1-aw, ym = (ya+yb)/2, bx = f.x1-.16, cx = bx-.13;
+        [[f.x0+.05,f.y0+.05],[f.x0+.05,f.y1-.05],[f.x1-.05,f.y0+.05],[f.x1-.05,f.y1-.05]].forEach(function(p){ cyl(gMov, p[0],p[1], .024, 0,.15, M.nozes, {r2:.016, seg:12}); });
+        box(gMov, f.x0+.02,f.y0+.02,f.x1-.02,f.y1-.02, .13,.17, M.nozes);                       // base de madeira aparente
+        box(gMov, f.x0+.03,f.y0,f.x1,f.y1, .17,.38, M.musgo);                                    // corpo
+        box(gMov, f.x0+.03,f.y0,f.x1,ya, .38,.61, M.musgo); box(gMov, f.x0+.03,yb,f.x1,f.y1, .38,.61, M.musgo);   // braços retos
+        box(gMov, bx,ya,f.x1,yb, .38,.70, M.musgo);                                              // encosto fixo
+        [[ya,ym-.006],[ym+.006,yb]].forEach(function(q){
+          box(gMov, f.x0+.04,q[0]+.005,cx+.02,q[1]-.005, .38,.495, M.musgo, {cast:false});       // almofada do assento
+          box(gMov, cx,q[0]+.01,bx,q[1]-.01, .495,.88, M.musgo);                                  // almofada do encosto
         });
       }
       else if (f.k==='sofa'){                      // sofá-cama Marad: gomos verticais, braços finos, rolinhos, pés de aço preto
