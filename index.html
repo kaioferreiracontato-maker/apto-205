@@ -462,9 +462,10 @@ function geometry(id){
           {k:'nook',x0:6.15,y0:3.45,x1:6.95,y1:4.45,cy0:3.50,cy1:4.23,mona:true,nm:'Canto de leitura: poltrona Mona (madeira maciça, linho verde, 73 × 80 × 85, assento a 0,48, braço a 0,63; link dele do Mercado Livre MLB45649916), virada pra sala; em cima, quatro prateleiras flutuantes de madeira clara (25 cm de fundo) com fita de LED embaixo, livros e vasos verdes'},
           {k:'fvase',cx:6.76,cy:3.28,r:.18,nm:'Jarro de cerâmica rústica com capim dos pampas, no chão, no canto do espelho (o de antes)'},
           {k:'flamp',cx:6.78,cy:4.38,r:.14,nm:'Abajur de chão 1,55 m: base redonda e haste de madeira escura, latão em cima, cúpula meia-esfera âmbar Ø 0,44; entre a poltrona e o sofá, encostado na parede'},
-          {k:'sidet',cx:6.40,cy:4.39,r:.16,h:.55,nm:'Mesinha de canto redonda de madeira Ø 0,32 a 0,55, entre a poltrona e o sofá, do lado do abajur'},
-          {k:'pendant',type:'globe',cx:6.30,cy:3.45,z:1.55}
+          {k:'sidet',cx:6.40,cy:4.39,r:.16,h:.55,nm:'Mesinha de canto redonda de madeira Ø 0,32 a 0,55, entre a poltrona e o sofá, do lado do abajur'}
         );
+        // 21/12 (d): pedido dele, saem os dois pendentes de bola (o do canto de leitura e o da varanda). Antes: {k:'pendant',type:'globe',cx:6.30,cy:3.45,z:1.55}
+        mov = mov.filter(function(f){ return !(f.k === 'pendant' && f.type === 'globe'); });
       }
       if (jk){                                       // A5 (teste 20/12): marcenaria com estante de nichos + home office atrás do ripado de correr na parede do banheiro (vídeo dele); o jantar volta pro lado do sofá como na A2
         mov = mov.filter(function(f){
