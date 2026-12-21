@@ -139,9 +139,9 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
         <h2>Layout</h2>
         <select id="layout" aria-label="Layout">
           <option value="orig">A · parede original, TV perto da varanda</option>
-          <option value="origC" selected>A2 · sapateira, home office e varanda gourmet</option>
+          <option value="origC">A2 · sapateira, home office e varanda gourmet</option>
           <option value="origCH">A3 · A2 com corredor fechado e porta escondida</option>
-          <option value="origCJ">A4 · teste: jantar na parede do banheiro</option>
+          <option value="origCJ" selected>A4 · teste: jantar na parede do banheiro</option>
           <option value="origCK">A5 · teste: marcenaria com home office na parede do banheiro</option>
           <option value="recuoA">B · parede recuada, TV na parede do banheiro</option>
         </select>
@@ -215,7 +215,7 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
         <label class="chk"><input type="checkbox" id="chk-dims"> Mostrar dimensões</label>
         <label class="chk"><input type="checkbox" id="chk-gaps"> Mostrar passagens (espaço livre no chão)</label>
         <label class="chk"><input type="checkbox" id="chk-extras"> Mostrar cadeiras extras</label>
-        <label class="chk" id="lbl-nocof" hidden><input type="checkbox" id="chk-nocof"> Tirar a mesa de centro (ver o espaço livre da sala)</label>
+        <label class="chk" id="lbl-nocof"><input type="checkbox" id="chk-nocof"> Tirar a mesa de centro (ver o espaço livre da sala)</label>
         <label class="chk" id="lbl-marc" hidden><input type="checkbox" id="chk-marc"> Abrir o ripado da marcenaria (ver a mesa de trabalho)</label>
         <label class="chk"><input type="checkbox" id="chk-meet"> Simular reunião (cadeiras em roda)</label>
         <label class="chk"><input type="checkbox" id="chk-auto" checked> Esconder o que fica na frente</label>
@@ -399,6 +399,7 @@ function geometry(id){
         if (f.k === 'ott'){ var oy = [6.36, 6.96][oi++]; f.x0 = 4.57; f.x1 = 4.93; f.y0 = oy; f.y1 = oy+.38; f.nm = 'Pufe guardado embaixo do móvel do café'; }
       });
     }
+    if (base === 'origC') mov.push({k:'sidet',bel:true,cx:6.50,cy:6.57,rx:.21,ry:.17,r:.13,bx:6.58,by:6.645,h:.66,nm:'Mesa de apoio no estilo da Bel (Artely), mais alta: tampo orgânico 42 × 34 a 0,66, 5 cm acima do braço do sofá e passando por cima dele; base redonda Ø 0,26 e coluna fina no vão de 0,28 entre o sofá e a costela'});   // 21/12 (b): pedido dele, no lugar da mesinha redonda de 0,52 (referência Bel da MadeiraMadeira, só que mais alta)
     if (base === 'origC' && !noCoffee) mov.push({k:'ovcoffee',cx:5.42,cy:sy+1.05,rx:.15,ry:.30,h:.38,nm:'Mesa de centro oval de madeira, 60 × 30, pés curvos'});   // 17/12 (3): pela foto dele (tampo oval de madeira com marchetaria, 4 pés curvos), em 60 × 30. Antes: redonda Ø 0,35 (sidet cx 5,395) e retangular 70 × 40
     if (hallOn) mov = mov.filter(function(f){ return !(f.k === 'plant' && f.cx === 4.13); });   // o vaso do canto sai: ali vira parede
     if (base === 'origC' && showMeet){                     // reunião: cadeira do computador vira para a roda, entram mais três; caminho de 60 cm da porta ao corredor fica livre
@@ -687,7 +688,7 @@ function pieces(w){
   if (a1 > cur) solids.push(mk(rect(cur,a1),0,H,'full'));
   return {solids:solids, ops:ops};
 }
-var G = geometry('origC');
+var G = geometry('origCJ');                         // 21/12: pedido dele, a maquete sempre abre na A4
 
 /* ---------- medidas dos móveis: [nome, altura, altura do rótulo no 3D] ---------- */
 var KIND = {sofa:['Sofá-cama (assento a 0,46)',.66], bench:['Banco (assento a 0,47)',null], oval:['Mesa oval',null], table:['Mesa',.76], chair:['Cadeira (assento a 0,50)',.85],
@@ -2306,6 +2307,13 @@ function init3d(){
         });
         box(gMov, f.cx-.07,f.cy-.08,f.cx+.07,f.cy+.10, oh,oh+.03, M.white, {cast:false});           // livro branco
         cyl(gMov, f.cx+.02, f.cy+.19, .045, oh, oh+.006, M.white, {seg:18, cast:false}); cyl(gMov, f.cx+.02, f.cy+.19, .03, oh+.006, oh+.05, M.white, {r2:.026, seg:16, cast:false});   // xícara com pires
+      }
+      else if (f.k==='sidet' && f.bel){            // 21/12: mesa de apoio estilo Bel: base redonda no chão, coluna fina de latão perto da borda e tampo orgânico em balanço por cima do braço do sofá
+        if (!M.terraM) M.terraM = std({color:0xa65f43, roughness:.85, env:.15});
+        cyl(gMov, f.bx, f.by, f.r, 0, .025, M.terraM, {seg:32});
+        cyl(gMov, f.bx+.02, f.by+.04, .012, .025, f.h-.025, M.brass, {seg:12});
+        cyl(gMov, f.cx, f.cy, 1, f.h-.025, f.h, M.terraM, {seg:40, sx:f.rx, sz:f.ry});
+        cyl(gMov, f.cx-.07, f.cy-.03, .035, f.h, f.h+.09, M.vase, {r2:.03, seg:14, cast:false});
       }
       else if (f.k==='sidet' && f.gold){           // 21/12: mesinha dourada com tampo de mármore claro; flores, relógio e caneca
         if (!M.marb) M.marb = std({color:0xf1eee8, roughness:.3, env:.6});
