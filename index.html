@@ -1330,6 +1330,7 @@ function init3d(){
     cyl(g, sx > 0 ? x1-r : x0+r, sy > 0 ? y1-r : y0+r, r, z0,z1, m, {seg:20, cast: !(opt && opt.cast === false)});
   }
   function pill(g, x0,y0,x1,y1, z0,z1, m, wall){   // 17/12: prateleira fina de pontas bem arredondadas (referência dele); wall = 'x0' ou 'x1', o lado encostado na parede
+    if (!m && G && G.id === 'origCJ') m = M.wood;                                   // 22/12 (k): na A4, todas as prateleiras em madeira (pedido dele)
     m = m || M.shelfG || (M.shelfG = std({color:0x5a6043, roughness:.8, env:.25}));   // na cor da parede (Pomar Verde)
     var dp = x1-x0, rf = Math.min(dp*.92, (y1-y0)/2-.001), rb = .015;
     var r00 = wall === 'x0' ? rb : rf, r01 = r00, r10 = wall === 'x0' ? rf : rb, r11 = r10;
@@ -1618,6 +1619,7 @@ function init3d(){
         holes.forEach(function(h){ pc(cur, Math.max(cur,h[0]), 0, H-.001); pc(Math.max(a0,h[0]), Math.min(a1,h[1]), 2.10, H-.001); cur = Math.max(cur, h[1]); });
         pc(cur, a1, 0, H-.001);
       }
+      if (G.id === 'origCJ' && d.open){ box(gShell, 4.55,4.935,4.565,5.15, 0,H-.001, M.wood, {cast:false}); box(gShell, 4.535,4.935,4.565,4.95, 0,H-.001, M.wood, {cast:false}); }   // 22/12 (k): a madeira do corredor vira a quina e entra 20 cm na parede da TV (passa atrás da ponta da TV)
       clad(true, 2.98, 4.10, 4.95, 1); if (!d.open) clad(true, d.wx, 4.10, 4.95, -1); clad(false, 4.10, 2.98, d.wx, 1); clad(false, 4.95, 2.98, d.open ? 4.55 : d.wx, -1);   // 17/12: corredor aberto: a parede do quarto fica de madeira até a parede da TV (em volta e em cima da porta do quarto)
     });
     G.doors.forEach(function(d){ if (!d.hidden) return;                 // painel de madeira do chão ao teto na parede da porta escondida e da TV
@@ -2295,7 +2297,7 @@ function init3d(){
         var nx = f.x1, sd = .25;
         if (!f.bare){
         [[1.50,f.y0,f.y0+.62],[1.80,f.y0,f.y1],[2.10,f.y0,f.y1]].forEach(function(q){   // 21/12 (f): pedido dele, prateleiras acima da cabeça de quem senta (cabeça a ~1,40): 1,50 (curta, pra não bater na cúpula do abajur), 1,80 e 2,10. Antes: 1,00 / 1,33 / 1,66 / 1,99
-          box(gMov, nx-sd,q[1],nx,q[2], q[0],q[0]+.04, M.oak);
+          box(gMov, nx-sd,q[1],nx,q[2], q[0],q[0]+.04, f.shelvesOnly ? M.wood : M.oak);
           box(gMov, nx-sd+.02,q[1]+.03,nx-sd+.035,q[2]-.03, q[0]-.004,q[0], M.led, {cast:false});
           glow(nx-sd+.06, (q[1]+q[2])/2, q[0]-.05, .30, 1.4);
         });
