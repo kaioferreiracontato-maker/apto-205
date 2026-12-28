@@ -154,8 +154,8 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
 .buy .dim small{font-weight:400;color:var(--muted)}
 .buy .where{font-size:12px;color:var(--muted);margin:4px 0 0}
 .buy .tag{display:inline-block;white-space:nowrap;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-bottom:5px}
-.tag.comprado{background:#d9f0e3;color:#17663b} .tag.temos{background:#dde9f6;color:#1d4f86} .tag.mira{background:#f6ecd6;color:#7a5410}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tag.comprado{background:#173a26;color:#8fdcae} :root:not([data-theme="light"]) .tag.temos{background:#172b42;color:#9cc4ef} :root:not([data-theme="light"]) .tag.mira{background:#3d2f12;color:#f0c879} }
+.tag.comprado{background:#d9f0e3;color:#17663b} .tag.vender{background:#f3dcd6;color:#8a3324} .tag.temos{background:#dde9f6;color:#1d4f86} .tag.mira{background:#f6ecd6;color:#7a5410}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tag.comprado{background:#173a26;color:#8fdcae} :root:not([data-theme="light"]) .tag.temos{background:#172b42;color:#9cc4ef} :root:not([data-theme="light"]) .tag.mira{background:#3d2f12;color:#f0c879} :root:not([data-theme="light"]) .tag.vender{background:#3f1c15;color:#f2a896} }
 .buy .scale{grid-column:1/-1;display:flex;gap:14px;align-items:flex-end;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--muted)}
 .buy .scale svg{display:block;overflow:visible}
 .buy .scale .bx{fill:var(--wet);stroke:var(--ink);stroke-width:1.2}
@@ -1127,13 +1127,19 @@ var BUYS = [
   {st:'comprado', nm:'Depurador Suggar Slim 60 cm, branco, 220V (DPS162BR)', loja:'Amazon', quando:'27/11/2026', d:[60,8.5,48], onde:'Cozinha, em cima do cooktop', img:'https://m.media-amazon.com/images/I/41HQVrfTgfL._AC_SL500_.jpg'},
   {st:'comprado', nm:'Airfryer Philco 6,5 L com visor (PAF65)', loja:'Amazon', quando:'27/11/2026', d:[28.2,31.3,37.2], onde:'Cozinha', img:'https://m.media-amazon.com/images/I/514ZR1J3CPL._AC_SL500_.jpg'},
   {st:'temos', nm:'Nossa geladeira', d:[61,186,69], extra:'Altura ainda não conferida', onde:'Cozinha'},
+  {st:'temos', nm:'Nossa TV de 50"', d:[112,65,8], extra:'Medida típica de TV 50" sem o pé; conferir a nossa', onde:'Sala, na parede da TV'},
+  {st:'vender', nm:'Sofá', d:[185,null,null], extra:'Falta medir altura e fundo'},
+  {st:'vender', nm:'Mesa', d:[null,null,null]},
+  {st:'vender', nm:'Aparadores', d:[null,null,null]},
+  {st:'vender', nm:'Purificador de água', d:[null,null,null]},
+  {st:'vender', nm:'Cama', d:[null,null,null]},
   {st:'mira', nm:'Sofá Law (Tok&Stok), nozes/musgo', d:[180,null,80], extra:'Assento a 49', onde:'Sala'},
   {st:'mira', nm:'Poltrona Costela Slim (Abra Cadabra), sarja verde-oliva', d:[66,93,92], extra:'Puff: 66 × 39 × 54', onde:'Sala, à esquerda do sofá'},
   {st:'mira', nm:'Mesa de jantar Orgânica Sávia (Móveis Le Chateau)', d:[130,75,80], onde:'Jantar'},
   {st:'mira', nm:'Cadeira de palhinha, assento verde-musgo', d:[47,87,48], extra:'Assento a 50', onde:'Jantar', img:'ref/cadeira-palhinha-medidas.jpg'},
   {st:'mira', nm:'Rede cadeira suspensa trançada, 100% algodão', d:[85,150,null], extra:'Aguenta 150 kg', onde:'Varanda', img:'ref/rede-cadeira-verde.jpg'}
 ];
-var ST = {comprado:['Comprado','comprado'], temos:['Já temos','temos'], mira:['Na maquete','mira']};
+var ST = {comprado:['Comprado','comprado'], temos:['Já temos','temos'], mira:['Na maquete','mira'], vender:['Vamos vender','vender']};
 var buyFilter = 'tudo', buysBuilt = false;
 function cm(v){ return v == null ? '—' : String(v).replace('.', ','); }
 function scaleSvg(f){
@@ -1146,29 +1152,31 @@ function scaleSvg(f){
   }
   if (w != null && h != null) out += fig('frente', w, h, false);
   if (w != null && p != null) out += fig('planta', w, p, !!f.round);
+  if (!out) return '';
   return '<div class="scale">'+out+'<div><svg width="'+(100*k)+'" height="'+(100*k)+'"><rect class="rf" x=".5" y=".5" width="'+(100*k-1)+'" height="'+(100*k-1)+'"/></svg>1 m</div></div>';
 }
 function buildBuys(){
   if (!buysBuilt){
     buysBuilt = true;
     var n = {tudo: BUYS.length}; BUYS.forEach(function(b){ n[b.st] = (n[b.st] || 0) + 1; });
-    $('buy-chips').innerHTML = [['tudo','Tudo'],['comprado','Comprado'],['temos','Já temos'],['mira','Na maquete']].map(function(c){
+    $('buy-chips').innerHTML = [['tudo','Tudo'],['comprado','Comprado'],['temos','Já temos'],['mira','Na maquete'],['vender','Vamos vender']].map(function(c){
       return '<button data-c="'+c[0]+'" aria-pressed="'+(c[0] === buyFilter)+'">'+c[1]+'<span>'+(n[c[0]] || 0)+'</span></button>'; }).join('');
     $('buy-chips').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; buyFilter = b.getAttribute('data-c');
       this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); drawBuys(); });
     var done = BUYS.filter(function(b){ return b.st === 'comprado'; });
-    $('buy-sum').innerHTML = '<div><b>'+done.length+'</b><span>itens comprados</span></div><div><b>'+(n.mira || 0)+'</b><span>na maquete, ainda sem confirmar compra</span></div>';
+    $('buy-sum').innerHTML = '<div><b>'+done.length+'</b><span>itens comprados</span></div><div><b>'+(n.mira || 0)+'</b><span>na maquete, ainda sem confirmar compra</span></div><div><b>'+(n.vender || 0)+'</b><span>pra vender antes da mudança</span></div>';
   }
   drawBuys();
 }
 function drawBuys(){
   $('buy-grid').innerHTML = BUYS.filter(function(b){ return buyFilter === 'tudo' || b.st === buyFilter; }).map(function(b){
-    var dim = b.round ? 'Ø '+cm(b.d[0])+' × '+cm(b.d[1])+' de altura' : cm(b.d[0])+' × '+cm(b.d[1])+' × '+cm(b.d[2]);
+    var noDim = b.d.every(function(v){ return v == null; });
+    var dim = noDim ? 'Falta medir' : b.round ? 'Ø '+cm(b.d[0])+' × '+cm(b.d[1])+' de altura' : cm(b.d[0])+' × '+cm(b.d[1])+' × '+cm(b.d[2]);
     var meta = [b.loja, b.quando].filter(Boolean).join(' · ');
     var ph = b.img ? '<div class="ph"><img src="'+esc(b.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></div>' : '<div class="ph none">sem foto ainda</div>';
     return '<article class="buy">'+ph+'<div><span class="tag '+ST[b.st][1]+'">'+ST[b.st][0]+'</span><h3>'+esc(b.nm)+'</h3>'+(meta ? '<p class="meta">'+esc(meta)+'</p>' : '')+
-      '<p class="dim">'+dim+(b.round ? '' : ' <small>cm (L × A × P)</small>')+'</p>'+(b.extra ? '<p class="meta" style="margin:0">'+esc(b.extra)+'</p>' : '')+
-      '<p class="where">Vai em: '+esc(b.onde)+'</p></div>'+scaleSvg(b)+'</article>'; }).join('');
+      '<p class="dim">'+dim+(b.round || noDim ? '' : ' <small>cm (L × A × P)</small>')+'</p>'+(b.extra ? '<p class="meta" style="margin:0">'+esc(b.extra)+'</p>' : '')+
+      '<p class="where">'+(b.st === 'vender' ? 'Vender antes da mudança' : 'Vai em: '+esc(b.onde))+'</p></div>'+(noDim ? '' : scaleSvg(b))+'</article>'; }).join('');
 }
 
 // O que a gente quer: [grupo, [título, detalhe, novo?]]
