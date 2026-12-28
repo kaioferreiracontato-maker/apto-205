@@ -104,6 +104,64 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
 .p-note{font:500 12px var(--font-body);fill:var(--accent);text-anchor:middle;font-variant-numeric:tabular-nums}
 .changed{color:var(--accent);font-weight:600}
 #layout-desc{margin-top:8px}
+/* 28/12: referências e compras */
+.tabs button{white-space:nowrap}
+@media (max-width:520px){ .tabs{width:100%} .tabs button{flex:1 1 auto;padding:8px 4px;font-size:12px} }
+.xview{display:flex;flex-direction:column;gap:14px;min-height:60vh}
+.xhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px}
+.xtitle{font-family:var(--font-display);font-size:18px;font-weight:600;margin:0}
+.xsub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:500 12.5px var(--font-body);padding:6px 11px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button span{opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
+.refgrid{columns:4 240px;column-gap:12px}
+.ref{break-inside:avoid;margin:0 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:zoom-in;display:block;width:100%;padding:0;text-align:left;font:inherit;color:inherit}
+.ref img{display:block;width:100%;height:auto;background:var(--wet)}
+.ref .cap{padding:8px 10px 9px;font-size:12.5px;line-height:1.35}
+.ref .cap b{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.ref:focus-visible,.chips button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,12,14,.92);display:flex;align-items:center;justify-content:center;padding:24px 56px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:100%;max-height:100%}
+.lb img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:6px}
+.lb figcaption{color:#e9ecee;font-size:14px;text-align:center}
+.lb button{appearance:none;border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;cursor:pointer}
+.lb-x{position:absolute;top:14px;right:14px;width:40px;height:40px;font-size:16px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;font-size:26px;line-height:1}
+.lb-prev{left:8px} .lb-next{right:8px}
+.idgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
+.idg{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.idg h3{font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.idg ul{list-style:none;margin:0;padding:0}
+.idg li{padding:8px 0;border-top:1px solid var(--line)}
+.idg li:first-child{border-top:0;padding-top:2px}
+.idg li b{display:block;font-weight:600;font-size:13.5px}
+.idg li span{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.idg li em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-left:6px}
+.buysum{display:flex;flex-wrap:wrap;gap:10px}
+.buysum div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:150px}
+.buysum b{display:block;font:600 20px var(--font-display);font-variant-numeric:tabular-nums}
+.buysum span{color:var(--muted);font-size:12px}
+.buygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.buy{background:var(--surface);border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:12px}
+.buy .ph{width:104px;height:104px;border-radius:6px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.buy .ph img{max-width:100%;max-height:100%;object-fit:contain}
+.buy .ph.none{background:var(--wet);color:var(--muted);font-size:11px;text-align:center;padding:6px}
+.buy h3{font:600 14px var(--font-body);margin:0 0 3px;line-height:1.3}
+.buy .meta{color:var(--muted);font-size:12px;margin:0 0 6px}
+.buy .dim{font:600 13px var(--font-body);font-variant-numeric:tabular-nums;margin:0 0 2px}
+.buy .dim small{font-weight:400;color:var(--muted)}
+.buy .where{font-size:12px;color:var(--muted);margin:4px 0 0}
+.buy .tag{display:inline-block;white-space:nowrap;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-bottom:5px}
+.tag.comprado{background:#d9f0e3;color:#17663b} .tag.temos{background:#dde9f6;color:#1d4f86} .tag.mira{background:#f6ecd6;color:#7a5410}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tag.comprado{background:#173a26;color:#8fdcae} :root:not([data-theme="light"]) .tag.temos{background:#172b42;color:#9cc4ef} :root:not([data-theme="light"]) .tag.mira{background:#3d2f12;color:#f0c879} }
+.buy .scale{grid-column:1/-1;display:flex;gap:14px;align-items:flex-end;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--muted)}
+.buy .scale svg{display:block;overflow:visible}
+.buy .scale .bx{fill:var(--wet);stroke:var(--ink);stroke-width:1.2}
+.buy .scale .rf{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.buy .scale text{font:500 10px var(--font-body);fill:var(--muted)}
+.buy a{color:var(--accent)}
 </style>
 
 <div class="app">
@@ -115,6 +173,9 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
     <div class="tabs" role="tablist" aria-label="Vistas">
       <button id="tab-planta" role="tab" aria-selected="true" aria-controls="view-planta">Planta</button>
       <button id="tab-maquete" role="tab" aria-selected="false" aria-controls="view-3d">Maquete 3D</button>
+      <button id="tab-refs" role="tab" aria-selected="false" aria-controls="view-refs">Referências</button>
+      <button id="tab-compras" role="tab" aria-selected="false" aria-controls="view-compras">Compras</button>
+      <button id="tab-ideias" role="tab" aria-selected="false" aria-controls="view-ideias">Ideias</button>
     </div>
   </div>
 
@@ -244,6 +305,38 @@ label.chk input{accent-color:var(--accent);width:16px;height:16px}
       </section>
     </aside>
   </main>
+
+  <!-- 28/12: abas novas pedidas por ele: referências do casal e compras com medida -->
+  <section id="view-refs" class="xview" role="tabpanel" hidden>
+    <div class="xhead">
+      <div><h2 class="xtitle">Nossas referências</h2><p class="xsub" id="refs-count"></p></div>
+      <div class="chips" id="refs-chips" role="group" aria-label="Filtrar por ambiente"></div>
+    </div>
+    <div class="refgrid" id="refs-grid"></div>
+  </section>
+
+  <section id="view-compras" class="xview" role="tabpanel" hidden>
+    <div class="xhead">
+      <div><h2 class="xtitle">Compras</h2><p class="xsub">Medidas em cm: largura × altura × profundidade. Os desenhos estão todos na mesma escala.</p></div>
+      <div class="chips" id="buy-chips" role="group" aria-label="Filtrar por status"></div>
+    </div>
+    <div class="buysum" id="buy-sum"></div>
+    <div class="buygrid" id="buy-grid"></div>
+  </section>
+
+  <section id="view-ideias" class="xview" role="tabpanel" hidden>
+    <div class="xhead">
+      <div><h2 class="xtitle">O que a gente quer no apê</h2><p class="xsub">Coisas que a gente conversou e quer ter. Pra mudar ou incluir, é só falar.</p></div>
+    </div>
+    <div class="idgrid" id="ideias-grid"></div>
+  </section>
+
+  <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Referência ampliada">
+    <button class="lb-x" id="lb-x" aria-label="Fechar">✕</button>
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Anterior">‹</button>
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Próxima">›</button>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -949,9 +1042,195 @@ $('rooms-body').addEventListener('click', function(ev){
 });
 $('btn-furn2d').addEventListener('click', function(){ showFurn2d = !showFurn2d; this.setAttribute('aria-pressed', showFurn2d); drawPlan(); });
 
+/* ---------- 28/12: referências e compras ---------- */
+// Fotos que eles mandaram nas conversas da maquete, na pasta ref/. Pra incluir uma nova: salvar em ref/ e pôr uma linha aqui.
+var REFS = [
+  ['Sala e TV','sala-ripado-cafe-led','Ripado do chão ao teto, TV com rack baixo e aparador do café com LED'],
+  ['Sala e TV','sala-sanca-led','Sanca com LED e piso de madeira'],
+  ['Sala e TV','sala-noite-led','Sala à noite com faixas de LED'],
+  ['Sala e TV','sala-tv-luz-indireta','TV com luz indireta e cortina clara'],
+  ['Sala e TV','tv-painel-ripado','Painel da TV com pedaço de ripado'],
+  ['Sala e TV','tv-estante-led','TV com estante e LED nas prateleiras'],
+  ['Sala e TV','tv-estante-metal','Estante de ferro fino ao lado da TV'],
+  ['Sala e TV','prateleiras-fundo-verde','Prateleiras com fundo verde arredondado'],
+  ['Entrada e ripado','entrada-parede-madeira','Porta e parede em madeira'],
+  ['Entrada e ripado','entrada-ripado-led','Entrada com ripado e LED'],
+  ['Entrada e ripado','porta-ripada-teto','Porta ripada até o teto'],
+  ['Entrada e ripado','divisoria-ripada','Divisória ripada'],
+  ['Cozinha e café','cozinha-led','Cozinha com LED embaixo dos armários'],
+  ['Cozinha e café','cozinha-divisoria-alta','Móvel da divisória da cozinha mais alto'],
+  ['Cozinha e café','cozinha-estante-divisoria','Estante dividindo a cozinha'],
+  ['Cozinha e café','canto-cafe','Canto do café'],
+  ['Jantar','jantar-mesa-organica','Mesa orgânica com cadeiras de palhinha'],
+  ['Jantar','jantar-canto-alemao','Canto alemão com mesa redonda'],
+  ['Jantar','jantar-nicho-canto-alemao','Canto alemão no nicho'],
+  ['Jantar','jantar-nicho-arco','Nicho em arco terracota'],
+  ['Jantar','jantar-teto-verde','Pintura verde subindo pro teto'],
+  ['Estantes e home office','estante-mesa-embutida','Estante com mesa embutida'],
+  ['Estantes e home office','marcenaria-home-office','Marcenaria com mesa de trabalho'],
+  ['Estantes e home office','prateleiras-onduladas','Prateleiras onduladas de madeira'],
+  ['Estantes e home office','prateleiras-terracota','Prateleiras orgânicas em terracota'],
+  ['Estantes e home office','prateleiras-cimento','Prateleiras na parede de cimento'],
+  ['Estantes e home office','estantes-led','Prateleiras com LED'],
+  ['Canto de leitura','leitura-estantes-led','Canto de leitura com estantes iluminadas'],
+  ['Canto de leitura','leitura-poltrona-verde','Poltrona verde e estantes'],
+  ['Canto de leitura','leitura-sofa-cinza','Poltrona ao lado do sofá'],
+  ['Canto de leitura','luminaria-ambar','Luminária âmbar de chão'],
+  ['Varanda','varanda-nicho-arco','Varanda com nicho em arco e LED'],
+  ['Varanda','varanda-cadeira-suspensa','Cadeira suspensa'],
+  ['Varanda','rede-cadeira-verde','Rede cadeira verde com franja'],
+  ['Varanda','varanda-marcenaria','Varanda com marcenaria'],
+  ['Cores e piso','paletas-pintura','Paletas de pintura'],
+  ['Cores e piso','piso-espinha-tauari','Piso espinha de peixe (Tauari)'],
+  ['Cores e piso','piso-vinilico-espinha','Vinílico espinha de peixe'],
+  ['Decoração','espelho-organico','Espelho orgânico'],
+  ['Decoração','jarro-pampas','Jarro alto com capim dos pampas'],
+  ['Decoração','mesa-centro-organica','Mesa de centro orgânica'],
+  ['Decoração','mesa-centro-baixa','Mesa de centro baixa, nesse estilo'],
+  ['Decoração','cadeira-palhinha-medidas','Cadeira de palhinha, com as medidas']
+];
+var refFilter = 'Tudo', refList = [], lbAt = 0, refsBuilt = false;
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function buildRefs(){
+  if (!refsBuilt){
+    refsBuilt = true;
+    var cats = ['Tudo'], n = {Tudo: REFS.length};
+    REFS.forEach(function(r){ if (cats.indexOf(r[0]) < 0){ cats.push(r[0]); n[r[0]] = 0; } n[r[0]]++; });
+    $('refs-chips').innerHTML = cats.map(function(c){ return '<button data-c="'+esc(c)+'" aria-pressed="'+(c === refFilter)+'">'+esc(c)+'<span>'+n[c]+'</span></button>'; }).join('');
+    $('refs-chips').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; refFilter = b.getAttribute('data-c');
+      this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); drawRefs(); });
+    $('refs-grid').addEventListener('click', function(e){ var b = e.target.closest('.ref'); if (b) openLb(+b.getAttribute('data-i')); });
+    $('lb-x').addEventListener('click', closeLb);
+    $('lb').addEventListener('click', function(e){ if (e.target === this) closeLb(); });
+    $('lb-prev').addEventListener('click', function(){ openLb((lbAt + refList.length - 1) % refList.length); });
+    $('lb-next').addEventListener('click', function(){ openLb((lbAt + 1) % refList.length); });
+    document.addEventListener('keydown', function(e){ if ($('lb').hidden) return;
+      if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') $('lb-prev').click(); else if (e.key === 'ArrowRight') $('lb-next').click(); });
+  }
+  drawRefs();
+}
+function drawRefs(){
+  refList = REFS.filter(function(r){ return refFilter === 'Tudo' || r[0] === refFilter; });
+  $('refs-count').textContent = refList.length + (refList.length === 1 ? ' foto' : ' fotos') + ' que a gente mandou enquanto montava a maquete';
+  $('refs-grid').innerHTML = refList.map(function(r, i){
+    return '<button class="ref" data-i="'+i+'"><img src="ref/'+r[1]+'.jpg" alt="'+esc(r[2])+'" loading="lazy"><div class="cap"><b>'+esc(r[0])+'</b>'+esc(r[2])+'</div></button>'; }).join('');
+}
+function openLb(i){ lbAt = i; var r = refList[i]; $('lb-img').src = 'ref/'+r[1]+'.jpg'; $('lb-img').alt = r[2]; $('lb-cap').textContent = r[0]+' · '+r[2]; $('lb').hidden = false; $('lb-x').focus(); }
+function closeLb(){ $('lb').hidden = true; }
+
+// Compras. Medidas em cm [largura, altura, profundidade]. st: comprado | temos | mira
+var BUYS = [
+  {st:'comprado', nm:'Lava e seca Electrolux 12/7 kg Inverter, branca, 220V (LSB12)', loja:'Loja Electrolux', quando:'27/11/2026', d:[60,85,65.9], onde:'Área de serviço', img:'https://electrolux.vteximg.com.br/arquivos/ids/289053/Washmachine_LSB12_Front_Electrolux_Portuguese-1000x1000.jpg'},
+  {st:'comprado', nm:'Lava-louças Electrolux 8 serviços, inox, 220V (LS08E)', loja:'Loja Electrolux', quando:'27/11/2026', d:[55,60.9,50], onde:'Cozinha, embaixo da bancada', img:'https://a-static.mlcdn.com.br/470x352/lava-louca-electrolux-8-servicos-inox-com-programa-lava-seca-50-min-ls08e/electrolux/310128253/27d58b9a05ac307cd7e1fe6e6a1e2422.jpg'},
+  {st:'comprado', nm:'Robô aspirador KaBuM! Smart K800 Pro com base autolimpante, preto, 220V', loja:'Amazon (vendido pela KaBuM!)', quando:'27/11/2026', d:[32,9.7,32], round:true, extra:'Base: 21,5 × 18 × 26,9', onde:'A definir', img:'https://m.media-amazon.com/images/I/41Cpb5otrcL._AC_SL500_.jpg'},
+  {st:'comprado', nm:'Cooktop Dako Supreme 4 bocas a gás, tripla chama', loja:'Mercado Livre', quando:'27/11/2026', d:[58,12,46], extra:'Recorte na pedra: conferir no manual', onde:'Cozinha, na bancada', img:'https://m.media-amazon.com/images/I/51S69e6exGL._AC_SL500_.jpg'},
+  {st:'comprado', nm:'Depurador Suggar Slim 60 cm, branco, 220V (DPS162BR)', loja:'Amazon', quando:'27/11/2026', d:[60,8.5,48], onde:'Cozinha, em cima do cooktop', img:'https://m.media-amazon.com/images/I/41HQVrfTgfL._AC_SL500_.jpg'},
+  {st:'comprado', nm:'Airfryer Philco 6,5 L com visor (PAF65)', loja:'Amazon', quando:'27/11/2026', d:[28.2,31.3,37.2], onde:'Cozinha', img:'https://m.media-amazon.com/images/I/514ZR1J3CPL._AC_SL500_.jpg'},
+  {st:'temos', nm:'Nossa geladeira', d:[61,186,69], extra:'Altura ainda não conferida', onde:'Cozinha'},
+  {st:'mira', nm:'Sofá Law (Tok&Stok), nozes/musgo', d:[180,null,80], extra:'Assento a 49', onde:'Sala'},
+  {st:'mira', nm:'Poltrona Costela Slim (Abra Cadabra), sarja verde-oliva', d:[66,93,92], extra:'Puff: 66 × 39 × 54', onde:'Sala, à esquerda do sofá'},
+  {st:'mira', nm:'Mesa de jantar Orgânica Sávia (Móveis Le Chateau)', d:[130,75,80], onde:'Jantar'},
+  {st:'mira', nm:'Cadeira de palhinha, assento verde-musgo', d:[47,87,48], extra:'Assento a 50', onde:'Jantar', img:'ref/cadeira-palhinha-medidas.jpg'},
+  {st:'mira', nm:'Rede cadeira suspensa trançada, 100% algodão', d:[85,150,null], extra:'Aguenta 150 kg', onde:'Varanda', img:'ref/rede-cadeira-verde.jpg'}
+];
+var ST = {comprado:['Comprado','comprado'], temos:['Já temos','temos'], mira:['Na maquete','mira']};
+var buyFilter = 'tudo', buysBuilt = false;
+function cm(v){ return v == null ? '—' : String(v).replace('.', ','); }
+function scaleSvg(f){
+  // 0,6 px por cm, igual pra todos: frente (largura × altura) e planta (largura × profundidade), com 1 m de referência
+  var k = .6, w = f.d[0], h = f.d[1], p = f.d[2], out = '';
+  function fig(lbl, a, b, round){
+    var W = Math.max(2, a*k), H = Math.max(2, b*k), ref = Math.max(100*k, H + 1), sw = Math.max(W, 8) + 1;
+    var body = round ? '<ellipse class="bx" cx="'+(W/2+.5)+'" cy="'+(ref-H/2-.5)+'" rx="'+(W/2)+'" ry="'+(H/2)+'"/>' : '<rect class="bx" x=".5" y="'+(ref-H-.5)+'" width="'+W+'" height="'+H+'" rx="1"/>';
+    return '<div><svg width="'+sw+'" height="'+ref+'" viewBox="0 0 '+sw+' '+ref+'">'+body+'</svg>'+lbl+'</div>';
+  }
+  if (w != null && h != null) out += fig('frente', w, h, false);
+  if (w != null && p != null) out += fig('planta', w, p, !!f.round);
+  return '<div class="scale">'+out+'<div><svg width="'+(100*k)+'" height="'+(100*k)+'"><rect class="rf" x=".5" y=".5" width="'+(100*k-1)+'" height="'+(100*k-1)+'"/></svg>1 m</div></div>';
+}
+function buildBuys(){
+  if (!buysBuilt){
+    buysBuilt = true;
+    var n = {tudo: BUYS.length}; BUYS.forEach(function(b){ n[b.st] = (n[b.st] || 0) + 1; });
+    $('buy-chips').innerHTML = [['tudo','Tudo'],['comprado','Comprado'],['temos','Já temos'],['mira','Na maquete']].map(function(c){
+      return '<button data-c="'+c[0]+'" aria-pressed="'+(c[0] === buyFilter)+'">'+c[1]+'<span>'+(n[c[0]] || 0)+'</span></button>'; }).join('');
+    $('buy-chips').addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; buyFilter = b.getAttribute('data-c');
+      this.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); drawBuys(); });
+    var done = BUYS.filter(function(b){ return b.st === 'comprado'; });
+    $('buy-sum').innerHTML = '<div><b>'+done.length+'</b><span>itens comprados</span></div><div><b>'+(n.mira || 0)+'</b><span>na maquete, ainda sem confirmar compra</span></div>';
+  }
+  drawBuys();
+}
+function drawBuys(){
+  $('buy-grid').innerHTML = BUYS.filter(function(b){ return buyFilter === 'tudo' || b.st === buyFilter; }).map(function(b){
+    var dim = b.round ? 'Ø '+cm(b.d[0])+' × '+cm(b.d[1])+' de altura' : cm(b.d[0])+' × '+cm(b.d[1])+' × '+cm(b.d[2]);
+    var meta = [b.loja, b.quando].filter(Boolean).join(' · ');
+    var ph = b.img ? '<div class="ph"><img src="'+esc(b.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer"></div>' : '<div class="ph none">sem foto ainda</div>';
+    return '<article class="buy">'+ph+'<div><span class="tag '+ST[b.st][1]+'">'+ST[b.st][0]+'</span><h3>'+esc(b.nm)+'</h3>'+(meta ? '<p class="meta">'+esc(meta)+'</p>' : '')+
+      '<p class="dim">'+dim+(b.round ? '' : ' <small>cm (L × A × P)</small>')+'</p>'+(b.extra ? '<p class="meta" style="margin:0">'+esc(b.extra)+'</p>' : '')+
+      '<p class="where">Vai em: '+esc(b.onde)+'</p></div>'+scaleSvg(b)+'</article>'; }).join('');
+}
+
+// O que a gente quer: [grupo, [título, detalhe, novo?]]
+var IDEIAS = [
+  ['Espaço', [
+    ['Ambientes diferentes, mesmo sendo pequeno', 'Cada canto com sua função e bem marcado, aproveitando o tamanho de cada parede', 1],
+    ['Sala no maior tamanho possível', 'Sem a porta de vidro da varanda, integrando tudo; a versão B testa recuar a parede do quarto', 1],
+    ['Passagens livres', 'Dá pra andar entre os móveis sem apertar']
+  ]],
+  ['Portas e paredes', [
+    ['Portas mimetizadas', 'Porta que some na parede, no ripado ou na marcenaria, sem aparecer o batente', 1],
+    ['Ripado de madeira', 'Na entrada e no corredor, subindo até o teto e dobrando a quina']
+  ]],
+  ['Luz', [
+    ['Luz quente à noite', 'Sanca, perfil de LED no teto, fita embaixo dos armários e das prateleiras']
+  ]],
+  ['Materiais e cores', [
+    ['Madeira clara', 'Carvalho natural leve, nada escuro nem pesado'],
+    ['Piso vinílico de madeira na sala', 'Espinha de peixe nas referências'],
+    ['Paleta', 'Off-white quente, terracota e verde oliva / verde-sálvia'],
+    ['Estantes limpas', 'Tábuas presas direto na parede, sem tirante nem ferro aparente']
+  ]],
+  ['Cantinhos', [
+    ['Canto de leitura', 'Poltrona Costela com puff e estantes iluminadas em cima'],
+    ['Canto do café', 'Bancada com a Dolce Gusto, prateleiras com LED e canecas penduradas'],
+    ['Home office que some', 'Mesa retrátil na estante, que puxa pra usar o computador'],
+    ['Canto alemão no jantar', 'Banco na parede, mesa orgânica e cadeiras de palhinha'],
+    ['Varanda pra relaxar', 'Cadeira suspensa, banco, mesinha e plantas'],
+    ['Muro inglês', 'Parede de folhagem artificial']
+  ]],
+  ['Cozinha e serviço', [
+    ['Armários como os do decorado', 'Gabinete suspenso, gaveteiro, armário alto com nicho de micro-ondas'],
+    ['Bancada de pedra preta em L', 'Passando por cima da lava e seca, com o tanque embutido e lugar pra roupa suja embaixo'],
+    ['Sofá longe do vão da cozinha', 'Por causa do cheiro']
+  ]],
+  ['Suíte', [
+    ['Penteadeira pra Ray', 'De preferência embaixo da janela, com uma cadeirinha'],
+    ['TV ou projetor', 'Ainda em dúvida']
+  ]],
+  ['Rotina', [
+    ['Caminha da cachorra', 'Embaixo do banco, fofinha, com almofada terracota'],
+    ['Robô aspirador', 'Já comprado, falta decidir onde fica a base'],
+    ['Custo-benefício', 'Nada de absurdo de caro']
+  ]]
+];
+var ideiasBuilt = false;
+function buildIdeias(){
+  if (ideiasBuilt) return; ideiasBuilt = true;
+  $('ideias-grid').innerHTML = IDEIAS.map(function(g){
+    return '<section class="idg"><h3>'+esc(g[0])+'</h3><ul>'+g[1].map(function(it){
+      return '<li><b>'+esc(it[0])+(it[2] ? '<em>novo</em>' : '')+'</b><span>'+esc(it[1])+'</span></li>'; }).join('')+'</ul></section>'; }).join('');
+}
+
 /* ---------- abas e layout ---------- */
 var three = null;
+function viewFromHash(){ var h = location.hash.slice(1); return ['maquete','referencias','compras','ideias'].indexOf(h) >= 0 ? h : 'planta'; }
 function show(which){
+  var extra = which === 'referencias' || which === 'compras' || which === 'ideias';
+  document.querySelector('main').hidden = extra; $('view-refs').hidden = which !== 'referencias'; $('view-compras').hidden = which !== 'compras'; $('view-ideias').hidden = which !== 'ideias';
+  $('tab-refs').setAttribute('aria-selected', which === 'referencias'); $('tab-compras').setAttribute('aria-selected', which === 'compras'); $('tab-ideias').setAttribute('aria-selected', which === 'ideias');
+  if (extra){ $('tab-planta').setAttribute('aria-selected', false); $('tab-maquete').setAttribute('aria-selected', false); if (three) three.stop();
+    if (which === 'referencias') buildRefs(); else if (which === 'compras') buildBuys(); else buildIdeias(); return; }
   var is3d = which === 'maquete';
   $('view-planta').hidden = is3d; $('view-3d').hidden = !is3d;
   $('tab-planta').setAttribute('aria-selected', !is3d); $('tab-maquete').setAttribute('aria-selected', is3d);
@@ -962,7 +1241,10 @@ function show(which){
 function go(w){ try { location.hash = w; } catch(e){} show(w); }
 $('tab-planta').addEventListener('click', function(){ go('planta'); });
 $('tab-maquete').addEventListener('click', function(){ go('maquete'); });
-window.addEventListener('hashchange', function(){ show(location.hash === '#maquete' ? 'maquete' : 'planta'); });
+$('tab-refs').addEventListener('click', function(){ go('referencias'); });
+$('tab-compras').addEventListener('click', function(){ go('compras'); });
+$('tab-ideias').addEventListener('click', function(){ go('ideias'); });
+window.addEventListener('hashchange', function(){ show(viewFromHash()); });
 function setLayout(id){
   $('lbl-hdoor').hidden = id !== 'origCH' && id !== 'recuoA'; $('lbl-marc').hidden = id !== 'origCK'; $('lbl-nocof').hidden = ['origC','origCH','origCJ','origCK'].indexOf(id) < 0;
   G = geometry(id); iso = -1; dimOn = {};
@@ -3806,7 +4088,7 @@ function init3d(){
 }
 window.__apto = { get three(){ return three; }, setLayout:setLayout, geo:function(id){ return geometry(id); } };
 drawTable(); drawPlan();
-show(location.hash === '#maquete' ? 'maquete' : 'planta');
+show(viewFromHash());
 })();
 </script>
 </body></html>
